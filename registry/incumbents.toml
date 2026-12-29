@@ -1,0 +1,462 @@
+# Popular programs that BloodHub tracks Blood alternatives for.
+# Plain manifest entries link to an incumbent id or name.
+
+[[incumbent]]
+id = "grep"
+name = "grep"
+aliases = ["egrep", "fgrep", "gnu grep"]
+commands = ["grep", "egrep", "fgrep"]
+category = "terminal"
+description = "Standard Unix regular-expression text search utility."
+
+[[incumbent]]
+id = "ripgrep"
+name = "ripgrep"
+aliases = ["rg"]
+commands = ["rg"]
+category = "terminal"
+maker = "BurntSushi"
+description = "Fast line-oriented recursive search tool written in Rust."
+
+[[incumbent]]
+id = "fd"
+name = "fd"
+aliases = ["fd-find", "fdfind"]
+commands = ["fd", "fdfind"]
+category = "terminal"
+description = "Simple, fast, user-friendly alternative to find."
+
+[[incumbent]]
+id = "find"
+name = "find"
+aliases = ["gnu find", "findutils"]
+commands = ["find"]
+category = "terminal"
+description = "Standard Unix directory tree traversal and file search command."
+
+[[incumbent]]
+id = "jq"
+name = "jq"
+aliases = ["json processor"]
+commands = ["jq"]
+category = "data"
+description = "Lightweight and flexible command-line JSON processor."
+
+[[incumbent]]
+id = "bat"
+name = "bat"
+aliases = ["batcat"]
+commands = ["bat", "batcat"]
+category = "terminal"
+description = "A cat clone with syntax highlighting and Git integration."
+
+[[incumbent]]
+id = "cat"
+name = "cat"
+aliases = ["gnu cat"]
+commands = ["cat"]
+category = "terminal"
+description = "Standard Unix command to concatenate and print files."
+
+[[incumbent]]
+id = "tmux"
+name = "tmux"
+aliases = ["terminal multiplexer"]
+commands = ["tmux"]
+category = "terminal"
+description = "Terminal multiplexer for managing panes, windows, and persistent sessions."
+
+[[incumbent]]
+id = "iterm2"
+name = "iTerm2"
+aliases = ["iterm"]
+commands = ["iTerm2"]
+apps = ["iTerm2"]
+category = "terminal"
+description = "Feature-rich macOS terminal emulator."
+
+[[incumbent]]
+id = "vim"
+name = "Vim"
+aliases = ["vi"]
+commands = ["vim", "vi"]
+category = "development"
+description = "Modal text editor built for efficient keyboard-driven editing."
+
+[[incumbent]]
+id = "toml-cli"
+name = "toml-cli"
+aliases = ["taplo", "dasel", "tomlq"]
+commands = ["toml", "taplo", "dasel"]
+category = "development"
+description = "Command-line tools for querying, formatting, and editing TOML configuration files."
+
+[[incumbent]]
+id = "ls"
+name = "ls"
+aliases = ["gnu ls"]
+commands = ["ls"]
+category = "terminal"
+description = "Standard Unix utility for listing directory contents and file metadata."
+
+[[incumbent]]
+id = "htop"
+name = "htop"
+aliases = ["process viewer"]
+commands = ["htop"]
+category = "system"
+description = "Interactive process viewer and system resource monitor for Unix terminals."
+
+[[incumbent]]
+id = "curl"
+name = "curl"
+aliases = ["cURL", "wget"]
+commands = ["curl", "wget"]
+category = "terminal"
+description = "Command-line tool for transferring data across HTTP and other URL protocols."
+
+[[incumbent]]
+id = "git"
+name = "git"
+aliases = ["git cli", "version control"]
+commands = ["git"]
+category = "development"
+description = "Distributed version control system for tracking source code history and branches."
+
+[[incumbent]]
+id = "sed"
+name = "sed"
+aliases = ["gnu sed", "stream editor"]
+commands = ["sed"]
+category = "terminal"
+description = "Non-interactive stream editor for filtering and transforming text."
+
+[[incumbent]]
+id = "make"
+name = "make"
+aliases = ["gnu make", "gmake"]
+commands = ["make", "gmake"]
+category = "development"
+description = "Build automation tool driven by dependency rules in Makefiles."
+
+[[incumbent]]
+id = "ssh"
+name = "ssh"
+aliases = ["openssh", "secure shell"]
+commands = ["ssh"]
+category = "system"
+description = "Encrypted remote shell and tunneling client for managing servers."
+
+[[incumbent]]
+id = "tar"
+name = "tar"
+aliases = ["gnu tar", "tarball"]
+commands = ["tar"]
+category = "system"
+description = "Standard Unix archive utility for creating and extracting compressed tarballs."
+
+[[incumbent]]
+id = "diff"
+name = "diff"
+aliases = ["gnu diff", "diffutils"]
+commands = ["diff"]
+category = "development"
+description = "Line-by-line file comparison and unified patch generation command."
+
+[[incumbent]]
+id = "httpie"
+name = "HTTPie"
+aliases = ["httpie", "http cli"]
+commands = ["http", "https"]
+category = "terminal"
+description = "Human-friendly command-line HTTP client designed for testing APIs."
+
+[[incumbent]]
+id = "watch"
+name = "watch"
+aliases = ["gnu watch", "procps watch"]
+commands = ["watch"]
+category = "terminal"
+description = "Executes a command periodically and displays its output fullscreen."
+
+[[incumbent]]
+id = "ping"
+name = "ping"
+aliases = ["icmp ping"]
+commands = ["ping"]
+category = "system"
+description = "Network diagnostic utility measuring ICMP echo latency and packet loss."
+
+[[incumbent]]
+id = "du"
+name = "du"
+aliases = ["gnu du", "disk usage"]
+commands = ["du"]
+category = "system"
+description = "Estimates and summarizes disk space used by files and directory trees."
+
+[[incumbent]]
+id = "hexdump"
+name = "hexdump"
+aliases = ["od", "hex viewer"]
+commands = ["hexdump", "hd"]
+category = "data"
+description = "Displays binary files and byte streams in hexadecimal and ASCII views."
+
+[[incumbent]]
+id = "simple-http-server"
+name = "simple-http-server"
+aliases = ["static server", "serve"]
+commands = ["simple-http-server", "serve"]
+category = "server"
+description = "Lightweight local HTTP server for serving static files and directories."
+
+[[incumbent]]
+id = "direnv"
+name = "direnv"
+aliases = ["env loader", "envrc"]
+commands = ["direnv"]
+category = "productivity"
+description = "Shell extension that loads and unloads environment variables per directory."
+
+[[incumbent]]
+id = "mdbook"
+name = "mdBook"
+aliases = ["mdbook", "markdown book"]
+commands = ["mdbook"]
+category = "development"
+description = "Static documentation book generator built from Markdown source chapters."
+
+[[incumbent]]
+id = "webpack"
+name = "webpack"
+aliases = ["module bundler", "js bundler"]
+commands = ["webpack"]
+category = "development"
+description = "Static module bundler for JavaScript, TypeScript, CSS, and web assets."
+
+[[incumbent]]
+id = "eza"
+name = "eza"
+aliases = ["exa"]
+commands = ["eza", "exa"]
+category = "terminal"
+description = "Modern replacement for ls with icons, tree views, and Git integration."
+
+[[incumbent]]
+id = "top"
+name = "top"
+aliases = ["system top"]
+commands = ["top"]
+category = "system"
+description = "Classic Unix utility showing live running processes and system resource usage."
+
+[[incumbent]]
+id = "neovim"
+name = "Neovim"
+aliases = ["nvim"]
+commands = ["nvim"]
+category = "development"
+description = "Extensible hyper-modern fork of Vim with Lua plugins and built-in LSP support."
+
+[[incumbent]]
+id = "lazygit"
+name = "lazygit"
+aliases = ["git tui"]
+commands = ["lazygit"]
+category = "development"
+description = "Simple terminal UI for staging hunks, interactive rebasing, and Git commands."
+
+[[incumbent]]
+id = "delta"
+name = "delta"
+aliases = ["git-delta"]
+commands = ["delta"]
+category = "development"
+description = "Syntax-highlighting pager for Git, diff, and grep output."
+
+[[incumbent]]
+id = "ncdu"
+name = "ncdu"
+aliases = ["ncurses du"]
+commands = ["ncdu"]
+category = "system"
+description = "Interactive terminal disk usage analyzer with keyboard tree navigation."
+
+[[incumbent]]
+id = "watchexec"
+name = "watchexec"
+aliases = ["file watcher"]
+commands = ["watchexec"]
+category = "terminal"
+description = "Executes commands automatically when watched files change on disk."
+
+[[incumbent]]
+id = "xxd"
+name = "xxd"
+aliases = ["hex dump"]
+commands = ["xxd"]
+category = "data"
+description = "Creates hex dumps of files and supports reverse binary patching."
+
+[[incumbent]]
+id = "just"
+name = "just"
+aliases = ["justfile"]
+commands = ["just"]
+category = "development"
+description = "Handy command runner for saving and running project-specific recipes."
+
+[[incumbent]]
+id = "python-http-server"
+name = "python -m http.server"
+aliases = ["http.server", "python http server"]
+commands = ["python3 -m http.server"]
+category = "server"
+description = "Built-in Python static HTTP file server for quick local previews."
+
+[[incumbent]]
+id = "awk"
+name = "awk"
+aliases = ["gawk", "mawk", "posix awk"]
+commands = ["awk", "gawk"]
+category = "terminal"
+description = "Pattern scanning and text-processing language standard on Unix systems."
+
+[[incumbent]]
+id = "hyperfine"
+name = "hyperfine"
+aliases = ["benchmark cli"]
+commands = ["hyperfine"]
+category = "development"
+description = "Command-line benchmarking tool with statistical analysis across repeated runs."
+
+[[incumbent]]
+id = "xsv"
+name = "xsv"
+aliases = ["csv cli", "qsv"]
+commands = ["xsv", "qsv"]
+category = "data"
+description = "Fast CSV indexing, slicing, stats, and transformation command-line toolkit."
+
+[[incumbent]]
+id = "fzf"
+name = "fzf"
+aliases = ["fuzzy finder"]
+commands = ["fzf"]
+category = "terminal"
+description = "General-purpose command-line fuzzy finder for lists, files, and pipelines."
+
+[[incumbent]]
+id = "sha256sum"
+name = "sha256sum"
+aliases = ["b3sum", "shasum"]
+commands = ["sha256sum", "b3sum", "shasum"]
+category = "system"
+description = "Command-line utility to compute and verify cryptographic file checksums."
+
+[[incumbent]]
+id = "tokei"
+name = "tokei"
+aliases = ["cloc", "scc"]
+commands = ["tokei", "cloc", "scc"]
+category = "development"
+description = "Counts lines of code, comments, and blanks grouped by programming language."
+
+[[incumbent]]
+id = "sd"
+name = "sd"
+aliases = ["find and replace"]
+commands = ["sd"]
+category = "terminal"
+description = "Intuitive find-and-replace CLI for stdin and files."
+
+[[incumbent]]
+id = "glow"
+name = "glow"
+aliases = ["markdown viewer"]
+commands = ["glow"]
+category = "terminal"
+description = "Terminal Markdown renderer and reader."
+
+[[incumbent]]
+id = "ps"
+name = "ps"
+aliases = ["procps"]
+commands = ["ps"]
+category = "system"
+description = "Standard Unix utility reporting a snapshot of current processes."
+
+[[incumbent]]
+id = "protoc"
+name = "protoc"
+aliases = ["protobuf compiler"]
+commands = ["protoc"]
+category = "development"
+description = "Protocol Buffers compiler generating language bindings from .proto schemas."
+
+[[incumbent]]
+id = "sort"
+name = "sort"
+aliases = ["gnu sort"]
+commands = ["sort"]
+category = "terminal"
+description = "Standard Unix utility for sorting lines of text files or stdin."
+
+[[incumbent]]
+id = "sqlite3"
+name = "sqlite3"
+aliases = ["sqlite cli"]
+commands = ["sqlite3"]
+category = "data"
+description = "Command-line shell for querying and managing SQLite database files."
+
+[[incumbent]]
+id = "wc"
+name = "wc"
+aliases = ["gnu wc", "word count"]
+commands = ["wc"]
+category = "terminal"
+description = "Standard Unix command counting lines, words, bytes, and characters."
+
+[[incumbent]]
+id = "pip"
+name = "pip"
+aliases = []
+category = "development"
+
+[[incumbent]]
+id = "uv"
+name = "uv"
+aliases = []
+category = "development"
+
+[[incumbent]]
+id = "atuin"
+name = "Atuin"
+aliases = []
+category = "terminal"
+
+[[incumbent]]
+id = "github-cli"
+name = "GitHub CLI"
+aliases = ["gh"]
+category = "development"
+
+[[incumbent]]
+id = "blender"
+name = "Blender"
+aliases = []
+category = "productivity"
+
+[[incumbent]]
+id = "spotify"
+name = "Spotify"
+aliases = []
+category = "productivity"
+
+[[incumbent]]
+id = "microsoft-office"
+name = "Microsoft Office"
+aliases = ["ms office"]
+category = "productivity"

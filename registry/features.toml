@@ -1,0 +1,102 @@
+# Unified feature taxonomy for BloodHub.
+# Rules (matching Rustyard):
+# - No name, alias, or id may match an incumbent name, alias, or maker.
+# - No alias may consist only of stop words or replacement words.
+# - applies_to must use valid categories: data, development, games, productivity, server, social, system, terminal.
+
+[[feature]]
+id = "regex-search"
+name = "Regex search"
+aliases = ["regex", "regular expressions", "pattern matching"]
+applies_to = ["terminal", "development", "data"]
+description = "Searches text or file paths using regular expression patterns."
+
+[[feature]]
+id = "gitignore-aware"
+name = "Respects .gitignore"
+aliases = ["gitignore", "ignore files", "skip hidden files"]
+applies_to = ["terminal", "development"]
+description = "Skips paths excluded by .gitignore rules and common hidden directories by default."
+
+[[feature]]
+id = "parallel-search"
+name = "Parallel traversal"
+aliases = ["parallel search", "multithreaded search", "parallel"]
+applies_to = ["terminal", "system", "data"]
+description = "Uses multiple worker threads to scan directories or large inputs concurrently."
+
+[[feature]]
+id = "json-query"
+name = "JSON query filters"
+aliases = ["json filtering", "json transform", "streaming json"]
+applies_to = ["data", "terminal", "development"]
+description = "Evaluates filter expressions to slice, map, and transform JSON documents from stdin or files."
+
+[[feature]]
+id = "syntax-highlighting"
+name = "Syntax highlighting"
+aliases = ["code highlighting", "syntax coloring"]
+applies_to = ["terminal", "development"]
+description = "Renders source code and structured configuration files with language-aware token colors."
+
+[[feature]]
+id = "git-diff-integration"
+name = "Git diff markers"
+aliases = ["git integration", "diff gutter", "git status markers"]
+applies_to = ["terminal", "development"]
+description = "Displays line-level added, modified, and removed markers compared with the current Git index."
+
+[[feature]]
+id = "split-panes"
+name = "Split panes"
+aliases = ["panes", "pane splits", "window splits"]
+applies_to = ["terminal", "productivity", "development"]
+description = "Divides a single terminal or workspace window into multiple tiled panes."
+
+[[feature]]
+id = "gpu-rendering"
+name = "GPU rendering"
+aliases = ["gpu", "gpu accelerated", "hardware acceleration"]
+applies_to = ["terminal", "development", "games"]
+description = "Draws terminal glyphs or UI views using hardware-accelerated GPU pipelines."
+
+[[feature]]
+id = "vim-keybindings"
+name = "Modal keybindings"
+aliases = ["vi mode", "vim mode", "modal editing"]
+applies_to = ["terminal", "development", "productivity"]
+description = "Supports keyboard-first navigation and editing modeled after modal editors."
+
+[[feature]]
+id = "comment-preserving"
+name = "Comment-preserving edits"
+aliases = ["preserve comments", "lossless formatting"]
+applies_to = ["development", "data", "terminal"]
+description = "Retains existing comments and trivia when formatting or modifying configuration files."
+
+[[feature]]
+id = "schema-validation"
+name = "Schema validation"
+aliases = ["config validation", "toml validation"]
+applies_to = ["development", "data", "server"]
+description = "Validates structured configuration files against explicit syntax and schema rules."
+
+[[feature]]
+id = "color-output"
+name = "Colored output"
+aliases = ["ansi color", "colorized output"]
+applies_to = ["terminal", "data", "development"]
+description = "Emits readable ANSI color output in interactive terminals and respects NO_COLOR."
+
+[[feature]]
+id = "unicode-aware"
+name = "Unicode-aware matching"
+aliases = ["utf-8 search", "unicode support"]
+applies_to = ["terminal", "data", "development"]
+description = "Handles multi-byte UTF-8 text and Unicode case folding accurately."
+
+[[feature]]
+id = "zero-gc"
+name = "No garbage collector"
+aliases = ["gc-free", "compile-time ownership"]
+description = "Runs natively with compile-time memory ownership checking and no tracing garbage collector."

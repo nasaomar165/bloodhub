@@ -1,0 +1,171 @@
+import { LoadedRegistry, normalize } from './loader.ts';
+import {
+  AlternativeLink,
+  IndexApp,
+  RegistryIndex,
+  SCHEMA_VERSION,
+} from './types.ts';
+
+export const MAX_INDEX_BYTES = 16 * 1024 * 1024;
+export const SITE_URL = 'https://bloodhub.dev';
+
+export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): RegistryIndex {
+  const incumbentByKey = new Map<string, (typeof loaded.incumbents)[number]>();
+  for (const inc of loaded.incumbents) {
+    incumbentByKey.set(normalize(inc.id), inc);
+    incumbentByKey.set(normalize(inc.name), inc);
+    for (const alias of inc.aliases) {
+      incumbentByKey.set(normalize(alias), inc);
+    }
+  }
+
+  const apps: IndexApp[] = loaded.manifests.map(({ id, manifest }) => {
+    const snap = loaded.snapshot.apps[id];
+    if (!snap) {
+      throw new Error(`Missing offline snapshot entry for app "${id}".`);
+    }
+
+    const alternatives_to: AlternativeLink[] = manifest.alternatives_to.map((entry) => {
+      if (typeof entry === 'string') {
+        const inc = incumbentByKey.get(normalize(entry));
+        if (!inc) {
+          throw new Error(`App "${id}" references unknown incumbent "${entry}".`);
+        }
+        return {
+          id: inc.id,
+          name: inc.name,
+          relation: 'full',
+          notes: null,
+          compared_on: null,
+          checked: null,
+        };
+      }
+      const inc = incumbentByKey.get(normalize(entry.name));
+      if (!inc) {
+        throw new Error(`App "${id}" references unknown incumbent "${entry.name}".`);
+      }
+      return {
+        id: inc.id,
+        name: inc.name,
+        relation: entry.relation,
+        notes: entry.notes ?? null,
+        compared_on: entry.compared_on ?? null,
+        checked: entry.checked ?? null,
+      };
+    });
+
+    const appBlock = loaded.security.block.find((b) => {
+      if (b.app !== id) return false;
+      if (b.versions && b.versions.length > 0) {
+        return snap.version !== null && b.versions.includes(snap.version);
+      }
+      if (b.sha256 && b.sha256.length > 0) {
+        return false;
+      }
+      return true;
+    });
+
+    const blockedShaSet = new Set<string>();
+    for (const b of loaded.security.block) {
+      if (b.app === id && b.sha256) {
+        for (const h of b.sha256) blockedShaSet.add(h.toLowerCase());
+      }
+    }
+
+    const filteredFiles = appBlock
+      ? []
+      : snap.files.filter((f) => !blockedShaSet.has(f.sha256.toLowerCase()));
+
+    return {
+      id,
+      name: manifest.name,
+      repository: manifest.repository,
+      subpath: manifest.subpath ?? null,
+      description: manifest.description ?? snap.description,
+      category: manifest.category,
+      kind: manifest.kind ?? 'application',
+      gui: manifest.gui ?? false,
+      binaries: manifest.binaries ?? [id],
+      keywords: manifest.keywords ?? [],
+      language: manifest.language ?? snap.language,
+      blood_share: snap.blood_share,
+      license: snap.license,
+      stars: snap.stars,
+      version: snap.version,
+      released_at: snap.released_at,
+      verified_build: snap.verified_build,
+      provenance: snap.provenance,
+      new_project: snap.new_project,
+      large_repo: snap.large_repo,
+      good_to_know: manifest.good_to_know ?? snap.good_to_know ?? [],
+      platforms: appBlock ? [] : (snap.platforms ?? []),
+      files: filteredFiles,
+      alternatives_to,
+      claims: loaded.claimsByApp[id] ?? [],
+      security_scan: snap.security_scan,
+      distribution: snap.distribution ?? null,
+      source_url: snap.source_url ?? null,
+      blocked_reason: appBlock ? appBlock.reason : null,
+      install_command: appBlock ? null : `bloodhub install ${id}`,
+      page: `${SITE_URL}/apps/${id}/`,
+    };
+  });
+
+  return {
+    schema: SCHEMA_VERSION,
+    generated_at: generatedAt ?? loaded.snapshot.snapshot_at,
+    source: loaded.snapshot.source,
+    note: loaded.snapshot.note,
+    incumbents: loaded.incumbents,
+    features: loaded.features,
+    apps,
+    security: loaded.security,
+  };
+}
+
+/**
+ * Mirrors Rustyard's `api/src/data.rs::accept` guard:
+ * rejects oversized, invalid-schema, dramatically shrunk, or older index snapshots.
+ */
+export function acceptIndex(bytes: Uint8Array, previous?: RegistryIndex | null): RegistryIndex {
+  if (bytes.byteLength > MAX_INDEX_BYTES) {
+    throw new Error(`index.json is larger than ${MAX_INDEX_BYTES} bytes`);
+  }
+  const text = new TextDecoder().decode(bytes);
+  let parsed: RegistryIndex;
+  try {
+    parsed = JSON.parse(text) as RegistryIndex;
+  } catch {
+    throw new Error('index.json is not valid JSON');
+  }
+  if (!parsed || typeof parsed !== 'object') {
+    throw new Error('index.json must be an object');
+  }
+  if (parsed.schema !== SCHEMA_VERSION) {
+    throw new Error(`Unsupported index schema: ${String((parsed as { schema?: unknown }).schema)}`);
+  }
+  if (!Array.isArray(parsed.apps) || !Array.isArray(parsed.incumbents) || !Array.isArray(parsed.features)) {
+    throw new Error('index.json is missing required collections');
+  }
+  for (const app of parsed.apps) {
+    if (!app.repository || !app.repository.startsWith('https://')) {
+      throw new Error(`App "${app.id}" has a non-HTTPS repository URL`);
+    }
+  }
+  if (previous) {
+    if (parsed.apps.length * 2 < previous.apps.length) {
+      throw new Error(`index.json went from ${previous.apps.length} to ${parsed.apps.length} apps`);
+    }
+    if (parsed.incumbents.length * 2 < previous.incumbents.length) {
+      throw new Error(
+        `index.json went from ${previous.incumbents.length} to ${parsed.incumbents.length} programs`
+      );
+    }
+    if (parsed.generated_at < previous.generated_at) {
+      throw new Error(
+        `index.json from ${parsed.generated_at} is older than the copy in use (${previous.generated_at})`
+      );
+    }
+  }
+  return parsed;
+}

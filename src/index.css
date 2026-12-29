@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --surface-elevated: #ececef;
+  --on-surface: #0d0c0d;
+  --text: #4c4b52;
+  --muted: #5e5d64;
+  --border: #e0dfe4;
+  --border-strong: #c8c6ce;
+  --primary: #e6192e;
+  --tertiary: #ff3b4e;
+  --accent-soft: #fce8ea;
+  --success: #117434;
+  --warning: #925a06;
+  --error: #dc2626;
+  --skyline-base: #1d1b1f;
+  --skyline-mid: #28252b;
+  --skyline-light: #353138;
+}
+
+.dark {
+  --bg: #0d0c0d;
+  --surface: #161517;
+  --surface-elevated: #1e1d20;
+  --on-surface: #f5f5f7;
+  --text: #a1a0a6;
+  --muted: #94929b;
+  --border: #262428;
+  --border-strong: #3a373d;
+  --primary: #e6192e;
+  --tertiary: #ff3b4e;
+  --accent-soft: #2e1418;
+  --success: #22c55e;
+  --warning: #e5a93c;
+  --error: #ff4d5e;
+  --skyline-base: #151417;
+  --skyline-mid: #201e23;
+  --skyline-light: #2d2a30;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-on-surface: var(--on-surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-tertiary: var(--tertiary);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--on-surface);
+  font-family: "Geist", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+.font-mono {
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-headline {
+  text-wrap: balance;
+}
+
+@keyframes pulse-fade {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pixel-pulse {
+  animation: pulse-fade 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-pulse {
+    animation: none;
+  }
+}
+
+.ambient-bottom-glow {
+  background: radial-gradient(
+    ellipse 62% 58% at 50% 100%,
+    color-mix(in srgb, var(--primary) 20%, transparent) 0%,
+    color-mix(in srgb, var(--accent-soft) 55%, transparent) 38%,
+    transparent 76%
+  );
+}

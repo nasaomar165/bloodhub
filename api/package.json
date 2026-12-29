@@ -1,0 +1,10 @@
+{
+  "name": "@bloodhub/api",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/handler.ts",
+  "types": "./src/handler.ts",
+  "dependencies": {
+    "@bloodhub/core": "workspace:*"
+  }
+}
