@@ -1,0 +1,6 @@
+name = "bpip"
+repository = "https://github.com/tryalan-ai/bpip"
+category = "terminal"
+alternatives_to = [
+  { name = "pip", relation = "partial", notes = "Its author describes it as Drop-in Python pip replacement. BloodHub has not compared the two." },
+]

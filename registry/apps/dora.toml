@@ -1,0 +1,6 @@
+name = "dora"
+repository = "https://github.com/butttons/dora"
+category = "development"
+alternatives_to = [
+  { name = "grep", relation = "partial", notes = "Its author describes it as an alternative to grep for AI agents. BloodHub has not compared the two." },
+]

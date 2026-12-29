@@ -1,0 +1,6 @@
+name = "blood-blender"
+repository = "https://github.com/lassejlv/blood-blender"
+category = "productivity"
+alternatives_to = [
+  { name = "blender", relation = "partial", notes = "Its author describes it as a port of Blender. BloodHub has not compared the two." },
+]

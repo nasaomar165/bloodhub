@@ -1,0 +1,4 @@
+name = "discord.blood"
+repository = "https://github.com/infinitytmbots/discord.blood"
+category = "development"
+kind = "library"

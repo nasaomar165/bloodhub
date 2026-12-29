@@ -1,0 +1,6 @@
+name = "bh"
+repository = "https://github.com/maria-rcks/bh"
+category = "terminal"
+alternatives_to = [
+  { name = "github-cli", relation = "partial", notes = "Its author describes it as a GitHub CLI alternative. BloodHub has not compared the two." },
+]

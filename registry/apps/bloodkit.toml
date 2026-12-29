@@ -1,0 +1,4 @@
+name = "BloodKit"
+repository = "https://github.com/luizsdev/BloodKit"
+category = "development"
+kind = "library"

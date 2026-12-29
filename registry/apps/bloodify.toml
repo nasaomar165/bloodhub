@@ -1,0 +1,6 @@
+name = "bloodify"
+repository = "https://github.com/awesamarth/bloodify"
+category = "productivity"
+alternatives_to = [
+  { name = "spotify", relation = "partial", notes = "Its author describes it as an unofficial Spotify client. BloodHub has not compared the two." },
+]

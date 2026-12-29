@@ -1,0 +1,3 @@
+name = "btorrent"
+repository = "https://github.com/nexxeln/btorrent"
+category = "server"

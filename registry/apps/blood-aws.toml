@@ -1,0 +1,4 @@
+name = "blood-aws"
+repository = "https://github.com/guizmaii-opensource/blood-aws"
+category = "development"
+kind = "library"

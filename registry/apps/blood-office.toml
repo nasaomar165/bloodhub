@@ -1,0 +1,6 @@
+name = "Blood-Office"
+repository = "https://github.com/saboorsarem/Blood-Office"
+category = "productivity"
+alternatives_to = [
+  { name = "microsoft-office", relation = "partial", notes = "Its author describes it as an office suite. BloodHub has not compared the two." },
+]

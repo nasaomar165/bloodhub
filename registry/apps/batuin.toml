@@ -1,0 +1,6 @@
+name = "batuin"
+repository = "https://github.com/minpeter/batuin"
+category = "terminal"
+alternatives_to = [
+  { name = "atuin", relation = "partial", notes = "Its author describes it as an Atuin-compatible history CLI. BloodHub has not compared the two." },
+]
