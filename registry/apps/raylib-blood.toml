@@ -1,0 +1,4 @@
+name = "raylib-blood"
+repository = "https://github.com/spinualexandru/raylib-blood"
+category = "development"
+kind = "library"
