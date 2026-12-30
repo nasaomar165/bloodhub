@@ -12,17 +12,17 @@ const SNIPPETS = [
   {
     id: 'rest',
     label: 'Query the REST API (live today)',
-    cmd: 'curl -s "/v1/search?q=grep" | jq \'.items[0] | {id, version, verified_build}\'',
+    cmd: 'curl -s "http://localhost:3000/v1/search?q=grep" | jq \'.items[0] | {id, version, verified_build}\'',
   },
   {
     id: 'registry',
     label: 'Build & validate registry index locally',
-    cmd: 'npm run registry:build && npm test',
+    cmd: 'bun run registry:build && bun run test',
   },
   {
     id: 'cli',
-    label: 'Planned BloodHub CLI (Phase 2 — written in Blood)',
-    cmd: 'bloodhub search pip && bloodhub install bpip',
+    label: 'BloodHub CLI (TypeScript, runs with Bun)',
+    cmd: 'bun cli/bloodhub.ts search grep',
   },
 ];
 
@@ -63,7 +63,7 @@ export function GetCliModal({ open, onClose }: GetCliModalProps) {
                 <h2 id="get-cli-title" className="text-[20px] font-semibold tracking-[-0.02em] text-on-surface">
                   Get BloodHub
                 </h2>
-                <p className="text-[13px] text-text">Phase 1 MVP · TypeScript Registry, API & MCP</p>
+                <p className="text-[13px] text-text">Phase 1 MVP · TypeScript Registry, API, CLI & MCP</p>
               </div>
             </div>
             <button
@@ -78,8 +78,8 @@ export function GetCliModal({ open, onClose }: GetCliModalProps) {
 
           <p className="mt-4 text-[14px] leading-relaxed text-text">
             Phase 1 ships the open TOML registry, deterministic <span className="font-mono text-on-surface">index.json</span>{' '}
-            builder, REST API, and read-only MCP server. The native <span className="font-mono text-on-surface">bloodhub</span>{' '}
-            terminal client written in Blood arrives in Phase 2.
+            builder, REST API, and read-only MCP server. The <span className="font-mono text-on-surface">bloodhub</span>{' '}
+            CLI is written in TypeScript for now; a Blood version will follow once Blood's HTTPS/TLS support matures.
           </p>
 
           <div className="mt-5 space-y-3">
