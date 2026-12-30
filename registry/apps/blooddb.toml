@@ -1,3 +1,6 @@
 name = "BloodDB"
 repository = "https://github.com/0xkernveil/BloodDB"
 category = "data"
+alternatives_to = [
+  { name = "sqlite3", relation = "partial", notes = "Its README tagline is \"SQLite's simplicity. Git's safety\" and its comparison tables benchmark against SQLite. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

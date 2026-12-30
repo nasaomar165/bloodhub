@@ -1,3 +1,7 @@
 name = "blooddesk"
 repository = "https://github.com/Dafenxz0/blooddesk"
 category = "server"
+alternatives_to = [
+  { name = "anydesk", relation = "partial", notes = "A remote desktop suite: \"Control your PC from any browser, desktop, or phone\"; the repo does not mention AnyDesk. BloodHub has not compared the two.", checked = "2026-12-30" },
+  { name = "rustdesk", relation = "partial", notes = "A remote desktop suite: \"Control your PC from any browser, desktop, or phone\"; the repo does not mention RustDesk. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

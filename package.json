@@ -13,7 +13,8 @@
     "test": "vitest run",
     "registry:build": "tsx core/src/cli.ts build",
     "registry:import": "tsx scripts/import-awesome.ts",
-    "registry:sync": "tsx scripts/sync.ts"
+    "registry:sync": "tsx scripts/sync.ts",
+    "registry:quotes": "tsx scripts/check-quotes.ts"
   },
   "workspaces": [
     "core",

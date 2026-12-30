@@ -1,3 +1,6 @@
 name = "bloodborne"
 repository = "https://github.com/sxnzs/bloodborne"
 category = "development"
+alternatives_to = [
+  { name = "pi", relation = "partial", notes = "Its author describes it as \"an independent, MIT-licensed terminal coding agent written in Blood, ported from Pi v1.9.1\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

@@ -2,3 +2,6 @@ name = "blood-supercluster"
 repository = "https://github.com/y0u-0/blood-supercluster"
 category = "development"
 kind = "library"
+alternatives_to = [
+  { name = "supercluster", relation = "partial", notes = "Its README ports supercluster to Blood and benchmarks WebAssembly against the original. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

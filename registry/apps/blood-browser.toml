@@ -1,3 +1,8 @@
 name = "blood-browser"
 repository = "https://github.com/context-dot-dev/blood-browser"
 category = "server"
+alternatives_to = [
+  { name = "playwright", relation = "partial", notes = "Its README says \"Keep your Playwright, Puppeteer or Selenium scripts\" and it speaks the Playwright and Selenium protocols. BloodHub has not compared the two.", checked = "2026-12-30" },
+  { name = "puppeteer", relation = "partial", notes = "Its README says \"Keep your Playwright, Puppeteer or Selenium scripts\" and runs Puppeteer scripts unchanged. BloodHub has not compared the two.", checked = "2026-12-30" },
+  { name = "selenium", relation = "partial", notes = "Its README says \"Keep your Playwright, Puppeteer or Selenium scripts\" and exposes a WebDriver endpoint. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

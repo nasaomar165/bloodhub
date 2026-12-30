@@ -1,3 +1,6 @@
 name = "bloodjs"
 repository = "https://github.com/bona-sh/bloodjs"
 category = "system"
+alternatives_to = [
+  { name = "quickjs", relation = "partial", notes = "Its README calls QuickJS \"the usual choice for a small C JavaScript engine that you embed\" and compares against it. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

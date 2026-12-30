@@ -1,106 +1,90 @@
 # BloodHub
 
-An open app store for software written in **Blood**: browse projects, find Blood alternatives to the programs you use, and compare them.
+Open-source app store, package registry, and alternative-finder for projects written in the **Blood** programming language. Unofficial.
 
-BloodHub is a community project. It is not affiliated with Anomaly or the Blood language team.
+## Status & Data Honesty
 
-## Status
+- BloodHub indexes **169** open-source Blood projects imported from [`devswha/awesome-blood`](https://github.com/devswha/awesome-blood) (CC0-1.0), **99** incumbent programs, and **21** shared features.
+- Snapshot data lives in `registry/snapshots/github-snapshot.json` (captured `2026-12-28T00:00:00Z`) and is validated strictly with Zod (`core/src/snapshot.ts`), including 64-character lowercase hex `sha256` digests and `https://github.com/` release URLs.
+- Star counts belong to each project's own GitHub repository.
+- Feature claims live in `registry/claims/{appId}.toml`. On `2026-12-30` BloodHub read **106** apps' own repository READMEs and recorded **193** claims — each a verbatim one-line quote with a line-anchored `evidence` URL on the project's `README.md`, `source = "extracted"`, and a `checked` date. No claim was written without a matching line in that repository.
+- `alternatives_to` notes only state what the project's own repository says; where BloodHub (not the author) makes the link, the note says so, and every entry carries a `checked` date.
+- Release archives, platforms, and build checks are marked unknown / not checked until `registry:sync` reads GitHub releases with checksums. No project currently has `verified_build: true`.
+- Blocked apps or compromised release files in `registry/security.toml` suppress `install_command` (`null`) and download `files` (`[]`), expose `blocked_reason`, and sort after non-blocked entries.
 
-- 169 projects, first imported from [devswha/awesome-blood](https://github.com/devswha/awesome-blood) (CC0-1.0).
-- Stars, licenses and descriptions come from that import until the GitHub sync runs.
-- No build is verified, and no feature claims are documented yet, so comparisons show "unknown".
-- The `bloodhub` command line client shown in the UI is planned and does not exist yet.
+## Repository Layout
 
-Listing a project does not mean it is safe. Check the source before you run it.
-
-## Add your app
-
-Open a pull request that adds one file, `registry/apps/<id>.toml`. The id is lowercase letters, digits, `.`, `_` or `-`.
-
-```toml
-name = "my-app"
-repository = "https://github.com/you/my-app"
-category = "terminal"
+```text
+bloodhub/
+├── registry/               # TOML manifests, taxonomy, security policy & snapshot
+│   ├── apps/               # 169 project manifests
+│   ├── snapshots/          # github-snapshot.json
+│   ├── incumbents.toml     # Popular programs Blood tools can replace
+│   ├── features.toml       # Unified feature taxonomy
+│   └── security.toml       # Blocked apps, versions, or file hashes
+├── scripts/                # awesome-blood importer and GitHub API sync
+├── core/                   # Registry loader, Zod validation, search/compare engine & index builder
+├── api/                    # Runtime-agnostic REST API + read-only MCP server (POST /mcp)
+├── checker/                # Automated .blood source red-flag scanner
+├── src/                    # React + Tailwind CSS web UI (served by server.ts)
+├── .github/workflows/      # CI check + daily registry sync workflows (Bun)
+└── server.ts               # Express server mounting API, /api/checker/scan, /healthz, and SPA
 ```
 
-`category` is one of `data`, `development`, `games`, `productivity`, `server`, `social`, `system`, `terminal`.
+## Package Manager & Scripts
 
-If your app replaces a program listed in `registry/incumbents.toml`, say so:
-
-```toml
-alternatives_to = [
-  { name = "grep", relation = "partial", notes = "What it covers and what is missing." },
-]
-```
-
-Do not add stars, versions or checksums by hand. The sync reads them from GitHub.
-
-## Run it locally
-
-You need [Bun](https://bun.sh) and Node.js 22 or later. `bun run start` uses Linux/macOS shell syntax.
+This repository uses **Bun** workspaces (`bun.lock` + `package.json` `workspaces`).
 
 ```bash
+# Install dependencies
 bun install
-bun run dev            # development server on http://localhost:3000
 
+# Rebuild registry/dist/index.json from TOML manifests + snapshot
+bun run registry:build
+
+# Import additional entries from a devswha/awesome-blood catalog.json
+bun run registry:import -- path/to/catalog.json
+
+# Sync stars, releases, languages, and sha256 digests from GitHub API
+GITHUB_TOKEN=... bun run registry:sync
+
+# Start development server (port 3000)
+bun run dev
+
+# Type-check, test, and build production bundle
 bun run lint
 bun run test
 bun run build
-bun run start          # production server, after the build
+
+# Run production server (sets NODE_ENV=production)
+bun run start
 ```
 
-`PORT` changes the port.
+## API & MCP Endpoints
 
-## Registry data
+- `GET /healthz` — Health check returning `{ ok, apps }`
+- `GET /openapi.json` — OpenAPI specification
+- `GET /v1/index.json` — Full built registry index
+- `GET /v1/categories` — App categories
+- `GET /v1/features` — Feature taxonomy
+- `GET /v1/resolve?q=` — Resolve free-text phrases to feature IDs
+- `GET /v1/search?q=&category=&sort=&limit=` — Search and filter apps (limit up to `500`)
+- `GET /v1/apps/{id}` — Full app manifest, claims, comparison notes, and release files
+- `GET /v1/alternatives/{program}` — Blood alternatives for a known incumbent tool
+- `GET /v1/compare?apps=a,b&features=...` — Side-by-side feature comparison
+- `POST /mcp` — Read-only remote MCP server endpoint
+- `POST /api/checker/scan` — Interactive `.blood` source red-flag scanner
 
-| Path | Content |
-| --- | --- |
-| `registry/apps/` | One manifest per project |
-| `registry/incumbents.toml` | Programs that Blood projects can replace |
-| `registry/features.toml` | Feature names used in comparisons |
-| `registry/security.toml` | Blocked apps, versions or file hashes |
-| `registry/snapshots/` | Data read from GitHub |
+All API endpoints and `/api/checker/scan` share an in-memory per-IP rate limiter (60 req/min, IPv4 / IPv6 `/64` keyed, automatic expired-window cleanup) with `trust proxy` set to `1`.
 
-To refresh the data yourself:
+## Environment Variables
 
-```bash
-GITHUB_TOKEN=... bun run registry:sync
-```
+See `.env.example`:
 
-The **Sync registry** workflow does this daily. A project that fails to sync keeps its previous data, and the workflow can still finish green, so check the `Synced X/169` line in its log.
+- `PORT` — Server listen port (default `3000`)
+- `APP_URL` — Public base URL for self-referential links and API metadata
+- `GITHUB_TOKEN` — Optional; used only by `registry:sync` and the daily GitHub Actions workflow
 
-A download is listed only when GitHub provides a SHA-256 digest for it.
+## Credit
 
-## API
-
-| Endpoint | Returns |
-| --- | --- |
-| `GET /v1/index.json` | The whole registry |
-| `GET /v1/search?q=` | Search results |
-| `GET /v1/apps/{id}` | One app |
-| `GET /v1/alternatives/{program}` | Blood alternatives to a program |
-| `GET /v1/categories` | Categories |
-| `GET /v1/features` | Features |
-| `GET /v1/resolve?q=` | Features read from a phrase |
-| `GET /v1/compare?apps=a,b` | Side-by-side comparison |
-| `GET /openapi.json` | API description |
-| `POST /mcp` | Read-only MCP server for AI agents |
-
-The API allows 60 requests a minute per address.
-
-## Project layout
-
-```text
-registry/   data
-scripts/    import and GitHub sync
-core/       loading, validation, search
-api/        REST and MCP handlers
-checker/    red-flag scan for .blood source
-src/        web interface (React, Tailwind CSS)
-server.ts   web server
-```
-
-## Credits
-
-- The registry design is inspired by [Rustyard](https://github.com/rustyardorg/rustyard).
-- The first project list comes from [awesome-blood](https://github.com/devswha/awesome-blood).
+The registry design, REST/MCP contracts, and claim model follow [Rustyard](https://github.com/rustyardorg/rustyard) (MIT License). Initial project entries come from [`devswha/awesome-blood`](https://github.com/devswha/awesome-blood) (CC0-1.0).

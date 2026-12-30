@@ -1,3 +1,6 @@
 name = "bloodfetch (0xmmhh)"
 repository = "https://github.com/0xmmhh/bloodfetch"
 category = "terminal"
+alternatives_to = [
+  { name = "onefetch", relation = "partial", notes = "Its README says bloodfetch is \"inspired by Onefetch\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

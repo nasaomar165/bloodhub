@@ -1,3 +1,6 @@
 name = "batatui"
 repository = "https://github.com/orhun/batatui"
 category = "terminal"
+alternatives_to = [
+  { name = "ratatui", relation = "partial", notes = "Its author describes it as \"an experimental port of Ratatui from Rust to Blood\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

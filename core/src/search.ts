@@ -287,6 +287,7 @@ export function searchApps(index: RegistryIndex, params: SearchParams): SearchRe
   }
 
   const ranked: Ranked[] = [];
+  const featureById = new Map(index.features.map((f) => [f.id, f]));
 
   for (const app of index.apps) {
     if (categoryNorm && normalize(app.category) !== categoryNorm) continue;
@@ -303,13 +304,13 @@ export function searchApps(index: RegistryIndex, params: SearchParams): SearchRe
     if (violatesWithout) continue;
 
     // Strict need exclusion
-    let hasUnknownNeed = false;
+    const unknownNeedIds: string[] = [];
     let lacksNeed = false;
     let partialNeedCount = 0;
     for (const fid of needIds) {
       const claim = claimForOs(app, fid, params.os);
       if (!claim) {
-        hasUnknownNeed = true;
+        unknownNeedIds.push(fid);
       } else if (claim.state === 'no' || claim.state === 'planned') {
         lacksNeed = true;
       } else if (claim.state === 'partial' || claim.state === 'plugin') {
@@ -317,9 +318,17 @@ export function searchApps(index: RegistryIndex, params: SearchParams): SearchRe
       }
     }
     if (lacksNeed) continue;
-    if (hasUnknownNeed && !params.include_unknown) {
-      unknownLeftOut += 1;
-      continue;
+    const hasUnknownNeed = unknownNeedIds.length > 0;
+    if (hasUnknownNeed) {
+      const appliesToApp = unknownNeedIds.every((fid) => {
+        const applies = featureById.get(fid)?.applies_to;
+        return !applies || applies.length === 0 || applies.includes(app.category);
+      });
+      if (!appliesToApp) continue;
+      if (!params.include_unknown) {
+        unknownLeftOut += 1;
+        continue;
+      }
     }
 
     let score = 0;

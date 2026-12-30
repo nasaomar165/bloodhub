@@ -41,7 +41,7 @@ describe('registry & core builder', () => {
 });
 
 describe('search, alternatives, feature resolution & compare', () => {
-  it('finds bpip for pip and dora for grep via alternatives_to', () => {
+  it('finds bpip for pip and bloodtop for btop via alternatives_to', () => {
     const pipRes = searchApps(index, {
       query: 'pip',
       filter: {},
@@ -54,16 +54,16 @@ describe('search, alternatives, feature resolution & compare', () => {
     expect(pipRes.items[0]?.alternative_to?.name).toBe('pip');
     expect(pipRes.items[0]?.alternative_to?.relation).toBe('partial');
 
-    const grepRes = searchApps(index, {
-      query: 'grep',
+    const btopRes = searchApps(index, {
+      query: 'btop',
       filter: {},
       need: [],
       without: [],
       include_unknown: false,
       limit: 10,
     });
-    expect(grepRes.items[0]?.id).toBe('dora');
-    expect(grepRes.items[0]?.alternative_to?.name).toBe('grep');
+    expect(btopRes.items[0]?.id).toBe('bloodtop');
+    expect(btopRes.items[0]?.alternative_to?.name).toBe('btop');
   });
 
   it('resolves positive and negated features deterministically', () => {
@@ -75,6 +75,9 @@ describe('search, alternatives, feature resolution & compare', () => {
 
   it('strictly filters with need and counts unknown_left_out', () => {
     const withClaims = structuredClone(loaded);
+    // Isolate this test from the live registry claims: only bloodshot gets a
+    // gpu-rendering claim so the need-filter assertions stay deterministic.
+    withClaims.claimsByApp = {};
     withClaims.claimsByApp.bloodshot = [
       {
         feature: 'gpu-rendering',
@@ -89,6 +92,9 @@ describe('search, alternatives, feature resolution & compare', () => {
     ];
     const claimedIndex = buildIndex(withClaims);
 
+    const gpuApplies = claimedIndex.features.find((f) => f.id === 'gpu-rendering')?.applies_to ?? [];
+    const gpuEligibleCount = claimedIndex.apps.filter((a) => gpuApplies.includes(a.category)).length;
+
     const res = searchApps(claimedIndex, {
       query: '',
       filter: {},
@@ -98,7 +104,7 @@ describe('search, alternatives, feature resolution & compare', () => {
       limit: 20,
     });
     expect(res.items.map((i) => i.id)).toEqual(['bloodshot']);
-    expect(res.features.unknown_left_out).toBe(claimedIndex.apps.length - 1);
+    expect(res.features.unknown_left_out).toBe(gpuEligibleCount - 1);
 
     const wide = searchApps(claimedIndex, {
       query: '',
@@ -108,8 +114,19 @@ describe('search, alternatives, feature resolution & compare', () => {
       include_unknown: true,
       limit: 500,
     });
-    expect(wide.items.length).toBe(claimedIndex.apps.length);
+    expect(wide.items.length).toBe(gpuEligibleCount);
+    expect(wide.items.every((i) => gpuApplies.includes(i.category))).toBe(true);
     expect(wide.features.unknown_left_out).toBe(0);
+
+    const universal = searchApps(claimedIndex, {
+      query: '',
+      filter: {},
+      need: ['mcp-server'],
+      without: [],
+      include_unknown: true,
+      limit: 500,
+    });
+    expect(universal.items.length).toBe(claimedIndex.apps.length);
   });
 
   it('compares apps side by side with null for unknown claims', () => {
@@ -178,8 +195,8 @@ describe('search, alternatives, feature resolution & compare', () => {
   });
 
   it('returns alternatives ordered full first then partial', () => {
-    const inc = findAlternatives(index, 'grep');
-    expect(inc?.alternatives[0]?.id).toBe('dora');
+    const inc = findAlternatives(index, 'pip');
+    expect(inc?.alternatives[0]?.id).toBe('bpip');
   });
 
   it('tightens search so "regex" and "e" do not return all apps', () => {
@@ -292,7 +309,7 @@ describe('REST API and remote read-only MCP contract', () => {
 
   it('strips install_command and files for blocked apps and ranks them last in all sorts', () => {
     const blockedLoaded = structuredClone(loaded);
-    const target = 'dora';
+    const target = 'bpip';
     blockedLoaded.security.block.push({
       app: target,
       reason: 'Compromised test release',
@@ -321,11 +338,11 @@ describe('REST API and remote read-only MCP contract', () => {
       expect(last?.install_command).toBeNull();
     }
 
-    const alt = findAlternatives(blockedIndex, 'grep');
+    const alt = findAlternatives(blockedIndex, 'pip');
     expect(alt?.alternatives[0]?.blocked_reason).toBe('Compromised test release');
     expect(alt?.alternatives[0]?.install_command).toBeNull();
 
-    const cmp = compareApps(blockedIndex, ['dora', 'bpip']);
+    const cmp = compareApps(blockedIndex, ['bpip', 'dora']);
     expect(cmp.apps[0]?.blocked_reason).toBe('Compromised test release');
 
     // Single sha256 block strips only that archive without blocking the whole app

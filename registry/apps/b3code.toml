@@ -1,3 +1,6 @@
 name = "b3code"
 repository = "https://github.com/maria-rcks/b3code"
 category = "development"
+alternatives_to = [
+  { name = "t3-code", relation = "partial", notes = "Its author describes it as \"the server of T3 Code, rewritten in Blood, for Linux\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

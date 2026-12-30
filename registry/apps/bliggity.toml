@@ -1,3 +1,6 @@
 name = "bliggity"
 repository = "https://github.com/Den1zzDev/bliggity"
 category = "terminal"
+alternatives_to = [
+  { name = "ziggity", relation = "partial", notes = "Its author says it \"is an unofficial fork and rewrite of\" ziggity in Blood. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

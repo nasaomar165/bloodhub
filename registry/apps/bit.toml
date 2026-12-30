@@ -1,3 +1,6 @@
 name = "bit"
 repository = "https://github.com/maria-rcks/bit"
 category = "terminal"
+alternatives_to = [
+  { name = "git", relation = "partial", notes = "Its author describes it as \"git for Linux, written in Blood: the everyday commands with the output, files and exit codes of git 2.47.3\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]
