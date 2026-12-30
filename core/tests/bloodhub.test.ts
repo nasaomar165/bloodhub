@@ -225,7 +225,7 @@ describe('search, alternatives, feature resolution & compare', () => {
 describe('REST API and remote read-only MCP contract', () => {
   const get = (pathAndQuery: string) =>
     handleApiRequest(
-      { method: 'GET', url: `https://bloodhub.dev${pathAndQuery}`, body: null, protocolVersion: null },
+      { method: 'GET', url: `https://bloodhub-store.vercel.app${pathAndQuery}`, body: null, protocolVersion: null },
       index
     );
 
@@ -253,7 +253,7 @@ describe('REST API and remote read-only MCP contract', () => {
       handleApiRequest(
         {
           method: 'POST',
-          url: 'https://bloodhub.dev/mcp',
+          url: 'https://bloodhub-store.vercel.app/mcp',
           body: new TextEncoder().encode(JSON.stringify(payload)),
           protocolVersion: proto,
         },
@@ -288,7 +288,7 @@ describe('REST API and remote read-only MCP contract', () => {
     expect(batch.status).toBe(400);
 
     const big = handleApiRequest(
-      { method: 'POST', url: 'https://bloodhub.dev/mcp', body: null, protocolVersion: null },
+      { method: 'POST', url: 'https://bloodhub-store.vercel.app/mcp', body: null, protocolVersion: null },
       index
     );
     expect(big.status).toBe(413);
