@@ -174,7 +174,7 @@ export function WhyBloodHub({ onNavigate }: WhyBloodHubProps) {
           </h3>
           <p className="mt-2.5 text-[14.5px] leading-[1.6] text-text">
             Every app is a small TOML manifest tracked in Git, keeping unchecked details explicitly
-            null. A native CLI is planned for Phase 2.
+            null. A TypeScript CLI ships today; a Blood one will follow.
           </p>
         </article>
 
