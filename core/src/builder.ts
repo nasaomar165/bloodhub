@@ -1,3 +1,4 @@
+import type { SnapshotApp } from './types.ts';
 import { LoadedRegistry, normalize } from './loader.ts';
 import {
   AlternativeLink,
@@ -20,10 +21,25 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
   }
 
   const apps: IndexApp[] = loaded.manifests.map(({ id, manifest }) => {
-    const snap = loaded.snapshot.apps[id];
-    if (!snap) {
-      throw new Error(`Missing offline snapshot entry for app "${id}".`);
-    }
+    // A newly added app has no snapshot entry until the next daily sync.
+    const snap: SnapshotApp = loaded.snapshot.apps[id] ?? {
+      description: manifest.description ?? manifest.name,
+      license: 'Unknown',
+      stars: 0,
+      repo_created_at: null,
+      blood_share: null,
+      language: manifest.language ?? 'Unknown',
+      version: null,
+      released_at: null,
+      verified_build: null,
+      provenance: null,
+      new_project: null,
+      large_repo: null,
+      good_to_know: null,
+      platforms: null,
+      files: [],
+      security_scan: null,
+    };
 
     const alternatives_to: AlternativeLink[] = manifest.alternatives_to.map((entry) => {
       if (typeof entry === 'string') {
