@@ -77,8 +77,8 @@ app.use((req: Request, res: Response, next) => {
 
   const normalizedUrl =
     pathOnly === '/api/info'
-      ? `https://bloodhub.dev/`
-      : `https://bloodhub.dev${req.originalUrl}`;
+      ? `https://bloodhub-store.vercel.app/`
+      : `https://bloodhub-store.vercel.app${req.originalUrl}`;
 
   const rawBody = (req as Request & { rawBody?: Uint8Array | null }).rawBody ?? null;
   const protoHeader = req.headers['mcp-protocol-version'];
