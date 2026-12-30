@@ -12,6 +12,8 @@
 [![CLI + MCP](https://img.shields.io/badge/Interfaces-CLI_%7C_REST_%7C_MCP-D6182C?style=flat-square&labelColor=1E1D20)](#api--mcp-endpoints)
 [![Runtime](https://img.shields.io/badge/Runtime-Bun-FBF0DF?style=flat-square&logo=bun&logoColor=FBF0DF&labelColor=1E1D20)](#package-manager--scripts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-35333A?style=flat-square&labelColor=1E1D20)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/nasaomar165/bloodhub/check.yml?style=flat-square&label=CI&labelColor=1E1D20)](https://github.com/nasaomar165/bloodhub/actions/workflows/check.yml)
+[![GitHub Stars](https://img.shields.io/github/stars/nasaomar165/bloodhub?style=flat-square&color=FF2442&labelColor=1E1D20)](https://github.com/nasaomar165/bloodhub/stargazers)
 
 </div>
 
