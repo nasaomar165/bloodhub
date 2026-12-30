@@ -16,7 +16,7 @@ Run these from the repository root:
 
 ```bash
 bun install
-bun run dev                          # starts the API on https://bloodhub-store.vercel.app
+bun run dev                          # starts a local API on http://localhost:3000
 ```
 
 In a second terminal:

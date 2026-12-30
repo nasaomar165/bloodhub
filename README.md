@@ -6,6 +6,8 @@
 
 **Open-source app store, package registry, and alternative-finder for projects written in the Blood programming language.** *(Unofficial)*
 
+**Try it live:** <https://bloodhub-store.vercel.app>
+
 [![Blood Apps](https://img.shields.io/badge/Blood_Apps-169-D6182C?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
 [![Incumbents](https://img.shields.io/badge/Incumbents-99-58555E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
 [![Claims](https://img.shields.io/badge/Claims-188_extracted-FF3B4E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
@@ -121,7 +123,7 @@ bun cli/bloodhub.ts --help
 
 Exit codes: `0` ok, `1` network or server error, `2` wrong usage, `3` nothing matched, `4` red flags to review.
 
-It talks to `http://localhost:3000` by default (start it with `bun run dev`). Use `--api <url>` or `BLOODHUB_API` for another server. See `cli/README.md` for all options.
+It talks to `https://bloodhub-store.vercel.app` by default. Use `--api http://localhost:3000` (or `BLOODHUB_API`) to target a local `bun run dev` server. See `cli/README.md` for all options.
 
 ## API & MCP Endpoints
 
