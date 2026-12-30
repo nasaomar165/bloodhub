@@ -1,3 +1,6 @@
 name = "v8-blood"
 repository = "https://github.com/yvescomputer/v8-blood"
 category = "system"
+alternatives_to = [
+  { name = "v8", relation = "partial", notes = "Its author describes it as \"a JavaScript engine: V8, rewritten in Blood\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

@@ -1,3 +1,6 @@
 name = "uq"
 repository = "https://github.com/kaumnen/uq"
 category = "terminal"
+alternatives_to = [
+  { name = "yq", relation = "partial", notes = "Its README says \"uq started as a port of yq by Mike Farah and its contributors\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

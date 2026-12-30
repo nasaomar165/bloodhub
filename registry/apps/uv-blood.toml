@@ -2,5 +2,5 @@ name = "uv-blood"
 repository = "https://github.com/wired-layer-co-labs/uv-blood"
 category = "terminal"
 alternatives_to = [
-  { name = "uv", relation = "partial", notes = "Its author describes it as a rewrite of uv. BloodHub has not compared the two." },
+  { name = "uv", relation = "partial", notes = "Its author describes it as \"a from-scratch rewrite of uv (the Python package and project manager) in pure Blood\". BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
