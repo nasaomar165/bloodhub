@@ -20,7 +20,7 @@
   "workspaces": [
     "core",
     "api",
-    "checker"و
+    "checker",
     "web"
   ],
   "dependencies": {
