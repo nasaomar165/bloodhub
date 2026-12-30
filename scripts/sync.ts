@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { loadRegistryFromDisk } from '../core/src/loader.ts';
 import { toSnapshot } from './github.ts';
+import type { SnapshotApp } from '../core/src/types.ts';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) throw new Error('Set GITHUB_TOKEN (the unauthenticated limit is too low for the registry).');
@@ -23,7 +24,18 @@ for (const { id, manifest } of manifests) {
     if (!repo) throw new Error('repository not found');
     const release = await get(`repos/${slug}/releases/latest`);
     const languages = (await get(`repos/${slug}/languages`)) ?? {};
-    snapshot.apps[id] = toSnapshot(repo, release, languages);
+    const old = snapshot.apps[id];
+    const next: SnapshotApp = toSnapshot(repo, release, languages);
+    // Keep scan results only while they still describe the same release.
+    if (old && old.version === next.version) {
+      next.security_scan = old.security_scan;
+      const hashes = (files: Array<{ sha256: string }>) => files.map((f) => f.sha256).sort().join();
+      if (hashes(old.files) === hashes(next.files)) {
+        snapshot.apps[id] = { ...next, provenance: old.provenance, verified_build: old.verified_build };
+        continue;
+      }
+    }
+    snapshot.apps[id] = next;
   } catch (error) {
     failed.push(`${id}: ${(error as Error).message}`);
   }
