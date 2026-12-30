@@ -56,8 +56,8 @@ description = "Divides a single terminal or workspace window into multiple tiled
 [[feature]]
 id = "gpu-rendering"
 name = "GPU rendering"
-aliases = ["gpu", "gpu accelerated", "hardware acceleration"]
-applies_to = ["terminal", "development", "games"]
+aliases = ["gpu", "gpu accelerated", "hardware acceleration", "metal gpu", "webgpu", "direct2d"]
+applies_to = ["terminal", "development", "games", "productivity", "system"]
 description = "Draws terminal glyphs or UI views using hardware-accelerated GPU pipelines."
 
 [[feature]]
@@ -100,3 +100,47 @@ id = "zero-gc"
 name = "No garbage collector"
 aliases = ["gc-free", "compile-time ownership"]
 description = "Runs natively with compile-time memory ownership checking and no tracing garbage collector."
+
+[[feature]]
+id = "mcp-server"
+name = "MCP server"
+aliases = ["model context protocol", "mcp tools", "stdio mcp"]
+description = "Exposes tools to AI agents over the Model Context Protocol."
+
+[[feature]]
+id = "wasm-target"
+name = "WebAssembly support"
+aliases = ["wasm", "webassembly", "runs in browser"]
+description = "Compiles to or runs as WebAssembly in browsers or Wasm runtimes."
+
+[[feature]]
+id = "local-first"
+name = "Local-first"
+aliases = ["local storage", "zero-network", "works offline", "offline-first"]
+description = "Stores and processes data locally on the user's machine without requiring cloud servers."
+
+[[feature]]
+id = "headless-mode"
+name = "Headless mode"
+aliases = ["headless", "no browser", "without a browser"]
+applies_to = ["development", "productivity", "server", "terminal"]
+description = "Runs rendering, automation, or testing without opening a graphical window or browser engine."
+
+[[feature]]
+id = "lsp-support"
+name = "LSP integration"
+aliases = ["language server", "eglot", "lsp"]
+applies_to = ["development", "terminal"]
+description = "Provides or integrates with Language Server Protocol diagnostics, completion, and navigation."
+
+[[feature]]
+id = "single-binary"
+name = "Single binary"
+aliases = ["single file binary", "zero dependencies", "zero deps"]
+description = "Ships as a self-contained single executable with no external runtime required."
+
+[[feature]]
+id = "plugin-system"
+name = "Plugin system"
+aliases = ["plugin architecture", "native plugins", "extensible plugins"]
+description = "Loads third-party or user plugins to extend core behavior."

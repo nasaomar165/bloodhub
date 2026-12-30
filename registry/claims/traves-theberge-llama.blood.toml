@@ -1,0 +1,3 @@
+# Claims for traves-theberge-llama.blood, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+gpu-rendering = { state = "partial", source = "extracted", evidence = "https://github.com/Traves-Theberge/llama.blood/blob/HEAD/README.md#L54", quote = "To use an NVIDIA GPU, add", checked = "2026-12-30", note = "GPU acceleration is optional (--gpu-layers)." }

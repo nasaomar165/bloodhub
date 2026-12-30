@@ -1,0 +1,6 @@
+# Claims for napkin-canvas, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+local-first = { state = "yes", source = "extracted", evidence = "https://github.com/rassul-red/napkin-canvas/blob/HEAD/README.md#L59", quote = "no cloud: a board is a folder", checked = "2026-12-30" }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/rassul-red/napkin-canvas/blob/HEAD/README.md#L136", quote = "add a local MCP server with the command", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/rassul-red/napkin-canvas/blob/HEAD/README.md#L245", quote = "the graphics card (Metal or Vulkan)", checked = "2026-12-30" }
+headless-mode = { state = "partial", source = "extracted", evidence = "https://github.com/rassul-red/napkin-canvas/blob/HEAD/README.md#L130", quote = "need no window and no server", checked = "2026-12-30", note = "The shot, pdf, inspect and patch commands run without a window or display." }

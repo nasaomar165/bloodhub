@@ -1,0 +1,6 @@
+# Claims for uq, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+comment-preserving = { state = "yes", source = "extracted", evidence = "https://github.com/kaumnen/uq/blob/HEAD/README.md#L26", quote = "keeps comments, anchors and the order of keys", checked = "2026-12-30" }
+json-query = { state = "partial", source = "extracted", evidence = "https://github.com/kaumnen/uq/blob/HEAD/README.md#L142", quote = "some parts of jq", checked = "2026-12-30", note = "Implements a jq-style expression language; some parts of jq are listed as not supported yet." }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/kaumnen/uq/blob/HEAD/README.md#L98", quote = "`uq mcp` is an MCP server", checked = "2026-12-30" }
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/kaumnen/uq/blob/HEAD/README.md#L27", quote = "one 3 MB binary, nothing else to install", checked = "2026-12-30" }

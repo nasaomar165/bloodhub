@@ -1,0 +1,3 @@
+# Claims for murmur, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/mattmartinez/Murmur/blob/HEAD/README.md#L119", quote = "Murmur uses the CPU while the card is missing or too full", checked = "2026-12-30", note = "GPU compute for speech recognition; falls back to CPU when the card is missing." }

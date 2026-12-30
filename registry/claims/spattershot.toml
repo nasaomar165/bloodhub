@@ -1,0 +1,4 @@
+# Claims for spattershot, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/ahmethacibalgil/spattershot/blob/HEAD/README.md#L8", quote = "GPU auto-redact screenshot studio", checked = "2026-12-30" }
+local-first = { state = "yes", source = "extracted", evidence = "https://github.com/ahmethacibalgil/spattershot/blob/HEAD/README.md#L35", quote = "locally", checked = "2026-12-30", note = "Sensitive data is detected 100% locally with native OS OCR." }

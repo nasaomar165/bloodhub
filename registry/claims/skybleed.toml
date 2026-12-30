@@ -1,0 +1,3 @@
+# Claims for skybleed, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/ribelo/skybleed/blob/HEAD/README.md#L10", quote = "MCP & CLI desktop reflex runner", checked = "2026-12-30" }

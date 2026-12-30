@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Search, Terminal } from 'lucide-react';
+import { ArrowRight, Search, Terminal, X } from 'lucide-react';
 import type {
   CategoryRecord,
   FeatureRecord,
@@ -21,6 +21,7 @@ import { AgentsView } from './components/AgentsView.tsx';
 import { AboutView } from './components/AboutView.tsx';
 import { ScanStackModal } from './components/ScanStackModal.tsx';
 import { GetCliModal } from './components/GetCliModal.tsx';
+import { WhyBloodHub } from './components/WhyBloodHub.tsx';
 import { fetchWithRetry } from './utils/fetchWithRetry.ts';
 
 function parseRouteFromLocation(): ViewRoute {
@@ -97,12 +98,15 @@ export default function App() {
     return true;
   });
   const [heroQuery, setHeroQuery] = useState('');
+  const [heroSearchOpen, setHeroSearchOpen] = useState(false);
+  const [heroActiveIndex, setHeroActiveIndex] = useState(-1);
   const [index, setIndex] = useState<RegistryIndexSummary | null>(null);
   const [categories, setCategories] = useState<CategoryRecord[]>([]);
   const [features, setFeatures] = useState<FeatureRecord[]>([]);
   const [scanOpen, setScanOpen] = useState(false);
   const [cliOpen, setCliOpen] = useState(false);
   const heroSearchRef = useRef<HTMLInputElement>(null);
+  const heroSearchBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -150,11 +154,29 @@ export default function App() {
       ) {
         e.preventDefault();
         heroSearchRef.current?.focus();
+        setHeroSearchOpen(true);
+        setHeroActiveIndex(-1);
+      } else if (e.key === 'Escape' && heroSearchOpen) {
+        setHeroSearchOpen(false);
+        setHeroActiveIndex(-1);
+        heroSearchRef.current?.blur();
       }
     }
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [route.page]);
+  }, [route.page, heroSearchOpen]);
+
+  useEffect(() => {
+    if (!heroSearchOpen) return;
+    function handleOutsideClick(e: MouseEvent) {
+      if (heroSearchBoxRef.current && !heroSearchBoxRef.current.contains(e.target as Node)) {
+        setHeroSearchOpen(false);
+        setHeroActiveIndex(-1);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [heroSearchOpen]);
 
   useEffect(() => {
     function onPopState() {
@@ -174,12 +196,74 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  const cleanHeroQuery = heroQuery.trim().replace(/^\/+/, '').trim();
+
   function submitHeroSearch(e: React.FormEvent) {
     e.preventDefault();
-    navigate({ page: 'catalog', query: heroQuery.trim() });
+    const preview = heroSearchMatches.slice(0, 3);
+    if (heroSearchOpen && heroActiveIndex >= 0 && preview[heroActiveIndex]) {
+      setHeroSearchOpen(false);
+      navigate({ page: 'app', id: preview[heroActiveIndex].app.id });
+      return;
+    }
+    setHeroSearchOpen(false);
+    navigate({ page: 'catalog', query: cleanHeroQuery || undefined });
   }
 
   const totalApps = index?.apps.length ?? 0;
+  const heroSearchMatches = useMemo(() => {
+    const apps = index?.apps ?? [];
+    const q = cleanHeroQuery.toLowerCase();
+    const results: Array<{
+      app: (typeof apps)[number];
+      score: number;
+      matchedAltName: string | null;
+    }> = [];
+
+    for (const app of apps) {
+      const blockedPenalty = app.blocked_reason ? -1000 : 0;
+      if (!q) {
+        results.push({
+          app,
+          score: blockedPenalty + (app.alternatives_to.length > 0 ? 10 : 0),
+          matchedAltName: app.alternatives_to[0]?.name ?? null,
+        });
+        continue;
+      }
+
+      const idLower = app.id.toLowerCase();
+      const nameLower = app.name.toLowerCase();
+      const catLower = app.category.toLowerCase();
+      const descLower = app.description.toLowerCase();
+      const matchedAlt = app.alternatives_to.find(
+        (alt) => alt.id.toLowerCase().includes(q) || alt.name.toLowerCase().includes(q)
+      );
+
+      let score = 0;
+      if (idLower === q || nameLower === q) score += 220;
+      else if (matchedAlt && (matchedAlt.id.toLowerCase() === q || matchedAlt.name.toLowerCase() === q)) score += 200;
+      else if (idLower.includes(q) || nameLower.includes(q)) score += 110;
+      else if (matchedAlt) score += 90;
+      else if (catLower.includes(q)) score += 45;
+      else if (descLower.includes(q)) score += 25;
+      else continue;
+
+      results.push({
+        app,
+        score: score + blockedPenalty,
+        matchedAltName: matchedAlt?.name ?? app.alternatives_to[0]?.name ?? null,
+      });
+    }
+
+    results.sort((a, b) => {
+      const aBlocked = Boolean(a.app.blocked_reason);
+      const bBlocked = Boolean(b.app.blocked_reason);
+      if (aBlocked !== bBlocked) return aBlocked ? 1 : -1;
+      return b.score - a.score || b.app.stars - a.app.stars || a.app.id.localeCompare(b.app.id);
+    });
+    return results;
+  }, [index, cleanHeroQuery]);
+
   const popularPicks = useMemo(() => {
     const apps = index?.apps ?? [];
     return [...apps]
@@ -247,20 +331,147 @@ export default function App() {
                       : `The BloodHub store lists ${totalApps} open-source projects written in Blood.`}
                   </p>
 
-                  <form onSubmit={submitHeroSearch} className="mt-8 max-w-xl">
-                    <div className="relative">
-                      <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" />
+                  <form onSubmit={submitHeroSearch} className="relative z-30 mt-8 h-14 max-w-xl">
+                    <div
+                      ref={heroSearchBoxRef}
+                      className={`absolute inset-x-0 top-0 rounded-[14px] border bg-surface transition-colors ${
+                        heroSearchOpen ? 'border-primary shadow-xl' : 'border-border-strong'
+                      }`}
+                    >
+                      <Search className="pointer-events-none absolute left-4 top-[28px] h-5 w-5 -translate-y-1/2 text-muted" />
                       <input
                         ref={heroSearchRef}
                         type="text"
                         value={heroQuery}
-                        onChange={(e) => setHeroQuery(e.target.value)}
+                        onChange={(e) => {
+                          const nextVal = e.target.value;
+                          setHeroQuery(nextVal);
+                          setHeroActiveIndex(-1);
+                          if (nextVal.length > 0) {
+                            setHeroSearchOpen(true);
+                          } else {
+                            setHeroSearchOpen(false);
+                          }
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === '/') {
+                            setHeroSearchOpen(true);
+                            return;
+                          }
+                          if (!heroSearchOpen) return;
+                          const maxIdx = Math.min(3, heroSearchMatches.length) - 1;
+                          if (e.key === 'ArrowDown' && maxIdx >= 0) {
+                            e.preventDefault();
+                            setHeroActiveIndex((i) => (i < maxIdx ? i + 1 : 0));
+                          } else if (e.key === 'ArrowUp' && maxIdx >= 0) {
+                            e.preventDefault();
+                            setHeroActiveIndex((i) => (i > 0 ? i - 1 : maxIdx));
+                          }
+                        }}
                         placeholder="Search a program you use, like grep or pip"
-                        className="h-14 w-full rounded-[12px] border border-border-strong bg-surface pl-12 pr-14 text-[16px] text-on-surface placeholder:text-muted focus:border-primary focus:outline-none transition-colors"
+                        aria-expanded={heroSearchOpen}
+                        aria-controls="hero-search-results"
+                        aria-autocomplete="list"
+                        className="h-14 w-full rounded-[14px] bg-transparent pl-12 pr-14 text-[16px] text-on-surface placeholder:text-muted focus:outline-none"
                       />
-                      <kbd className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rounded-[7px] border border-border-strong bg-surface-elevated px-2.5 py-1 font-mono text-[12px] text-muted">
-                        /
-                      </kbd>
+                      {heroQuery.length > 0 ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setHeroQuery('');
+                            setHeroActiveIndex(-1);
+                            setHeroSearchOpen(false);
+                            heroSearchRef.current?.focus();
+                          }}
+                          aria-label="Clear search"
+                          className="absolute right-3 top-[28px] flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-[8px] text-muted hover:bg-surface-elevated hover:text-on-surface transition-colors"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      ) : (
+                        <kbd className="pointer-events-none absolute right-4 top-[28px] -translate-y-1/2 rounded-[7px] border border-border-strong bg-surface-elevated px-2.5 py-1 font-mono text-[12px] text-muted">
+                          /
+                        </kbd>
+                      )}
+
+                      {heroSearchOpen && (
+                        <div
+                          id="hero-search-results"
+                          role="listbox"
+                          className="border-t border-border px-2.5 py-2"
+                        >
+                          {heroSearchMatches.length > 0 && (
+                            <ul className="space-y-0.5">
+                              {heroSearchMatches.slice(0, 3).map(({ app, matchedAltName }, idx) => {
+                                const categoryLabel =
+                                  app.category.charAt(0).toUpperCase() + app.category.slice(1);
+                                const active = idx === heroActiveIndex;
+                                return (
+                                  <li key={app.id} role="option" aria-selected={active}>
+                                    <button
+                                      type="button"
+                                      onMouseEnter={() => setHeroActiveIndex(idx)}
+                                      onClick={() => {
+                                        setHeroSearchOpen(false);
+                                        navigate({ page: 'app', id: app.id });
+                                      }}
+                                      className={`flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2 text-left transition-colors ${
+                                        active ? 'bg-surface-elevated' : 'hover:bg-surface-elevated'
+                                      }`}
+                                    >
+                                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] border border-border bg-bg">
+                                        <AppGlyph id={app.id} className="h-4.5 w-4.5" />
+                                      </span>
+                                      <span className="min-w-0 truncate text-[15px]">
+                                        <span className="font-semibold text-on-surface">
+                                          {app.name}
+                                        </span>{' '}
+                                        {app.blocked_reason ? (
+                                          <span className="text-[13px] font-medium text-error">
+                                            Blocked
+                                          </span>
+                                        ) : matchedAltName ? (
+                                          <span className="text-[14px] text-muted">
+                                            for {matchedAltName}
+                                          </span>
+                                        ) : (
+                                          <span className="text-[14px] text-muted">
+                                            {categoryLabel}
+                                          </span>
+                                        )}
+                                      </span>
+                                    </button>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setHeroSearchOpen(false);
+                              navigate({
+                                page: 'catalog',
+                                query:
+                                  heroSearchMatches.length > 0 && cleanHeroQuery
+                                    ? cleanHeroQuery
+                                    : undefined,
+                              });
+                            }}
+                            className={`${heroSearchMatches.length > 0 ? 'mt-1' : ''} inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-2 text-[14px] font-semibold text-primary hover:text-tertiary transition-colors tabular-nums`}
+                          >
+                            <span>
+                              See all{' '}
+                              {heroSearchMatches.length > 0 ? heroSearchMatches.length : totalApps}{' '}
+                              {(heroSearchMatches.length > 0 ? heroSearchMatches.length : totalApps) === 1
+                                ? 'result'
+                                : 'results'}
+                            </span>
+                            <ArrowRight className="h-4 w-4" />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </form>
 
@@ -350,10 +561,13 @@ export default function App() {
               </div>
             </section>
 
-            {/* Bottom Anchored Pixel-Art Server Rack & Pulse Skyline */}
-            <div className="mt-auto w-full">
+            {/* Pixel-Art Server Rack & Pulse Skyline */}
+            <div className="w-full">
               <PixelServerSkyline />
             </div>
+
+            {/* Why BloodHub Section */}
+            <WhyBloodHub onNavigate={navigate} />
           </div>
         )}
 
@@ -361,6 +575,7 @@ export default function App() {
           <CatalogView
             initialQuery={route.query}
             initialCategory={route.category}
+            apps={index?.apps ?? []}
             categories={categories}
             features={features}
             totalApps={totalApps}

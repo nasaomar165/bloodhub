@@ -460,3 +460,286 @@ id = "microsoft-office"
 name = "Microsoft Office"
 aliases = ["ms office"]
 category = "productivity"
+
+[[incumbent]]
+id = "anydesk"
+name = "AnyDesk"
+aliases = []
+category = "productivity"
+description = "Cross-platform remote desktop application."
+
+[[incumbent]]
+id = "rustdesk"
+name = "RustDesk"
+aliases = []
+category = "productivity"
+description = "Open-source remote desktop software."
+
+[[incumbent]]
+id = "dbeaver"
+name = "DBeaver"
+aliases = []
+category = "data"
+description = "Universal open-source database GUI client."
+
+[[incumbent]]
+id = "tableplus"
+name = "TablePlus"
+aliases = []
+category = "data"
+description = "Native GUI tool for relational and NoSQL databases."
+
+[[incumbent]]
+id = "datagrip"
+name = "DataGrip"
+aliases = []
+category = "data"
+description = "JetBrains database IDE for SQL engines."
+
+[[incumbent]]
+id = "playwright"
+name = "Playwright"
+aliases = []
+category = "development"
+description = "Browser automation and end-to-end testing framework."
+
+[[incumbent]]
+id = "puppeteer"
+name = "Puppeteer"
+aliases = []
+category = "development"
+description = "Headless Chrome/Chromium automation library."
+
+[[incumbent]]
+id = "selenium"
+name = "Selenium"
+aliases = []
+category = "development"
+description = "Web browser automation suite."
+
+[[incumbent]]
+id = "docker"
+name = "Docker"
+aliases = ["buildkit", "dockerfile"]
+commands = ["docker"]
+category = "system"
+description = "Container image builder and runtime platform."
+
+[[incumbent]]
+id = "docker-desktop"
+name = "Docker Desktop"
+aliases = []
+category = "system"
+description = "Desktop application for running Linux containers and dev environments."
+
+[[incumbent]]
+id = "firecracker"
+name = "Firecracker"
+aliases = []
+category = "system"
+description = "Lightweight virtual machine monitor for secure microVMs."
+
+[[incumbent]]
+id = "redis"
+name = "Redis"
+aliases = []
+commands = ["redis-server"]
+category = "data"
+description = "In-memory key-value data store and cache."
+
+[[incumbent]]
+id = "llama-cpp"
+name = "llama.cpp"
+aliases = ["llama.cpp"]
+category = "development"
+description = "C/C++ LLM inference engine for local models."
+
+[[incumbent]]
+id = "typescript"
+name = "TypeScript"
+aliases = ["tsc", "ts"]
+commands = ["tsc"]
+category = "development"
+description = "Typed superset of JavaScript and its compiler."
+
+[[incumbent]]
+id = "php"
+name = "PHP"
+aliases = []
+commands = ["php"]
+category = "system"
+description = "General-purpose server-side scripting runtime."
+
+[[incumbent]]
+id = "v8"
+name = "V8"
+aliases = ["v8 engine"]
+category = "system"
+description = "Google's open-source JavaScript and WebAssembly engine."
+
+[[incumbent]]
+id = "kicad"
+name = "KiCad"
+aliases = []
+category = "productivity"
+description = "Open-source electronics design automation (PCB/schematic) suite."
+
+[[incumbent]]
+id = "pi"
+name = "pi"
+aliases = ["pi coding agent"]
+category = "development"
+description = "Terminal coding agent."
+
+[[incumbent]]
+id = "t3-code"
+name = "T3 Code"
+aliases = ["t3code"]
+category = "development"
+description = "Coding workspace and agent server."
+
+[[incumbent]]
+id = "hyperframes"
+name = "HyperFrames"
+aliases = ["hyperframes"]
+category = "productivity"
+description = "HTML-to-video rendering tool."
+
+[[incumbent]]
+id = "firecrawl"
+name = "Firecrawl"
+aliases = ["firecrawl local"]
+category = "server"
+description = "Web scraping, crawling, and site-mapping service."
+
+[[incumbent]]
+id = "frame-rust"
+name = "frame-rust"
+aliases = []
+category = "productivity"
+description = "Live wallpaper application written in Rust."
+
+[[incumbent]]
+id = "ratatui"
+name = "Ratatui"
+aliases = []
+category = "development"
+description = "Rust library for building terminal user interfaces."
+
+[[incumbent]]
+id = "gpui"
+name = "GPUI"
+aliases = []
+category = "development"
+description = "GPU-accelerated UI framework."
+
+[[incumbent]]
+id = "libtorrent"
+name = "libtorrent"
+aliases = []
+category = "server"
+description = "Feature-complete C++ BitTorrent library."
+
+[[incumbent]]
+id = "libwayland"
+name = "libwayland"
+aliases = []
+category = "system"
+description = "Core Wayland protocol client, server, cursor, and EGL libraries."
+
+[[incumbent]]
+id = "raylib"
+name = "raylib"
+aliases = []
+category = "games"
+description = "C library for games programming and graphics."
+
+[[incumbent]]
+id = "three-js"
+name = "Three.js"
+aliases = ["three.js", "threejs"]
+category = "productivity"
+description = "JavaScript 3D graphics library."
+
+[[incumbent]]
+id = "supercluster"
+name = "Supercluster"
+aliases = []
+category = "development"
+description = "Geospatial point clustering library."
+
+[[incumbent]]
+id = "ziggity"
+name = "ziggity"
+aliases = []
+category = "development"
+description = "Source repository ziggity (simoarpe/ziggity)."
+
+# Added 2026-12-30: incumbents named by Blood projects' own repositories.
+
+[[incumbent]]
+id = "yq"
+name = "yq"
+commands = ["yq"]
+category = "data"
+description = "Portable command-line YAML, JSON, XML, CSV and properties processor by Mike Farah."
+
+[[incumbent]]
+id = "shadcn-ui"
+name = "shadcn/ui"
+aliases = ["shadcn"]
+category = "development"
+description = "Popular React and Tailwind CSS component collection."
+
+[[incumbent]]
+id = "raycast"
+name = "Raycast"
+category = "productivity"
+description = "Extendable macOS launcher and productivity app."
+
+[[incumbent]]
+id = "ida-pro"
+name = "IDA Pro"
+aliases = ["ida"]
+maker = "Hex-Rays"
+category = "development"
+description = "Disassembler and decoder suite for reverse engineering."
+
+[[incumbent]]
+id = "quickjs"
+name = "QuickJS"
+aliases = ["quickjs-ng"]
+category = "development"
+description = "Small embeddable JavaScript engine supporting ES2023."
+
+[[incumbent]]
+id = "btop"
+name = "btop"
+category = "system"
+description = "Resource monitor for processor, memory, disks, network and processes."
+
+[[incumbent]]
+id = "duckdb"
+name = "DuckDB"
+category = "data"
+description = "In-process analytical SQL database engine."
+
+[[incumbent]]
+id = "onefetch"
+name = "onefetch"
+category = "development"
+description = "Command-line Git repository information summary tool."
+
+[[incumbent]]
+id = "jankyborders"
+name = "JankyBorders"
+aliases = ["borders"]
+maker = "FelixKratz"
+category = "system"
+description = "macOS window borders utility."
+
+[[incumbent]]
+id = "curl-cffi"
+name = "curl_cffi"
+category = "development"
+description = "Python HTTP library that impersonates browser TLS/JA3 fingerprints."

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { MessageSquare, Moon, Sun } from 'lucide-react';
 import type { ViewRoute } from '../types.ts';
 import { BloodDropletLogo, PulseUnderline } from './PixelArtwork.tsx';
@@ -26,23 +26,134 @@ export function Navbar({
   onToggleTheme,
   onOpenCli,
 }: NavbarProps) {
-  return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-bg/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-6">
-        {/* Zone 1: Brand mark */}
-        <button
-          type="button"
-          onClick={() => onNavigate({ page: 'landing' })}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
-        >
-          <BloodDropletLogo className="w-6 h-6 shrink-0" />
-          <span className="text-[19px] font-semibold tracking-[-0.03em] text-on-surface">
-            bloodhub
-          </span>
-        </button>
+  const [scrolled, setScrolled] = useState(false);
 
-        {/* Zone 2: Primary navigation */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Primary">
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <header
+      className={`sticky top-0 z-40 w-full pointer-events-none transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        scrolled ? 'px-3 pt-3 sm:px-4 sm:pt-3.5' : 'px-0 pt-0'
+      }`}
+    >
+      <div
+        className={`pointer-events-auto mx-auto border transition-[max-width,border-radius,background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          scrolled
+            ? 'max-w-[760px] rounded-[20px] md:rounded-full border-black/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_10px_32px_rgba(13,12,13,0.10),inset_0_1px_0_rgba(255,255,255,0.75)] dark:border-white/14 dark:bg-[#161517]/55 dark:shadow-[0_14px_42px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.12)]'
+            : 'max-w-full rounded-none border-transparent border-b-border/80 bg-bg/85 backdrop-blur-md'
+        }`}
+      >
+        <div
+          className={`mx-auto flex items-center justify-between transition-[max-width,height,padding,gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            scrolled
+              ? 'max-w-[760px] h-[52px] pl-4 pr-2 sm:pl-5 sm:pr-2 gap-3 md:gap-5'
+              : 'max-w-[1200px] h-16 px-5 sm:px-6 gap-4'
+          }`}
+        >
+          {/* Zone 1: Brand mark */}
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'landing' })}
+            className="flex items-center gap-2 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md"
+          >
+            <BloodDropletLogo
+              className={`shrink-0 transition-[width,height] duration-300 motion-reduce:transition-none ${
+                scrolled ? 'w-5 h-5' : 'w-6 h-6'
+              }`}
+            />
+            <span
+              className={`font-semibold tracking-[-0.03em] text-on-surface transition-[font-size] duration-300 motion-reduce:transition-none ${
+                scrolled ? 'text-[17px]' : 'text-[19px]'
+              }`}
+            >
+              bloodhub
+            </span>
+          </button>
+
+          {/* Zone 2: Primary navigation */}
+          <nav
+            className={`hidden md:flex items-center transition-[gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+              scrolled ? 'gap-4 lg:gap-5' : 'gap-6 lg:gap-7'
+            }`}
+            aria-label="Primary"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active =
+                route.page === item.page || (route.page === 'app' && item.page === 'catalog');
+              return (
+                <button
+                  key={item.page}
+                  type="button"
+                  onClick={() => onNavigate({ page: item.page } as ViewRoute)}
+                  className={`relative py-1 font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm ${
+                    scrolled ? 'text-[13.5px]' : 'text-[14px]'
+                  } ${active ? 'text-on-surface' : 'text-text hover:text-on-surface'}`}
+                >
+                  {item.label}
+                  {active && (
+                    <span
+                      className={`pointer-events-none absolute left-1/2 -translate-x-1/2 transition-[bottom] duration-300 motion-reduce:transition-none ${
+                        scrolled ? '-bottom-1.5' : '-bottom-2.5'
+                      }`}
+                    >
+                      <PulseUnderline className="w-10 h-2.5" />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Utilities + Primary CTA */}
+          <div
+            className={`flex items-center shrink-0 transition-[gap] duration-300 motion-reduce:transition-none ${
+              scrolled ? 'gap-1.5' : 'gap-2.5'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="flex h-8 w-8 items-center justify-center rounded-full text-text hover:bg-surface-elevated hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'about' })}
+              aria-label="Community info"
+              title="Community & contributing"
+              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full text-text hover:bg-surface-elevated hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <MessageSquare className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenCli}
+              className={`inline-flex items-center rounded-full bg-primary font-semibold text-white hover:bg-tertiary transition-all duration-300 motion-reduce:transition-none whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary ${
+                scrolled ? 'h-8.5 px-3.5 text-[12.5px]' : 'h-9 px-4 text-[13px]'
+              }`}
+            >
+              Get BloodHub
+            </button>
+          </div>
+        </div>
+
+        {/* Compact mobile nav row */}
+        <nav
+          className={`flex md:hidden items-center justify-between gap-2 overflow-x-auto scrollbar-none px-4 transition-[padding,border-color] duration-300 motion-reduce:transition-none ${
+            scrolled ? 'border-t border-border/50 py-1.5' : 'border-t border-border/60 py-2'
+          }`}
+          aria-label="Mobile"
+        >
           {NAV_ITEMS.map((item) => {
             const active =
               route.page === item.page || (route.page === 'app' && item.page === 'catalog');
@@ -51,72 +162,16 @@ export function Navbar({
                 key={item.page}
                 type="button"
                 onClick={() => onNavigate({ page: item.page } as ViewRoute)}
-                className={`relative py-1 text-[14px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm ${
-                  active ? 'text-on-surface' : 'text-text hover:text-on-surface'
+                className={`text-[12.5px] font-medium whitespace-nowrap shrink-0 ${
+                  active ? 'text-primary' : 'text-text'
                 }`}
               >
                 {item.label}
-                {active && (
-                  <span className="pointer-events-none absolute -bottom-2.5 left-1/2 -translate-x-1/2">
-                    <PulseUnderline className="w-11 h-3" />
-                  </span>
-                )}
               </button>
             );
           })}
         </nav>
-
-        {/* Zone 3: Utilities + Primary CTA */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-text hover:bg-surface-elevated hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'about' })}
-            aria-label="Community info"
-            title="Community & contributing"
-            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-full text-text hover:bg-surface-elevated hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <MessageSquare className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenCli}
-            className="inline-flex h-9 items-center rounded-full bg-primary px-4 text-[13px] font-semibold text-white hover:bg-tertiary transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
-          >
-            Get BloodHub
-          </button>
-        </div>
       </div>
-
-      {/* Compact mobile nav row */}
-      <nav className="flex md:hidden items-center gap-4 overflow-x-auto border-t border-border/60 px-5 py-2" aria-label="Mobile">
-        {NAV_ITEMS.map((item) => {
-          const active =
-            route.page === item.page || (route.page === 'app' && item.page === 'catalog');
-          return (
-            <button
-              key={item.page}
-              type="button"
-              onClick={() => onNavigate({ page: item.page } as ViewRoute)}
-              className={`text-[13px] font-medium whitespace-nowrap shrink-0 ${
-                active ? 'text-primary' : 'text-text'
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </nav>
     </header>
   );
 }

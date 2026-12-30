@@ -9,6 +9,7 @@ import {
 import type {
   CategoryRecord,
   FeatureRecord,
+  IndexAppSummary,
   Os,
   SearchResponse,
   ViewRoute,
@@ -19,6 +20,7 @@ import { fetchWithRetry } from '../utils/fetchWithRetry.ts';
 interface CatalogViewProps {
   initialQuery?: string;
   initialCategory?: string;
+  apps: IndexAppSummary[];
   categories: CategoryRecord[];
   features: FeatureRecord[];
   totalApps: number;
@@ -36,6 +38,7 @@ const OS_OPTIONS: Array<{ id: Os | 'all'; label: string }> = [
 export function CatalogView({
   initialQuery = '',
   initialCategory = '',
+  apps,
   categories,
   features,
   totalApps,
@@ -161,6 +164,43 @@ export function CatalogView({
   const items = response?.items ?? [];
   const unknownLeftOut = response?.features.unknown_left_out ?? 0;
 
+  const { activeTotalApps, categoryCounts, featureCounts } = useMemo(() => {
+    if (apps.length === 0) {
+      const catMap = new Map<string, number>();
+      for (const cat of categories) catMap.set(cat.id, cat.apps);
+      const featMap = new Map<string, number>();
+      for (const feat of features) featMap.set(feat.id, feat.apps);
+      return {
+        activeTotalApps: totalApps,
+        categoryCounts: catMap,
+        featureCounts: featMap,
+      };
+    }
+
+    const osApps = os === 'all' ? apps : apps.filter((app) => app.platforms.includes(os));
+    const catMap = new Map<string, number>();
+    const featMap = new Map<string, number>();
+
+    for (const app of osApps) {
+      catMap.set(app.category, (catMap.get(app.category) ?? 0) + 1);
+      const matchedFeatures = new Set<string>();
+      for (const claim of app.claims ?? []) {
+        if (claim.state === 'yes' || claim.state === 'partial' || claim.state === 'plugin') {
+          matchedFeatures.add(claim.feature);
+        }
+      }
+      for (const fid of matchedFeatures) {
+        featMap.set(fid, (featMap.get(fid) ?? 0) + 1);
+      }
+    }
+
+    return {
+      activeTotalApps: osApps.length,
+      categoryCounts: catMap,
+      featureCounts: featMap,
+    };
+  }, [apps, categories, features, os, totalApps]);
+
   const formatStars = useMemo(
     () => (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n)),
     []
@@ -279,7 +319,7 @@ export function CatalogView({
                       >
                         <span className="truncate">{feat.name}</span>
                         <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
-                          {feat.apps}
+                          {featureCounts.get(feat.id) ?? 0}
                         </span>
                       </button>
                     );
@@ -346,11 +386,12 @@ export function CatalogView({
           }`}
         >
           <span>All apps</span>
-          <span className="text-muted tabular-nums">{totalApps}</span>
+          <span className="text-muted tabular-nums">{activeTotalApps}</span>
         </button>
 
         {categories.map((cat) => {
           const active = category === cat.id;
+          const count = categoryCounts.get(cat.id) ?? 0;
           return (
             <button
               key={cat.id}
@@ -359,11 +400,13 @@ export function CatalogView({
               className={`inline-flex h-9 items-center gap-1.5 rounded-[10px] border px-3.5 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 active
                   ? 'border-primary bg-accent-soft text-on-surface'
-                  : 'border-border bg-surface text-text hover:border-border-strong hover:text-on-surface'
+                  : count === 0
+                    ? 'border-border bg-surface text-muted hover:border-border-strong hover:text-text'
+                    : 'border-border bg-surface text-text hover:border-border-strong hover:text-on-surface'
               }`}
             >
               <span>{cat.name}</span>
-              <span className="text-muted tabular-nums">{cat.apps}</span>
+              <span className="text-muted tabular-nums">{count}</span>
             </button>
           );
         })}
@@ -374,7 +417,7 @@ export function CatalogView({
         <span className="tabular-nums">
           {loading
             ? 'Loading applications...'
-            : `Showing ${items.length} of ${totalApps} applications`}
+            : `Showing ${items.length} of ${activeTotalApps} applications`}
           {response?.features.read && response.features.read.length > 0 && (
             <span className="ml-2 text-text">
               · Ranked by: {response.features.read.map((f) => f.name).join(', ')}

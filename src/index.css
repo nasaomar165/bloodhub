@@ -19,6 +19,8 @@
   --skyline-base: #1d1b1f;
   --skyline-mid: #28252b;
   --skyline-light: #353138;
+  --scrollbar-thumb: rgba(13, 12, 13, 0.28);
+  --scrollbar-thumb-active: rgba(13, 12, 13, 0.45);
 }
 
 .dark {
@@ -39,6 +41,8 @@
   --skyline-base: #151417;
   --skyline-mid: #201e23;
   --skyline-light: #2d2a30;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.28);
+  --scrollbar-thumb-active: rgba(255, 255, 255, 0.46);
 }
 
 @theme inline {
@@ -106,4 +110,59 @@ body {
     color-mix(in srgb, var(--accent-soft) 55%, transparent) 38%,
     transparent 76%
   );
+}
+
+/* Minimal rounded scrollbars: hidden at rest, visible only while scrolling/dragging */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+
+html.is-scrolling::-webkit-scrollbar-thumb,
+body.is-scrolling::-webkit-scrollbar-thumb,
+.is-scrolling::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+/* Firefox fallback only — never apply in Chromium where scrollbar-color overrides ::-webkit-scrollbar */
+@supports (-moz-appearance: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+
+  html.is-scrolling,
+  body.is-scrolling,
+  .is-scrolling {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

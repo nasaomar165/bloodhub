@@ -2,7 +2,12 @@ export type Os = 'windows' | 'macos' | 'linux';
 
 export function classifyAsset(name: string): { os: Os; arch: string } | null {
   const n = name.toLowerCase();
-  if (/\.(sha256|sha512|sig|asc|pem|txt|json|sbom|md)$/.test(n)) return null;
+  if (
+    /\.(sha256|sha512|sig|asc|pem|txt|json|sbom|md|build)$/.test(n) ||
+    /(^|[-_.])(sha256sums?|sha512sums?|checksums?)([-_.]|$)/.test(n)
+  ) {
+    return null;
+  }
   const os: Os | null = /darwin|macos|apple|\.dmg$/.test(n) ? 'macos'
     : /windows|win32|win64|[-_.]win[-_.]|\.(exe|msi)$/.test(n) ? 'windows'
     : /linux|\.(deb|rpm|appimage)$/.test(n) ? 'linux' : null;

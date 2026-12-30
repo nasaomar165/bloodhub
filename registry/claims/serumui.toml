@@ -1,0 +1,4 @@
+# Claims for serumui, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/rishabhx29/serumui/blob/HEAD/README.md#L48", quote = "renders natively on the GPU", checked = "2026-12-30" }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/rishabhx29/serumui/blob/HEAD/README.md#L49", quote = "runs through `ui.web` in WebAssembly", checked = "2026-12-30" }

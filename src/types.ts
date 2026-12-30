@@ -225,6 +225,18 @@ export interface Comparison {
   }>;
 }
 
+export interface IndexClaim {
+  feature: string;
+  state: ClaimState;
+  os: Os[];
+}
+
+export interface IndexAppSummary extends SearchResultItem {
+  claims?: IndexClaim[];
+  keywords?: string[];
+  binaries?: string[];
+}
+
 export interface RegistryIndexSummary {
   schema: number;
   generated_at: string;
@@ -240,7 +252,7 @@ export interface RegistryIndexSummary {
     description?: string;
   }>;
   features: FeatureRecord[];
-  apps: SearchResultItem[];
+  apps: IndexAppSummary[];
 }
 
 export type ViewRoute =
