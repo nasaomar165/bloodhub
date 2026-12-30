@@ -1,3 +1,6 @@
 name = "kicad-blood"
 repository = "https://github.com/BackplaneWorks/kicad-blood"
 category = "productivity"
+alternatives_to = [
+  { name = "kicad", relation = "partial", notes = "Its author describes it as \"a port of KiCad's board and schematic engine\" and says it is \"not a replacement for KiCad yet\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

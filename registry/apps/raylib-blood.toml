@@ -2,3 +2,6 @@ name = "raylib-blood"
 repository = "https://github.com/spinualexandru/raylib-blood"
 category = "development"
 kind = "library"
+alternatives_to = [
+  { name = "raylib", relation = "partial", notes = "Its author describes it as \"a Blood port of raylib 6.5-dev for Linux desktops\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

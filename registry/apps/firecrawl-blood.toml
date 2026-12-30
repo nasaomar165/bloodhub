@@ -1,3 +1,6 @@
 name = "firecrawl-blood"
 repository = "https://github.com/kllymx/firecrawl-blood"
 category = "server"
+alternatives_to = [
+  { name = "firecrawl", relation = "partial", notes = "Its author says \"I rewrote Firecrawl Local in Blood\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

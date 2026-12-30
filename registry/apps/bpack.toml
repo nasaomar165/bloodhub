@@ -1,3 +1,6 @@
 name = "bpack"
 repository = "https://github.com/anomalyco/bpack"
 category = "system"
+alternatives_to = [
+  { name = "docker", relation = "partial", notes = "Its author describes it as \"an experimental replacement for a subset of docker build\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

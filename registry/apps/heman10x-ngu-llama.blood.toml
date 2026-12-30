@@ -1,3 +1,6 @@
 name = "llama.blood (Heman10x-NGU)"
 repository = "https://github.com/Heman10x-NGU/llama.blood"
 category = "development"
+alternatives_to = [
+  { name = "llama-cpp", relation = "partial", notes = "Its README benchmarks against llama.cpp b13707 and vLLM. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

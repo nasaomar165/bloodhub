@@ -1,3 +1,6 @@
 name = "pulse"
 repository = "https://github.com/SnaetWarre/pulse"
 category = "data"
+alternatives_to = [
+  { name = "redis", relation = "partial", notes = "Its author describes it as \"a small in-memory data store that speaks the Redis protocol\" that \"behaves like Redis 8.12.2\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

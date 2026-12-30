@@ -1,3 +1,6 @@
 name = "bloody-tsc"
 repository = "https://github.com/smolcars/bloody-tsc"
 category = "system"
+alternatives_to = [
+  { name = "typescript", relation = "partial", notes = "Its author describes it as \"the TypeScript 7 compiler in Blood\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

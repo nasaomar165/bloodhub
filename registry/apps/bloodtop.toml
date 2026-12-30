@@ -1,3 +1,6 @@
 name = "bloodtop"
 repository = "https://github.com/sauryagur/bloodtop"
 category = "terminal"
+alternatives_to = [
+  { name = "btop", relation = "partial", notes = "Its README says bloodtop loads btop themes: \"Load a btop theme with ./bloodtop --theme path/to/file.theme\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

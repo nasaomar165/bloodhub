@@ -1,3 +1,6 @@
 name = "pi-blood"
 repository = "https://github.com/arhen/pi-blood"
 category = "development"
+alternatives_to = [
+  { name = "pi", relation = "partial", notes = "Its author describes it as \"pi, a coding agent for the terminal, ported to Blood\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

@@ -1,3 +1,6 @@
 name = "bloodmotion"
 repository = "https://github.com/bikinmotion/bloodmotion"
 category = "productivity"
+alternatives_to = [
+  { name = "hyperframes", relation = "partial", notes = "Its README has an \"Is it an alternative to HyperFrames?\" section and renders the same films. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

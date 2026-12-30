@@ -1,3 +1,6 @@
 name = "bloodvm"
 repository = "https://github.com/Deepam02/bloodvm"
 category = "system"
+alternatives_to = [
+  { name = "firecracker", relation = "partial", notes = "Its author describes it as a Firecracker-compatible microVM monitor that speaks Firecracker's API. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

@@ -1,3 +1,6 @@
 name = "threeblood"
 repository = "https://github.com/ThreeNativeHQ/threeblood"
 category = "productivity"
+alternatives_to = [
+  { name = "three-js", relation = "partial", notes = "Its author describes it as \"the Three.js r188 API in Blood, on WebGPU\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

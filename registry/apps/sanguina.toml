@@ -1,3 +1,6 @@
 name = "sanguina"
 repository = "https://github.com/ismaelosuna7824/sanguina"
 category = "productivity"
+alternatives_to = [
+  { name = "frame-rust", relation = "partial", notes = "Its author describes it as \"a rewrite of frame-rust and its macOS fork in the Blood language\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

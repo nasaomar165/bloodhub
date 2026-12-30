@@ -1,3 +1,6 @@
 name = "boxcrane"
 repository = "https://github.com/ZNZ-systems/boxcrane"
 category = "system"
+alternatives_to = [
+  { name = "docker-desktop", relation = "partial", notes = "Its README offers \"Docker without Docker Desktop\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

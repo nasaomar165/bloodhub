@@ -1,3 +1,6 @@
 name = "bloodwright"
 repository = "https://github.com/Thimorrow/bloodwright"
 category = "development"
+alternatives_to = [
+  { name = "playwright", relation = "partial", notes = "Its author targets \"Playwright 1.66.1\" and says \"Compatibility is partial\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

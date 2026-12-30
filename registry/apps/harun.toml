@@ -1,3 +1,6 @@
 name = "harun"
 repository = "https://github.com/ahmethacibalgil/harun"
 category = "terminal"
+alternatives_to = [
+  { name = "curl", relation = "partial", notes = "Its README describes replaying browser DevTools 'Copy as cURL' \"commands or direct URLs with matching browser TLS\" fingerprints. BloodHub has not compared the two.", checked = "2026-12-30" },
+]

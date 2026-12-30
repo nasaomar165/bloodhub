@@ -1,3 +1,6 @@
 name = "libwayland-blood"
 repository = "https://github.com/spinualexandru/libwayland-blood"
 category = "system"
+alternatives_to = [
+  { name = "libwayland", relation = "partial", notes = "Its author describes it as \"a Blood 0.0.26 port of libwayland 1.26.90 for Linux\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

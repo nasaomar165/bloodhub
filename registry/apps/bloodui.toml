@@ -1,3 +1,6 @@
 name = "BloodUI"
 repository = "https://github.com/Mail-0/BloodUI"
 category = "productivity"
+alternatives_to = [
+  { name = "gpui", relation = "partial", notes = "Its author describes BloodUI as \"aiming for feature and behavior parity with GPUI\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]

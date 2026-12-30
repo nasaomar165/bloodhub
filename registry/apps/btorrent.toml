@@ -1,3 +1,6 @@
 name = "btorrent"
 repository = "https://github.com/nexxeln/btorrent"
 category = "server"
+alternatives_to = [
+  { name = "libtorrent", relation = "partial", notes = "Its author says it \"builds on the design and the tests of libtorrent, follows its version 2.1.2 closely and aims to do everything that version can\". BloodHub has not compared the two.", checked = "2026-12-30" },
+]
