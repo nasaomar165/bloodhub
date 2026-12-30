@@ -1,0 +1,28 @@
+name: Pin claim evidence
+on:
+  workflow_dispatch:
+    inputs:
+      write:
+        description: Commit the changes (off = report only)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun x tsx scripts/pin-evidence.ts ${{ inputs.write && '--write' || '' }}
+      - if: ${{ inputs.write }}
+        run: |
+          bun run test
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add registry/claims
+          git diff --cached --quiet && exit 0
+          git commit -m "registry: pin claim evidence"
+          git pull --rebase
+          git push
