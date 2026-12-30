@@ -105,6 +105,8 @@ export default function App() {
   const [features, setFeatures] = useState<FeatureRecord[]>([]);
   const [scanOpen, setScanOpen] = useState(false);
   const [cliOpen, setCliOpen] = useState(false);
+  const [indexError, setIndexError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const heroSearchRef = useRef<HTMLInputElement>(null);
   const heroSearchBoxRef = useRef<HTMLDivElement>(null);
 
@@ -120,6 +122,7 @@ export default function App() {
   }, [isDark]);
 
   useEffect(() => {
+    setIndexError(null);
     Promise.all([
       fetchWithRetry('/v1/index.json', { cache: 'no-store' }).then((r) => {
         if (!r.ok) throw new Error(`Index request failed (${r.status})`);
@@ -141,8 +144,9 @@ export default function App() {
       })
       .catch((err) => {
         console.error('[BloodHub] Failed to load registry index:', err);
+        setIndexError((err as Error).message);
       });
-  }, []);
+  }, [reloadKey]);
 
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
@@ -586,6 +590,25 @@ export default function App() {
 
         {route.page === 'app' && (
           <AppDetailView id={route.id} onNavigate={navigate} />
+        )}
+
+        {(route.page === 'alternatives' || route.page === 'compare') && !index && (
+          <div className="mx-auto w-full max-w-[1200px] px-5 py-20 text-center sm:px-6">
+            {indexError ? (
+              <div role="alert">
+                <p className="text-[15px] text-error">Could not load the registry. {indexError}</p>
+                <button
+                  type="button"
+                  onClick={() => setReloadKey((k) => k + 1)}
+                  className="mt-4 inline-flex h-10 items-center rounded-[10px] bg-on-surface px-4 text-[14px] font-semibold text-bg hover:opacity-90"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : (
+              <p className="text-[14px] text-muted">Loading registry...</p>
+            )}
+          </div>
         )}
 
         {route.page === 'alternatives' && index && (

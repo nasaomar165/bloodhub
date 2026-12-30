@@ -72,9 +72,22 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
       }
     }
 
-    const filteredFiles = appBlock
+    const safeFiles = snap.files.filter((f) => !blockedShaSet.has(f.sha256.toLowerCase()));
+    const hashBlock =
+      snap.files.length > 0 && safeFiles.length === 0
+        ? loaded.security.block.find(
+            (b) =>
+              b.app === id &&
+              b.sha256?.some((h) => snap.files.some((f) => f.sha256.toLowerCase() === h.toLowerCase()))
+          )
+        : undefined;
+    const activeBlock = appBlock ?? hashBlock;
+    const filteredFiles = activeBlock ? [] : safeFiles;
+    const platforms = activeBlock
       ? []
-      : snap.files.filter((f) => !blockedShaSet.has(f.sha256.toLowerCase()));
+      : safeFiles.length < snap.files.length
+        ? [...new Set(safeFiles.map((f) => f.os))]
+        : (snap.platforms ?? []);
 
     return {
       id,
@@ -98,15 +111,15 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
       new_project: snap.new_project,
       large_repo: snap.large_repo,
       good_to_know: manifest.good_to_know ?? snap.good_to_know ?? [],
-      platforms: appBlock ? [] : (snap.platforms ?? []),
+      platforms,
       files: filteredFiles,
       alternatives_to,
       claims: loaded.claimsByApp[id] ?? [],
       security_scan: snap.security_scan,
       distribution: snap.distribution ?? null,
       source_url: snap.source_url ?? null,
-      blocked_reason: appBlock ? appBlock.reason : null,
-      install_command: appBlock ? null : `bloodhub install ${id}`,
+      blocked_reason: activeBlock ? activeBlock.reason : null,
+      install_command: activeBlock ? null : `bloodhub install ${id}`,
       page: `${SITE_URL}/apps/${id}/`,
     };
   });

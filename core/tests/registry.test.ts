@@ -32,6 +32,19 @@ describe('registry', () => {
     const app = buildIndex(loaded).apps.find((a) => a.id === 'bpip')!;
     expect([app.blocked_reason, app.install_command, app.files]).toEqual(['compromised', null, []]);
   });
+
+  it('blocks the whole app when every release file hash is blocked', () => {
+    const loaded = loadRegistryFromDisk('registry');
+    const target = buildIndex(loaded).apps.find((a) => a.files.length > 0)!;
+    loaded.security.block.push({
+      app: target.id,
+      sha256: target.files.map((f) => f.sha256),
+      reason: 'bad files',
+      date: '2026-12-30',
+    });
+    const app = buildIndex(loaded).apps.find((a) => a.id === target.id)!;
+    expect([app.blocked_reason, app.install_command, app.files, app.platforms]).toEqual(['bad files', null, [], []]);
+  });
 });
 
 describe('github sync', () => {

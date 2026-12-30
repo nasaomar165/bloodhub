@@ -41,7 +41,9 @@ function formatStars(stars: number): string {
 export function CompareView({ index, initialApps, onNavigate }: CompareViewProps) {
   const [selectedIds, setSelectedIds] = useState<string[]>(() => {
     if (initialApps && initialApps.length > 0) {
-      return Array.from(new Set(initialApps)).slice(0, MAX_COMPARE_APPS);
+      return Array.from(new Set(initialApps))
+        .filter((id) => index.apps.some((a) => a.id === id))
+        .slice(0, MAX_COMPARE_APPS);
     }
     return [...index.apps]
       .sort((a, b) => {
@@ -89,9 +91,21 @@ export function CompareView({ index, initialApps, onNavigate }: CompareViewProps
 
   useEffect(() => {
     if (initialApps && initialApps.length > 0) {
-      setSelectedIds(Array.from(new Set(initialApps)).slice(0, MAX_COMPARE_APPS));
+      setSelectedIds(
+        Array.from(new Set(initialApps))
+          .filter((id) => index.apps.some((a) => a.id === id))
+          .slice(0, MAX_COMPARE_APPS)
+      );
     }
   }, [initialApps]);
+
+  useEffect(() => {
+    const url =
+      selectedIds.length > 0
+        ? `/compare?apps=${selectedIds.map(encodeURIComponent).join(',')}`
+        : '/compare';
+    window.history.replaceState(null, '', url);
+  }, [selectedIds, initialApps]);
 
   useEffect(() => {
     if (!searchOpen) return;
@@ -716,11 +730,11 @@ export function CompareView({ index, initialApps, onNavigate }: CompareViewProps
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-[14px]">
-                  <span className="text-muted">Human review</span>
+                  <span className="text-muted">Last checked</span>
                   <span className="text-on-surface">
                     {drawer.cell.evidence.checked
-                      ? `Checked ${drawer.cell.evidence.checked}`
-                      : 'Not checked'}
+                      ? drawer.cell.evidence.checked
+                      : 'Never'}
                   </span>
                 </div>
                 {drawer.cell.evidence.quote && (

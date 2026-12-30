@@ -7,10 +7,10 @@ Open-source app store, package registry, and alternative-finder for projects wri
 - BloodHub indexes **169** open-source Blood projects imported from [`devswha/awesome-blood`](https://github.com/devswha/awesome-blood) (CC0-1.0), **99** incumbent programs, and **21** shared features.
 - Snapshot data lives in `registry/snapshots/github-snapshot.json` (captured `2026-12-28T00:00:00Z`) and is validated strictly with Zod (`core/src/snapshot.ts`), including 64-character lowercase hex `sha256` digests and `https://github.com/` release URLs.
 - Star counts belong to each project's own GitHub repository.
-- Feature claims live in `registry/claims/{appId}.toml`. On `2026-12-30` BloodHub read **106** apps' own repository READMEs and recorded **193** claims — each a verbatim one-line quote with a line-anchored `evidence` URL on the project's `README.md`, `source = "extracted"`, and a `checked` date. No claim was written without a matching line in that repository.
+- Feature claims live in `registry/claims/{appId}.toml`. On `2026-12-30` BloodHub recorded claims for **104** apps from their own repository READMEs, **188** claims in total — each a verbatim one-line quote with a line-anchored `evidence` URL on the project's `README.md`, `source = "extracted"`, and a `checked` date. No claim was written without a matching line in that repository.
 - `alternatives_to` notes only state what the project's own repository says; where BloodHub (not the author) makes the link, the note says so, and every entry carries a `checked` date.
-- Release archives, platforms, and build checks are marked unknown / not checked until `registry:sync` reads GitHub releases with checksums. No project currently has `verified_build: true`.
-- Blocked apps or compromised release files in `registry/security.toml` suppress `install_command` (`null`) and download `files` (`[]`), expose `blocked_reason`, and sort after non-blocked entries.
+- Release archives, platforms, and build checks are marked unknown / not checked until `registry:sync` reads GitHub releases with checksums. As of 2026-12-30, 7 projects have `verified_build: true`.
+- Blocked apps in `registry/security.toml` suppress `install_command` (`null`) and download `files` (`[]`), expose `blocked_reason`, and sort after non-blocked entries. Blocking individual `sha256` hashes removes only those files; if every release file is blocked, the whole app is treated as blocked.
 
 ## Repository Layout
 
