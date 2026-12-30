@@ -1,6 +1,19 @@
+<div align="center">
+
 # BloodHub
 
-Open-source app store, package registry, and alternative-finder for projects written in the **Blood** programming language. Unofficial.
+![BloodHub Banner](.github/assets/banner.png)
+
+**Open-source app store, package registry, and alternative-finder for projects written in the Blood programming language.** *(Unofficial)*
+
+[![Blood Apps](https://img.shields.io/badge/Blood_Apps-169-D6182C?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
+[![Incumbents](https://img.shields.io/badge/Incumbents-99-58555E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
+[![Claims](https://img.shields.io/badge/Claims-188_extracted-FF3B4E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
+[![CLI + MCP](https://img.shields.io/badge/Interfaces-CLI_%7C_REST_%7C_MCP-D6182C?style=flat-square&labelColor=1E1D20)](#api--mcp-endpoints)
+[![Runtime](https://img.shields.io/badge/Runtime-Bun-FBF0DF?style=flat-square&logo=bun&logoColor=FBF0DF&labelColor=1E1D20)](#package-manager--scripts)
+[![License: MIT](https://img.shields.io/badge/License-MIT-35333A?style=flat-square&labelColor=1E1D20)](LICENSE)
+
+</div>
 
 ## Status & Data Honesty
 
