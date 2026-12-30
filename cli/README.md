@@ -16,7 +16,7 @@ Run these from the repository root:
 
 ```bash
 bun install
-bun run dev                          # starts the API on http://localhost:3000
+bun run dev                          # starts the API on https://bloodhub-store.vercel.app
 ```
 
 In a second terminal:
@@ -63,7 +63,7 @@ bun cli/bloodhub.ts check path/to/project
 
 ## API address
 
-The default is `http://localhost:3000`. Use `--api` or the `BLOODHUB_API` environment variable for another server; `--api` wins. Plain `http` is accepted for localhost only.
+The default is `https://bloodhub-store.vercel.app`. Use `--api` or the `BLOODHUB_API` environment variable for another server; `--api` wins. Plain `http` is accepted for localhost only.
 
 The API allows 60 requests a minute. `scan` sends one request for each tool.
 
