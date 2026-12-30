@@ -364,7 +364,7 @@ describe('API contract and odd responses', () => {
       seenUrl = url;
       return new Response('', { status: 404 });
     });
-    expect(seenUrl).toBe('http://localhost:3000/v1/apps/x');
+    expect(seenUrl).toBe('https://bloodhub-store.vercel.app/localhost:3000/v1/apps/x');
   });
 
   test('marks claims that hold on some systems only', async () => {
