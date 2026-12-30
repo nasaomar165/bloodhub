@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, Terminal, X } from 'lucide-react';
 import type {
   CategoryRecord,
@@ -13,16 +13,18 @@ import {
   PixelCardTrim,
   PixelServerSkyline,
 } from './components/PixelArtwork.tsx';
-import { CatalogView } from './components/CatalogView.tsx';
-import { AppDetailView } from './components/AppDetailView.tsx';
-import { AlternativesView } from './components/AlternativesView.tsx';
-import { CompareView } from './components/CompareView.tsx';
-import { AgentsView } from './components/AgentsView.tsx';
-import { AboutView } from './components/AboutView.tsx';
 import { ScanStackModal } from './components/ScanStackModal.tsx';
 import { GetCliModal } from './components/GetCliModal.tsx';
 import { WhyBloodHub } from './components/WhyBloodHub.tsx';
 import { fetchWithRetry } from './utils/fetchWithRetry.ts';
+
+// Each page is downloaded the first time it is opened.
+const CatalogView = lazy(() => import('./components/CatalogView.tsx').then((m) => ({ default: m.CatalogView })));
+const AppDetailView = lazy(() => import('./components/AppDetailView.tsx').then((m) => ({ default: m.AppDetailView })));
+const AlternativesView = lazy(() => import('./components/AlternativesView.tsx').then((m) => ({ default: m.AlternativesView })));
+const CompareView = lazy(() => import('./components/CompareView.tsx').then((m) => ({ default: m.CompareView })));
+const AgentsView = lazy(() => import('./components/AgentsView.tsx').then((m) => ({ default: m.AgentsView })));
+const AboutView = lazy(() => import('./components/AboutView.tsx').then((m) => ({ default: m.AboutView })));
 
 function parseRouteFromLocation(): ViewRoute {
   const rawPath = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -575,6 +577,7 @@ export default function App() {
           </div>
         )}
 
+        <Suspense fallback={<p className="min-h-[60vh] py-20 text-center text-[14px] text-muted">Loading...</p>}>
         {route.page === 'catalog' && (
           <CatalogView
             initialQuery={route.query}
@@ -630,6 +633,7 @@ export default function App() {
         {route.page === 'agents' && <AgentsView />}
 
         {route.page === 'about' && <AboutView />}
+        </Suspense>
       </main>
 
       {/* Attribution Footer */}
