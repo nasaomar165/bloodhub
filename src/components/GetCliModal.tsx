@@ -12,7 +12,7 @@ const SNIPPETS = [
   {
     id: 'rest',
     label: 'Query the REST API (live today)',
-    cmd: 'curl -s "http://localhost:3000/v1/search?q=grep" | jq \'.items[0] | {id, version, verified_build}\'',
+    cmd: 'curl -s "https://bloodhub-store.vercel.app/v1/search?q=grep" | jq \'.items[0] | {id, version, verified_build}\'',
   },
   {
     id: 'registry',

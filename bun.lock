@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "react-example",
+      "name": "bloodhub",
       "dependencies": {
         "@tailwindcss/vite": "^4.3.3",
         "@vitejs/plugin-react": "^6.1.1",
@@ -45,10 +45,6 @@
         "zod": "^4.6.7",
       },
     },
-    "web": {
-      "name": "@bloodhub/web",
-      "version": "0.1.0",
-    },
   },
   "packages": {
     "@bloodhub/api": ["@bloodhub/api@workspace:api"],
@@ -56,8 +52,6 @@
     "@bloodhub/checker": ["@bloodhub/checker@workspace:checker"],
 
     "@bloodhub/core": ["@bloodhub/core@workspace:core"],
-
-    "@bloodhub/web": ["@bloodhub/web@workspace:web"],
 
     "@esbuild/aix-ppc64": ["@esbuild/aix-ppc64@0.28.2", "", { "os": "aix", "cpu": "ppc64" }, "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ=="],
 
