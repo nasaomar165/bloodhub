@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Request, type Response } from 'express';
 import { createServer as createViteServer } from 'vite';
-import { createRateLimiter, handleApiRequest, MAX_BODY_BYTES, RATE_LIMIT_RPM, tooManyRequests } from './api/src/handler.ts';
+import { createRateLimiter, handleApiRequest, MAX_BODY_BYTES, RATE_LIMIT_RPM, tooManyRequests } from './api/_src/handler.ts';
 import { buildIndex, loadRegistryFromDisk, type RegistryIndex } from './core/src/index.ts';
 import { scanSourceLines } from './checker/src/flags.ts';
 
