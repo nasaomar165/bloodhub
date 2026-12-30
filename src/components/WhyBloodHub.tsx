@@ -162,8 +162,7 @@ export function WhyBloodHub({ onNavigate }: WhyBloodHubProps) {
           </h3>
           <p className="mt-2.5 text-[14.5px] leading-[1.6] text-text">
             Paste the programs you already use to find Blood replacements in the registry, like{' '}
-            <CodeChip>dora</CodeChip> for <CodeChip>grep</CodeChip> or <CodeChip>bpip</CodeChip>{' '}
-            for <CodeChip>pip</CodeChip>.
+            <CodeChip>bpip</CodeChip> for <CodeChip>pip</CodeChip>.
           </p>
         </article>
 
