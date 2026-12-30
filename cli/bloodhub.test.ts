@@ -274,7 +274,7 @@ describe('network and API errors (exit code 1)', () => {
     const code = await run(
       ['info', 'blooddb'],
       io,
-      { BLOODHUB_API: 'https://api.bloodhub.dev' },
+      { BLOODHUB_API: 'https://api.bloodhub-store.vercel.app' },
       async (url) => {
         seenUrl = url;
         return jsonResponse({
@@ -292,7 +292,7 @@ describe('network and API errors (exit code 1)', () => {
       }
     );
     expect(code).toBe(0);
-    expect(seenUrl).toBe('https://api.bloodhub.dev/v1/apps/blooddb');
+    expect(seenUrl).toBe('https://api.bloodhub-store.vercel.app/v1/apps/blooddb');
   });
 });
 
