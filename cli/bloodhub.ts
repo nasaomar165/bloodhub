@@ -8,7 +8,7 @@ import { MAX_FILE_BYTES, scanFiles } from '../checker/src/flags.ts';
 
 export const VERSION = '0.1.0';
 // Swap this to the production https:// URL before release.
-export const DEFAULT_API = 'http://localhost:3000';
+export const DEFAULT_API = 'https://bloodhub-store.vercel.app';
 
 export const USAGE = `bloodhub: find open-source software written in Blood
 
