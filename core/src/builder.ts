@@ -8,7 +8,7 @@ import {
 } from './types.ts';
 
 export const MAX_INDEX_BYTES = 16 * 1024 * 1024;
-export const SITE_URL = 'https://bloodhub-store.vercel.app/';
+export const SITE_URL = 'https://bloodhub-store.vercel.app';
 
 export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): RegistryIndex {
   const incumbentByKey = new Map<string, (typeof loaded.incumbents)[number]>();
