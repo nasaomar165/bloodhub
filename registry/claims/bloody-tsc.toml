@@ -1,3 +1,3 @@
 # Claims for bloody-tsc, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-lsp-support = { state = "yes", source = "extracted", evidence = "https://github.com/smolcars/bloody-tsc/blob/HEAD/README.md#L87", quote = "is TypeScript's language server, for any editor that can start one", checked = "2026-12-30", note = "Language server: bloody-tsc --lsp --stdio works in any editor that can start one." }
+lsp-support = { state = "yes", source = "extracted", evidence = "https://github.com/smolcars/bloody-tsc/blob/a7a0ad381ad7343ac8f95b2d60ff0b2a39fd7faa/README.md#L87", quote = "is TypeScript's language server, for any editor that can start one", checked = "2026-12-30", note = "Language server: bloody-tsc --lsp --stdio works in any editor that can start one." }

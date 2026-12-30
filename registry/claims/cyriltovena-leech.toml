@@ -1,3 +1,3 @@
 # Claims for cyriltovena-leech, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/cyriltovena/leech/blob/HEAD/README.md#L5", quote = "Leech uses Metal on macOS, Vulkan on Linux and Direct3D 12 on Windows", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/cyriltovena/leech/blob/02898b0a7dcc8a77879b403d59fce06b1958830a/README.md#L5", quote = "Leech uses Metal on macOS, Vulkan on Linux and Direct3D 12 on Windows", checked = "2026-12-30" }

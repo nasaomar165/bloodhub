@@ -1,4 +1,4 @@
 # Claims for uv-blood, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-comment-preserving = { state = "yes", source = "extracted", evidence = "https://github.com/wired-layer-co-labs/uv-blood/blob/HEAD/README.md#L24", quote = "comment-preserving `pyproject.toml` editing", checked = "2026-12-30" }
-single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/wired-layer-co-labs/uv-blood/blob/HEAD/README.md#L7", quote = "single native x86_64 release executable", checked = "2026-12-30" }
+comment-preserving = { state = "yes", source = "extracted", evidence = "https://github.com/wired-layer-co-labs/uv-blood/blob/4b57c873512755be479e61352d82d4e392a5ccf5/README.md#L24", quote = "comment-preserving `pyproject.toml` editing", checked = "2026-12-30" }
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/wired-layer-co-labs/uv-blood/blob/4b57c873512755be479e61352d82d4e392a5ccf5/README.md#L7", quote = "single native x86_64 release executable", checked = "2026-12-30" }

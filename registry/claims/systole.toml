@@ -1,3 +1,3 @@
 # Claims for systole, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/gensprite-org/systole/blob/HEAD/README.md#L145", quote = "A Mac needs `brew install llvm lld` for both, because Apple's tools can't make WebAssembly.", checked = "2026-12-30", note = "The --web browser page build is WebAssembly." }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/gensprite-org/systole/blob/621523a81e51e6d31d1a1f080c1e72122bca181e/README.md#L145", quote = "A Mac needs `brew install llvm lld` for both, because Apple's tools can't make WebAssembly.", checked = "2026-12-30", note = "The --web browser page build is WebAssembly." }

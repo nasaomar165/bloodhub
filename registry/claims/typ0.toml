@@ -1,3 +1,3 @@
 # Claims for typ0, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-plugin-system = { state = "partial", source = "extracted", evidence = "https://github.com/galfrevn/typ0/blob/HEAD/README.md#L92", quote = "or add [local extensions]", checked = "2026-12-30", note = "Local extensions under tools/extensions/." }
+plugin-system = { state = "partial", source = "extracted", evidence = "https://github.com/galfrevn/typ0/blob/d1e357efb3e2972fae682626cbba997182050898/README.md#L92", quote = "or add [local extensions]", checked = "2026-12-30", note = "Local extensions under tools/extensions/." }

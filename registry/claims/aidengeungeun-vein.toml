@@ -1,3 +1,3 @@
 # Claims for aidengeungeun-vein, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/AidenGeunGeun/Vein/blob/HEAD/README.md#L109", quote = "the GPU kernels in Metal", checked = "2026-12-30", note = "GPU Metal kernels used for speed measurement." }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/AidenGeunGeun/Vein/blob/553a63d65d9c2a151b140dd2c3fe2d9d1b83853e/README.md#L109", quote = "the GPU kernels in Metal", checked = "2026-12-30", note = "GPU Metal kernels used for speed measurement." }

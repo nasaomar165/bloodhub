@@ -1,4 +1,4 @@
 # Claims for hemopty, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-split-panes = { state = "yes", source = "extracted", evidence = "https://github.com/nathbns/hemopty/blob/HEAD/README.md#L3", quote = "Tabs, splits, a quick terminal", checked = "2026-12-30" }
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/nathbns/hemopty/blob/HEAD/README.md#L13", quote = "a Vulkan driver", checked = "2026-12-30", note = "On Linux a Vulkan driver is required; macOS needs Apple silicon." }
+split-panes = { state = "yes", source = "extracted", evidence = "https://github.com/nathbns/hemopty/blob/dd1a07aab61ea70a1d9e766e26c45b4f40af6577/README.md#L3", quote = "Tabs, splits, a quick terminal", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/nathbns/hemopty/blob/dd1a07aab61ea70a1d9e766e26c45b4f40af6577/README.md#L13", quote = "a Vulkan driver", checked = "2026-12-30", note = "On Linux a Vulkan driver is required; macOS needs Apple silicon." }

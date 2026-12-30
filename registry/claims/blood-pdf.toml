@@ -1,3 +1,3 @@
 # Claims for blood-pdf, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/luisfelipeluis49/blood-pdf/blob/HEAD/README.md#L5", quote = "One WebAssembly file of about a third of a megabyte", checked = "2026-12-30" }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/luisfelipeluis49/blood-pdf/blob/3031d2b8db9a74eee54ac5a12037e46b3b4cebba/README.md#L5", quote = "One WebAssembly file of about a third of a megabyte", checked = "2026-12-30" }

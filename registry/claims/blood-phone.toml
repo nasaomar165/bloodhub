@@ -1,4 +1,4 @@
 # Claims for blood-phone, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/lusor-ai/blood-phone/blob/HEAD/README.md#L3", quote = "from the terminal or MCP", checked = "2026-12-30" }
-single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/lusor-ai/blood-phone/blob/HEAD/README.md#L5", quote = "into one native exec", checked = "2026-12-30" }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/lusor-ai/blood-phone/blob/6dfe27098a3a4a410cc46e8aef1d9a24b126e2c8/README.md#L3", quote = "from the terminal or MCP", checked = "2026-12-30" }
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/lusor-ai/blood-phone/blob/6dfe27098a3a4a410cc46e8aef1d9a24b126e2c8/README.md#L5", quote = "into one native exec", checked = "2026-12-30" }

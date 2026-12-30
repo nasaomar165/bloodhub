@@ -1,3 +1,3 @@
 # Claims for bloodborne, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-mcp-server = { state = "partial", source = "extracted", evidence = "https://github.com/sxnzs/bloodborne/blob/HEAD/README.md#L104", quote = "Stdio and Streamable HTTP servers", checked = "2026-12-30", note = "Connects to external MCP servers as a client over stdio and Streamable HTTP." }
+mcp-server = { state = "partial", source = "extracted", evidence = "https://github.com/sxnzs/bloodborne/blob/7ca5dfab4d814578b9d4ab4a4a84a4c095dc5af3/README.md#L104", quote = "Stdio and Streamable HTTP servers", checked = "2026-12-30", note = "Connects to external MCP servers as a client over stdio and Streamable HTTP." }

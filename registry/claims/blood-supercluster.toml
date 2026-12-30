@@ -1,3 +1,3 @@
 # Claims for blood-supercluster, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/y0u-0/blood-supercluster/blob/HEAD/README.md#L13", quote = "WebAssembly works in browsers and Node", checked = "2026-12-30" }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/y0u-0/blood-supercluster/blob/7d6986b2fc484ad39fe88b9a96b591898282a674/README.md#L13", quote = "WebAssembly works in browsers and Node", checked = "2026-12-30" }

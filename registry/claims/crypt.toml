@@ -1,5 +1,5 @@
 # Claims for crypt, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/anomalyco/crypt/blob/HEAD/README.md#L6", quote = "MCP server, and pluggable UI layouts", checked = "2026-12-30" }
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/anomalyco/crypt/blob/HEAD/README.md#L6", quote = "Native desktop app (Metal on macOS, wgpu-native/Vulkan on Linux, D3D12 on Windows)", checked = "2026-12-30" }
-local-first = { state = "yes", source = "extracted", evidence = "https://github.com/anomalyco/crypt/blob/HEAD/README.md#L3", quote = "deterministic local storage", checked = "2026-12-30" }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/anomalyco/crypt/blob/c02e1e8c5ff020d93674027943fe6bd799abed9a/README.md#L6", quote = "MCP server, and pluggable UI layouts", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/anomalyco/crypt/blob/c02e1e8c5ff020d93674027943fe6bd799abed9a/README.md#L6", quote = "Native desktop app (Metal on macOS, wgpu-native/Vulkan on Linux, D3D12 on Windows)", checked = "2026-12-30" }
+local-first = { state = "yes", source = "extracted", evidence = "https://github.com/anomalyco/crypt/blob/c02e1e8c5ff020d93674027943fe6bd799abed9a/README.md#L3", quote = "deterministic local storage", checked = "2026-12-30" }

@@ -1,5 +1,5 @@
 # Claims for blood-anything, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/agnogad/blood-anything/blob/HEAD/README.md#L34", quote = "any MCP client over stdio JSON-RPC 2.0", checked = "2026-12-30" }
-zero-gc = { state = "yes", source = "extracted", evidence = "https://github.com/agnogad/blood-anything/blob/HEAD/README.md#L267", quote = "no GC, no lifetime annotations", checked = "2026-12-30" }
-local-first = { state = "yes", source = "extracted", evidence = "https://github.com/agnogad/blood-anything/blob/HEAD/README.md#L375", quote = "runs strictly locally", checked = "2026-12-30" }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/agnogad/blood-anything/blob/5660dc6c7e092e6a5d28c23e0c484f2708188d3d/README.md#L34", quote = "any MCP client over stdio JSON-RPC 2.0", checked = "2026-12-30" }
+zero-gc = { state = "yes", source = "extracted", evidence = "https://github.com/agnogad/blood-anything/blob/5660dc6c7e092e6a5d28c23e0c484f2708188d3d/README.md#L267", quote = "no GC, no lifetime annotations", checked = "2026-12-30" }
+local-first = { state = "yes", source = "extracted", evidence = "https://github.com/agnogad/blood-anything/blob/5660dc6c7e092e6a5d28c23e0c484f2708188d3d/README.md#L375", quote = "runs strictly locally", checked = "2026-12-30" }

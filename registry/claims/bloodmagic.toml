@@ -1,5 +1,5 @@
 # Claims for bloodmagic, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/voidfab/bloodmagic/blob/HEAD/README.md#L10", quote = "Native on macOS with Metal", checked = "2026-12-30" }
-wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/voidfab/bloodmagic/blob/HEAD/README.md#L78", quote = "about 27 KB of WebAssembly", checked = "2026-12-30" }
-plugin-system = { state = "yes", source = "extracted", evidence = "https://github.com/voidfab/bloodmagic/blob/HEAD/README.md#L123", quote = "plugin registry and lifecycle hooks", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/voidfab/bloodmagic/blob/f10f4162b4f1357ae622996256b77cd71a218d3b/README.md#L10", quote = "Native on macOS with Metal", checked = "2026-12-30" }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/voidfab/bloodmagic/blob/f10f4162b4f1357ae622996256b77cd71a218d3b/README.md#L78", quote = "about 27 KB of WebAssembly", checked = "2026-12-30" }
+plugin-system = { state = "yes", source = "extracted", evidence = "https://github.com/voidfab/bloodmagic/blob/f10f4162b4f1357ae622996256b77cd71a218d3b/README.md#L123", quote = "plugin registry and lifecycle hooks", checked = "2026-12-30" }

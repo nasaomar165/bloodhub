@@ -1,5 +1,5 @@
 # Claims for blood-zed, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-lsp-support = { state = "yes", source = "extracted", evidence = "https://github.com/WillCraig/blood-zed/blob/HEAD/README.md#L46", quote = "provides diagnostics, hover, go-to-definition", checked = "2026-12-30" }
-syntax-highlighting = { state = "yes", source = "extracted", evidence = "https://github.com/WillCraig/blood-zed/blob/HEAD/README.md#L19", quote = "native Tree-sitter highlighting", checked = "2026-12-30" }
-wasm-target = { state = "partial", source = "extracted", evidence = "https://github.com/WillCraig/blood-zed/blob/HEAD/README.md#L83", quote = "compiles to a small WebAssembly library", checked = "2026-12-30", note = "The Zed extension itself is built to wasm32-wasip2." }
+lsp-support = { state = "yes", source = "extracted", evidence = "https://github.com/WillCraig/blood-zed/blob/27c410e0ccd4314d8237d622b2932c39e9aebe76/README.md#L46", quote = "provides diagnostics, hover, go-to-definition", checked = "2026-12-30" }
+syntax-highlighting = { state = "yes", source = "extracted", evidence = "https://github.com/WillCraig/blood-zed/blob/27c410e0ccd4314d8237d622b2932c39e9aebe76/README.md#L19", quote = "native Tree-sitter highlighting", checked = "2026-12-30" }
+wasm-target = { state = "partial", source = "extracted", evidence = "https://github.com/WillCraig/blood-zed/blob/27c410e0ccd4314d8237d622b2932c39e9aebe76/README.md#L83", quote = "compiles to a small WebAssembly library", checked = "2026-12-30", note = "The Zed extension itself is built to wasm32-wasip2." }

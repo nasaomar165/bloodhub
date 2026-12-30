@@ -1,4 +1,4 @@
 # Claims for bloodwork, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/needle-tools/bloodwork/blob/HEAD/README.md#L220", quote = "drawn through [wgpu-native]", checked = "2026-12-30" }
-syntax-highlighting = { state = "yes", source = "extracted", evidence = "https://github.com/needle-tools/bloodwork/blob/HEAD/README.md#L141", quote = "with syntax highlighting, line numbers and a minimap", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/needle-tools/bloodwork/blob/8e2103915051557a6f961fd03e172ab8eeacf125/README.md#L220", quote = "drawn through [wgpu-native]", checked = "2026-12-30" }
+syntax-highlighting = { state = "yes", source = "extracted", evidence = "https://github.com/needle-tools/bloodwork/blob/8e2103915051557a6f961fd03e172ab8eeacf125/README.md#L141", quote = "with syntax highlighting, line numbers and a minimap", checked = "2026-12-30" }

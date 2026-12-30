@@ -1,3 +1,3 @@
 # Claims for venule, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/samar-58/venule/blob/HEAD/README.md#L8", quote = "It draws its own interface with Metal and Vulkan", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/samar-58/venule/blob/d46dacf7ef270e9d53358f02997921325306cd2c/README.md#L8", quote = "It draws its own interface with Metal and Vulkan", checked = "2026-12-30" }

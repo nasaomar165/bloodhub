@@ -1,4 +1,4 @@
 # Claims for blood-blender, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/lassejlv/blood-blender/blob/HEAD/README.md#L3", quote = "with an MCP server that lets an agent do everything", checked = "2026-12-30" }
-gpu-rendering = { state = "partial", source = "extracted", evidence = "https://github.com/lassejlv/blood-blender/blob/HEAD/README.md#L70", quote = "a port of Cycles that runs on the processor, or with a port of EEVEE that runs on Vulkan or Metal", checked = "2026-12-30", note = "The Cycles port runs on the CPU; the EEVEE port runs on Vulkan or Metal." }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/lassejlv/blood-blender/blob/2e83d870a934cb5394f8aeae7cdf6dfb9ce48086/README.md#L3", quote = "with an MCP server that lets an agent do everything", checked = "2026-12-30" }
+gpu-rendering = { state = "partial", source = "extracted", evidence = "https://github.com/lassejlv/blood-blender/blob/2e83d870a934cb5394f8aeae7cdf6dfb9ce48086/README.md#L70", quote = "a port of Cycles that runs on the processor, or with a port of EEVEE that runs on Vulkan or Metal", checked = "2026-12-30", note = "The Cycles port runs on the CPU; the EEVEE port runs on Vulkan or Metal." }

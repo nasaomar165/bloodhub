@@ -1,5 +1,5 @@
 # Claims for snav, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-gitignore-aware = { state = "yes", source = "extracted", evidence = "https://github.com/m7b-io/snav/blob/HEAD/README.md#L109", quote = "include files ignored by", checked = "2026-12-30", note = "Ignore files are respected by default; --no-ignore includes them." }
-regex-search = { state = "partial", source = "extracted", evidence = "https://github.com/m7b-io/snav/blob/HEAD/README.md#L110", quote = "lines matching a regular expression instead of symbols", checked = "2026-12-30", note = "Regex line search in ripgrep syntax, secondary to symbol navigation." }
-single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/m7b-io/snav/blob/HEAD/README.md#L31", quote = "One small binary with no dependencies", checked = "2026-12-30" }
+gitignore-aware = { state = "yes", source = "extracted", evidence = "https://github.com/m7b-io/snav/blob/14592013c6533e3ade8dc37f5bb49c23a7dd5c62/README.md#L109", quote = "include files ignored by", checked = "2026-12-30", note = "Ignore files are respected by default; --no-ignore includes them." }
+regex-search = { state = "partial", source = "extracted", evidence = "https://github.com/m7b-io/snav/blob/14592013c6533e3ade8dc37f5bb49c23a7dd5c62/README.md#L110", quote = "lines matching a regular expression instead of symbols", checked = "2026-12-30", note = "Regex line search in ripgrep syntax, secondary to symbol navigation." }
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/m7b-io/snav/blob/14592013c6533e3ade8dc37f5bb49c23a7dd5c62/README.md#L31", quote = "One small binary with no dependencies", checked = "2026-12-30" }

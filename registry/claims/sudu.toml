@@ -1,6 +1,6 @@
 # Claims for sudu, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/HEAD/README.md#L9", quote = "1.58 MB single binary", checked = "2026-12-30" }
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/HEAD/README.md#L84", quote = "Native D3D11 + Direct2D + DirectWrite", checked = "2026-12-30" }
-syntax-highlighting = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/HEAD/README.md#L86", quote = "YAML (syntax highlighting)", checked = "2026-12-30" }
-unicode-aware = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/HEAD/README.md#L85", quote = "UTF-16LE / UTF-16BE / GBK & GB18030", checked = "2026-12-30" }
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/3408ea986a9a6075620315358b2a96e7f0aa0e9b/README.md#L9", quote = "1.58 MB single binary", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/3408ea986a9a6075620315358b2a96e7f0aa0e9b/README.md#L84", quote = "Native D3D11 + Direct2D + DirectWrite", checked = "2026-12-30" }
+syntax-highlighting = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/3408ea986a9a6075620315358b2a96e7f0aa0e9b/README.md#L86", quote = "YAML (syntax highlighting)", checked = "2026-12-30" }
+unicode-aware = { state = "yes", source = "extracted", evidence = "https://github.com/Bernardxu123/sudu/blob/3408ea986a9a6075620315358b2a96e7f0aa0e9b/README.md#L85", quote = "UTF-16LE / UTF-16BE / GBK & GB18030", checked = "2026-12-30" }

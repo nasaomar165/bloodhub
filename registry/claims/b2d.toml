@@ -1,4 +1,4 @@
 # Claims for b2d, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/bjarneo/b2d/blob/HEAD/README.md#L112", quote = "One command compiles your game to WebAssembly, WebGL2, WebAudio", checked = "2026-12-30" }
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/bjarneo/b2d/blob/HEAD/README.md#L142", quote = "graphics driver with OpenGL 4.5 or OpenGL ES 3.1", checked = "2026-12-30", note = "Requires an OpenGL 4.5 or OpenGL ES 3.1 driver." }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/bjarneo/b2d/blob/c4772f3dee1db2dfdf4aa21d332fc64280fed481/README.md#L112", quote = "One command compiles your game to WebAssembly, WebGL2, WebAudio", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/bjarneo/b2d/blob/c4772f3dee1db2dfdf4aa21d332fc64280fed481/README.md#L142", quote = "graphics driver with OpenGL 4.5 or OpenGL ES 3.1", checked = "2026-12-30", note = "Requires an OpenGL 4.5 or OpenGL ES 3.1 driver." }

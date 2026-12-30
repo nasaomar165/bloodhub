@@ -1,5 +1,5 @@
 # Claims for bones-games-engine, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/spacemandev-git/bones-games-engine/blob/HEAD/README.md#L365", quote = "offers the same as MCP tools", checked = "2026-12-30" }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/spacemandev-git/bones-games-engine/blob/567abfc4f51e30cc116c3d318b455bcd4357eadc/README.md#L365", quote = "offers the same as MCP tools", checked = "2026-12-30" }
 gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/spacemandev-git/bones-games-engine/blob/ed20b6ab1e8e336848c828a6bfce01de85be5185/README.md#L4", quote = "builds natively and for the browser (WebGPU)", checked = "2026-12-30" }
-wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/spacemandev-git/bones-games-engine/blob/HEAD/README.md#L300", quote = "a small machine for WebAssembly that runs the grafts", checked = "2026-12-30" }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/spacemandev-git/bones-games-engine/blob/567abfc4f51e30cc116c3d318b455bcd4357eadc/README.md#L300", quote = "a small machine for WebAssembly that runs the grafts", checked = "2026-12-30" }

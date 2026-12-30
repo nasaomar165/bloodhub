@@ -1,4 +1,4 @@
 # Claims for retina, extracted from its repository README on 2026-12-30.
 # Each quote is a verbatim line excerpt; evidence links to the README line.
-gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/BenGFly/retina/blob/HEAD/README.md#L6", quote = "A GPU path tracer for animated films", checked = "2026-12-30" }
-mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/BenGFly/retina/blob/HEAD/README.md#L130", quote = "MCP server included", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/BenGFly/retina/blob/7c46f7f9592b0ea3572c173b74ec0787e1a9bcb6/README.md#L6", quote = "A GPU path tracer for animated films", checked = "2026-12-30" }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/BenGFly/retina/blob/7c46f7f9592b0ea3572c173b74ec0787e1a9bcb6/README.md#L130", quote = "MCP server included", checked = "2026-12-30" }
