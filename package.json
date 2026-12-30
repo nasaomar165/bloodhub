@@ -20,7 +20,8 @@
   "workspaces": [
     "core",
     "api",
-    "checker"
+    "checker",
+    "web"
   ],
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
