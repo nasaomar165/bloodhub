@@ -90,14 +90,14 @@ describe('usage validation (exit code 2)', () => {
 
   test('rejects plain http for non-localhost APIs', async () => {
     const { io, stderr } = makeIO();
-    const code = await run(['search', 'tui', '--api', 'http://api.bloodhub.dev'], io);
+    const code = await run(['search', 'tui', '--api', 'http://api.bloodhub-store.vercel.app'], io);
     expect(code).toBe(2);
     expect(stderr[0]).toContain('https');
   });
 
   test('accepts https, localhost, 127.0.0.1, and [::1]', async () => {
     for (const api of [
-      'https://api.bloodhub.dev/',
+      'https://api.bloodhub-store.vercel.app/',
       'http://localhost:3000',
       'http://127.0.0.1:8080',
       'http://[::1]:8080',
