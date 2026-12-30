@@ -24,7 +24,7 @@ export const SecurityScanSummarySchema = z
     outcome: z.enum(['pass', 'human', 'fail']),
     files_scanned: z.number().int().nonnegative(),
     summary: z.string(),
-    commit: z.string().regex(/^[0-9a-f]{40}$/).optional(),
+    commit: z.string().regex(/^([0-9a-f]{40}|[0-9a-f]{64})$/).optional(),
   })
   .strict();
 
