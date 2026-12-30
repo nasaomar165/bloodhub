@@ -77,6 +77,7 @@ const save = () => fs.writeFileSync(SNAPSHOT, JSON.stringify(snapshot, null, 1) 
 for (const { id, manifest } of manifests) {
   const app = snapshot.apps[id];
   if (!app || (only.length && !only.includes(id))) continue;
+  console.log(`scan ${id}`);
   const url = manifest.repository.replace(/\/$/, '');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'scan-'));
   try {
@@ -109,11 +110,12 @@ for (const { id, manifest } of manifests) {
       }
     }
   } catch (error) {
-    failed.push(`${id} attestation: ${(error as Error).message.split('\n')[0]}`);
+    const { message, stderr } = error as Error & { stderr?: Buffer };
+    failed.push(`${id} attestation: ${String(stderr ?? '').trim().split('\n').slice(-3).join(' | ') || message}`);
   }
   fs.rmSync(tmp, { recursive: true, force: true });
+  save();
 }
-save();
 
 const count = (o: string) => Object.values(snapshot.apps).filter((a) => a.security_scan?.outcome === o).length;
 console.log(`Scanned ${scanned}. pass: ${count('pass')}, needs review: ${count('human')}, failed to run: ${failed.length}.`);
