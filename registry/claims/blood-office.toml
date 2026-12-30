@@ -1,0 +1,5 @@
+# Claims for blood-office, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/saboorsarem/Blood-Office/blob/HEAD/README.md#L27", quote = "inside one GPU-accelerated window", checked = "2026-12-30", note = "Direct3D 12 on Windows, Vulkan on Linux, Metal on macOS." }
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/saboorsarem/Blood-Office/blob/HEAD/README.md#L179", quote = "Run the MCP JSON-RPC stdio server for coding agents", checked = "2026-12-30" }
+headless-mode = { state = "partial", source = "extracted", evidence = "https://github.com/saboorsarem/Blood-Office/blob/HEAD/README.md#L261", quote = "headless-render", checked = "2026-12-30", note = "Offscreen --headless-render captures used for visual checks and tests." }

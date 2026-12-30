@@ -1,0 +1,4 @@
+# Claims for blood-ts-mode, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+lsp-support = { state = "yes", source = "extracted", evidence = "https://github.com/GodJeam/blood-ts-mode/blob/HEAD/README.md#L3", quote = "Eglot LSP wiring", checked = "2026-12-30" }
+syntax-highlighting = { state = "yes", source = "extracted", evidence = "https://github.com/GodJeam/blood-ts-mode/blob/HEAD/README.md#L21", quote = "Syntax highlighting (4 levels)", checked = "2026-12-30" }

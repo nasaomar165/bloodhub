@@ -1,0 +1,3 @@
+# Claims for casket, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/anomalyco/casket/blob/HEAD/README.md#L3", quote = "a Blood library and one executable for Linux, macOS and Windows x64", checked = "2026-12-30" }

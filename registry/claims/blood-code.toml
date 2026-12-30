@@ -1,0 +1,3 @@
+# Claims for blood-code, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/decocereus/blood-code/blob/HEAD/README.md#L3", quote = "compiled to WebAssembly", checked = "2026-12-30" }

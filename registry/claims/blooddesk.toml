@@ -1,0 +1,4 @@
+# Claims for blooddesk, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+headless-mode = { state = "yes", source = "extracted", evidence = "https://github.com/Dafenxz0/blooddesk/blob/HEAD/README.md#L127", quote = "Start headless 60/120 FPS host", checked = "2026-12-30" }
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/Dafenxz0/blooddesk/blob/4afd1e2ac1f251834c730a6481b1bea703fb89c6/README.md#L7", quote = "in a single <code>1.24 MiB</code> binary", checked = "2026-12-30" }

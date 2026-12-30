@@ -1,0 +1,4 @@
+# Claims for flowscope, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/pondpilot/flowscope/blob/HEAD/README.md#L114", quote = "the full web UI embedded in a single binary", checked = "2026-12-30" }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/pondpilot/flowscope/blob/HEAD/README.md#L255", quote = "native C and WebAssembly interfaces", checked = "2026-12-30" }

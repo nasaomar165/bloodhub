@@ -1,0 +1,7 @@
+# Claims for ferroui, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/wieslawsoltes/FerroUI/blob/HEAD/README.md#L25", quote = "A compositor with a render loop on its own thread", checked = "2026-12-30" }
+headless-mode = { state = "yes", source = "extracted", evidence = "https://github.com/wieslawsoltes/FerroUI/blob/HEAD/README.md#L70", quote = "Windows without a screen for tests, and a VNC server", checked = "2026-12-30" }
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/wieslawsoltes/FerroUI/blob/HEAD/README.md#L69", quote = "rendered with WebGL 2 or a 2D canvas", checked = "2026-12-30" }
+mcp-server = { state = "partial", source = "extracted", evidence = "https://github.com/wieslawsoltes/FerroUI/blob/HEAD/README.md#L745", quote = "through the optional [MCP server]", checked = "2026-12-30", note = "Optional ferroui-mcp crate for application inspection." }
+lsp-support = { state = "partial", source = "extracted", evidence = "https://github.com/wieslawsoltes/FerroUI/blob/HEAD/README.md#L343", quote = "XAML language services and stdio language server", checked = "2026-12-30", note = "ferroui-designer-language crate provides a stdio language server." }

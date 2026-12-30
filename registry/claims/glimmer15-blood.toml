@@ -1,0 +1,4 @@
+# Claims for glimmer15-blood, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/ricfulop/Glimmer15-Blood/blob/HEAD/README.md#L3", quote = "native Blood + Apple Metal 4 inference engine", checked = "2026-12-30", note = "GPU inference via Apple Metal 4." }
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/ricfulop/Glimmer15-Blood/blob/HEAD/README.md#L10", quote = "Single `1.6 MB` macOS `arm64` binary", checked = "2026-12-30" }

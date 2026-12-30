@@ -1,0 +1,4 @@
+# Claims for bloodui, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+headless-mode = { state = "yes", source = "extracted", evidence = "https://github.com/Mail-0/BloodUI/blob/HEAD/README.md#L4", quote = "a deterministic headless runtime for tests and benchmarks", checked = "2026-12-30" }
+unicode-aware = { state = "yes", source = "extracted", evidence = "https://github.com/Mail-0/BloodUI/blob/HEAD/README.md#L115", quote = "OpenType shaping, bidi runs, grapheme editing", checked = "2026-12-30" }

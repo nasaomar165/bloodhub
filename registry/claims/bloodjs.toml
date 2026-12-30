@@ -1,0 +1,4 @@
+# Claims for bloodjs, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+wasm-target = { state = "yes", source = "extracted", evidence = "https://github.com/bona-sh/bloodjs/blob/HEAD/README.md#L16", quote = "universal Wasm", checked = "2026-12-30" }
+single-binary = { state = "partial", source = "extracted", evidence = "https://github.com/bona-sh/bloodjs/blob/HEAD/README.md#L13", quote = "with no dependencies and no C", checked = "2026-12-30", note = "The native command links a small C shim for executable memory." }

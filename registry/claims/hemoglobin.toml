@@ -1,0 +1,4 @@
+# Claims for hemoglobin, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/G-man3207/Hemoglobin/blob/HEAD/README.md#L38", quote = "it starts `hemo mcp` by itself", checked = "2026-12-30" }
+plugin-system = { state = "yes", source = "extracted", evidence = "https://github.com/G-man3207/Hemoglobin/blob/HEAD/README.md#L196", quote = "A plugin is a folder in", checked = "2026-12-30" }

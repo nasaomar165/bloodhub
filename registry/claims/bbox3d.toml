@@ -1,0 +1,3 @@
+# Claims for bbox3d, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/Joseluk/bbox3d/blob/HEAD/README.md#L26", quote = "pure Blood, with no FFI and no dependencies", checked = "2026-12-30" }

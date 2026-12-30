@@ -1,0 +1,4 @@
+# Claims for bloodtorrent, extracted from its repository README on 2026-12-30.
+# Each quote is a verbatim line excerpt; evidence links to the README line.
+mcp-server = { state = "yes", source = "extracted", evidence = "https://github.com/Illyism/bloodtorrent/blob/HEAD/README.md#L23", quote = "one unified `bloodtorrent` MCP tool", checked = "2026-12-30" }
+gpu-rendering = { state = "yes", source = "extracted", evidence = "https://github.com/Illyism/bloodtorrent/blob/HEAD/README.md#L20", quote = "1.7 MB engine / 5.2 MB Metal", checked = "2026-12-30", note = "The macOS app is a Metal GPU app; the engine is a 1.7 MB binary." }
