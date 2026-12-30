@@ -2,5 +2,5 @@
   "name": "BloodHub",
   "description": "Open-source app store, package registry, and alternative-finder for applications written in the Blood programming language.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }
