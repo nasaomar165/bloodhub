@@ -2,7 +2,7 @@ import http from 'node:http';
 import path from 'node:path';
 import express from 'express';
 import { describe, expect, it } from 'vitest';
-import { createRateLimiter, handleApiRequest, limitKey, MAX_BODY_BYTES, MAX_LIMIT, tooManyRequests } from '../../api/src/handler.ts';
+import { createRateLimiter, handleApiRequest, limitKey, MAX_BODY_BYTES, MAX_LIMIT, tooManyRequests } from '../../api/_src/handler.ts';
 import { acceptIndex, buildIndex, compareApps, findAlternatives, loadRegistryFromDisk, resolveFeatures, searchApps } from '../src/index.ts';
 import { SnapshotDataSchema } from '../src/types.ts';
 import { decodeTextGuard, MAX_FILE_BYTES, scanFiles, scanSourceLines } from '../../checker/src/flags.ts';
