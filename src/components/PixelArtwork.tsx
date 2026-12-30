@@ -502,12 +502,16 @@ export function PixelServerSkyline({ className = '' }: { className?: string }) {
       />
       <img
         src="/server-skyline-light.svg"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="relative z-10 block dark:hidden w-full h-auto min-h-[120px] object-cover object-bottom [image-rendering:pixelated]"
       />
       <img
         src="/server-skyline.svg"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="relative z-10 hidden dark:block w-full h-auto min-h-[120px] object-cover object-bottom [image-rendering:pixelated]"

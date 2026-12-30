@@ -35,6 +35,8 @@ const OS_OPTIONS: Array<{ id: Os | 'all'; label: string }> = [
   { id: 'linux', label: 'Linux' },
 ];
 
+const PAGE_SIZE = 24;
+
 export function CatalogView({
   initialQuery = '',
   initialCategory = '',
@@ -57,6 +59,7 @@ export function CatalogView({
   const [response, setResponse] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const searchRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -159,6 +162,11 @@ export function CatalogView({
       });
 
     return () => controller.abort();
+  }, [debouncedQuery, category, os, selectedNeeds, includeUnknown, sort]);
+
+  // A new search or filter starts again from the first page.
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
   }, [debouncedQuery, category, os, selectedNeeds, includeUnknown, sort]);
 
   const items = response?.items ?? [];
@@ -472,7 +480,7 @@ export function CatalogView({
         </div>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((app, idx) => {
+          {items.slice(0, visibleCount).map((app, idx) => {
             const primaryAlt = app.alternative_to ?? app.alternatives_to[0] ?? null;
             return (
               <button
@@ -538,6 +546,21 @@ export function CatalogView({
               </button>
             );
           })}
+        </div>
+      )}
+
+      {items.length > visibleCount && (
+        <div className="mt-8 flex flex-col items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+            className="inline-flex h-11 items-center rounded-[12px] bg-on-surface px-5 text-[14px] font-semibold text-bg hover:opacity-90"
+          >
+            Show more
+          </button>
+          <span className="text-[13px] text-muted tabular-nums">
+            Showing {visibleCount} of {items.length}
+          </span>
         </div>
       )}
     </section>
