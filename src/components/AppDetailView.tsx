@@ -118,12 +118,14 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [showAllOtherFiles, setShowAllOtherFiles] = useState(false);
   const visitorOs = useMemo(() => detectVisitorOs(), []);
 
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
     setError(null);
+    setShowAllOtherFiles(false);
     fetchWithRetry(`/v1/apps/${encodeURIComponent(id)}`, { signal: controller.signal })
       .then(async (res) => {
         if (!res.ok) {
@@ -179,6 +181,8 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
   const sourceUrl = app.source_url ?? (app.subpath ? `${app.repository}/tree/main/${app.subpath}` : app.repository);
   const primaryFile = pickPrimaryFile(app.files, visitorOs);
   const otherFiles = primaryFile ? app.files.filter((file) => file !== primaryFile) : app.files;
+  const hiddenOtherCount = Math.max(0, otherFiles.length - 3);
+  const visibleOtherFiles = showAllOtherFiles ? otherFiles : otherFiles.slice(0, 3);
   const hasScanPass = app.security_scan?.outcome === 'pass';
   const scanWarning = hasScanPass
     ? null
@@ -389,7 +393,7 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                 <div className="mt-3.5 border-t border-border/70 pt-3">
                   <p className="text-[12px] font-medium text-muted">Other computers</p>
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {otherFiles.map((file) => (
+                    {visibleOtherFiles.map((file) => (
                       <a
                         key={file.name}
                         href={file.url}
@@ -401,6 +405,16 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                         <span>{formatOtherFileLabel(file)}</span>
                       </a>
                     ))}
+                    {hiddenOtherCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAllOtherFiles((prev) => !prev)}
+                        aria-expanded={showAllOtherFiles}
+                        className="inline-flex items-center gap-1 rounded-full border border-border-strong bg-transparent px-3 py-1 text-[12px] font-medium text-primary hover:bg-surface-elevated transition-colors tabular-nums"
+                      >
+                        <span>{showAllOtherFiles ? 'Show less' : `More (${hiddenOtherCount})`}</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               )}
