@@ -123,6 +123,7 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
       stars: snap.stars,
       version: snap.version,
       released_at: snap.released_at,
+      repo_created_at: snap.repo_created_at,
       verified_build: snap.verified_build,
       provenance: snap.provenance,
       new_project: snap.new_project,
