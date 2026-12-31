@@ -17,6 +17,7 @@ import { ScanStackModal } from './components/ScanStackModal.tsx';
 import { GetCliModal } from './components/GetCliModal.tsx';
 import { WhyBloodHub } from './components/WhyBloodHub.tsx';
 import { fetchWithRetry } from './utils/fetchWithRetry.ts';
+import { REPO_URL } from '../core/src/site.ts';
 
 // Each page is downloaded the first time it is opened.
 const CatalogView = lazy(() => import('./components/CatalogView.tsx').then((m) => ({ default: m.CatalogView })));
@@ -655,7 +656,17 @@ export default function App() {
             >
               Add an app
             </button>
-            <span className="font-mono text-[12px]">schema=1 · offline snapshot</span>
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-on-surface transition-colors"
+            >
+              GitHub
+            </a>
+            {index && (
+              <span className="font-mono text-[12px]">data updated {index.generated_at.slice(0, 10)}</span>
+            )}
           </div>
         </div>
       </footer>
