@@ -3560,9 +3560,6 @@
     "summary": "No red flag in 254 files. (commit 52b9eff)",
     "commit": "52b9effbf2946574691d559f43da15b4d1706fad"
    },
-   "replaced_files": [
-    "bloodyframes-windows-x64.zip"
-   ],
    "distribution": "github-release",
    "source_url": "https://github.com/tuancookiez-hub/bloodyframes"
   },
@@ -4402,9 +4399,6 @@
     "summary": "`src/liquid/shaders.blood:4`: a hidden payload? 2000+ characters of base64 or hex (commit 40f70c0)",
     "commit": "40f70c05bc437e679b8bd8db077972babda03c01"
    },
-   "replaced_files": [
-    "bloodbar.exe"
-   ],
    "distribution": "github-release",
    "source_url": "https://github.com/tuancookiez-hub/blood-bar"
   },
