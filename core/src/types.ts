@@ -252,6 +252,7 @@ export interface IndexApp {
   stars: number;
   version: string | null;
   released_at: string | null;
+  repo_created_at: string | null;
   verified_build: boolean | null;
   provenance: string | null;
   new_project: boolean | null;

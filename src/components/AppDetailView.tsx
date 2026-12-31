@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
-  Check,
   CheckCircle2,
-  Copy,
+  Download,
   ExternalLink,
   GitCompare,
+  Github,
   ShieldCheck,
+  Star,
 } from 'lucide-react';
-import type { AppDetail, ViewRoute } from '../types.ts';
+import type { AppDetail, Os, ReleaseFile, ViewRoute } from '../types.ts';
 import { AppGlyph, PixelCardTrim } from './PixelArtwork.tsx';
 import { fetchWithRetry } from '../utils/fetchWithRetry.ts';
 
@@ -35,11 +36,89 @@ const GOOD_TO_KNOW_COPY: Record<string, string> = {
   'ready-made-parts': 'Includes prebuilt native libraries or components not compiled in-tree',
 };
 
+const OS_LABELS: Record<Os, string> = {
+  windows: 'Windows',
+  macos: 'macOS',
+  linux: 'Linux',
+};
+
+const DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function detectVisitorOs(): Os | null {
+  if (typeof navigator === 'undefined') return null;
+  const nav = navigator as Navigator & {
+    userAgentData?: { platform?: string; mobile?: boolean };
+  };
+  const ua = (navigator.userAgent || '').toLowerCase();
+  const platform = (nav.userAgentData?.platform || navigator.platform || '').toLowerCase();
+
+  // Treat Android and iOS (including iPadOS desktop-mode UA) as unsupported before matching linux/macos.
+  if (nav.userAgentData?.mobile === true) return null;
+  if (/android|iphone|ipad|ipod|ios/.test(ua) || /android|iphone|ipad|ipod|ios/.test(platform)) {
+    return null;
+  }
+  if (platform.includes('mac') && navigator.maxTouchPoints > 1) return null;
+
+  if (platform.includes('win') || ua.includes('windows')) return 'windows';
+  if (platform.includes('mac') || ua.includes('macintosh') || ua.includes('mac os x')) {
+    return 'macos';
+  }
+  if (platform.includes('linux') || ua.includes('linux')) return 'linux';
+  return null;
+}
+
+function pickPrimaryFile(files: ReleaseFile[], visitorOs: Os | null): ReleaseFile | null {
+  if (!visitorOs || files.length === 0) return null;
+  const matching = files.filter((file) => file.os === visitorOs);
+  if (matching.length === 0) return null;
+  if (matching.length === 1) return matching[0];
+
+  const distinctArches = new Set(matching.map((file) => file.arch));
+  if (distinctArches.size === 1) return matching[0];
+
+  const preferredArch = visitorOs === 'macos' ? 'arm64' : 'x86_64';
+  return matching.find((file) => file.arch === preferredArch) ?? matching[0];
+}
+
+function formatFileType(name: string): string {
+  const lower = name.toLowerCase();
+  const compound = ['.tar.gz', '.tar.xz', '.tar.bz2', '.tar.zst'].find((ext) => lower.endsWith(ext));
+  if (compound) return compound.slice(1);
+  if (lower.endsWith('.appimage')) return 'AppImage';
+  const match = name.match(/\.([a-z0-9]{1,10})$/i);
+  return match ? match[1].toLowerCase() : 'binary';
+}
+
+function formatOtherFileLabel(file: ReleaseFile): string {
+  const archLabel = file.variant ? `${file.arch} (${file.variant})` : file.arch;
+  return `${OS_LABELS[file.os]} · ${archLabel} · ${formatFileType(file.name)}`;
+}
+
+function formatFileSize(bytes: number | null): string | null {
+  if (bytes === null) return null;
+  if (bytes >= 1_000_000) return `${(bytes / 1_000_000).toFixed(2)} MB`;
+  if (bytes >= 1_000) return `${Math.round(bytes / 1_000)} KB`;
+  return `${bytes} B`;
+}
+
+function formatDate(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return DATE_FORMATTER.format(parsed);
+}
+
 export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
   const [app, setApp] = useState<AppDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const visitorOs = useMemo(() => detectVisitorOs(), []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -97,6 +176,18 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
   }
 
   const evidenceMap = new Map(app.feature_evidence.map((e) => [e.id, e]));
+  const sourceUrl = app.source_url ?? (app.subpath ? `${app.repository}/tree/main/${app.subpath}` : app.repository);
+  const primaryFile = pickPrimaryFile(app.files, visitorOs);
+  const otherFiles = primaryFile ? app.files.filter((file) => file !== primaryFile) : app.files;
+  const hasScanPass = app.security_scan?.outcome === 'pass';
+  const scanWarning = hasScanPass
+    ? null
+    : app.security_scan
+      ? 'Review note — read Security & provenance before running.'
+      : 'No automated scan recorded for this release.';
+  const latestReleaseDate = formatDate(app.released_at);
+  const repoCreatedDate = formatDate(app.repo_created_at);
+  const showDatesCard = Boolean(latestReleaseDate || repoCreatedDate);
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 pt-8 pb-20 sm:px-6">
@@ -141,6 +232,18 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                       <span>Build not checked</span>
                     </span>
                   )}
+                  <a
+                    href={app.repository}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${app.stars.toLocaleString()} GitHub stars — open ${app.name} repository`}
+                    title={`Open ${app.name} on GitHub (${app.stars.toLocaleString()} stars)`}
+                    className="inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border-strong bg-transparent px-2.5 text-[12.5px] font-semibold text-on-surface hover:bg-surface-elevated transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <Github className="h-3.5 w-3.5" />
+                    <Star className="h-3.5 w-3.5 fill-orange-500 text-orange-500" />
+                    <span>{app.stars.toLocaleString()}</span>
+                  </a>
                 </div>
 
                 <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-text">
@@ -153,8 +256,6 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{app.license} license</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{app.stars.toLocaleString()} repo stars</span>
                   <span aria-hidden="true">·</span>
                   <span className="capitalize">{app.category}</span>
                   {app.distribution && (
@@ -199,7 +300,7 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
             </div>
           </div>
 
-          {/* Blocked Warning or Planned CLI Install Bar */}
+          {/* Blocked Warning or OS-Aware Download Bar */}
           {app.blocked_reason ? (
             <div
               role="alert"
@@ -216,33 +317,95 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                 </p>
               </div>
             </div>
-          ) : app.install_command ? (
-            <div className="mt-7 flex flex-col gap-3 rounded-[12px] border border-border bg-bg p-4 sm:flex-row sm:items-center sm:justify-between">
+          ) : app.files.length === 0 ? (
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-border bg-bg p-4">
               <div className="min-w-0">
-                <p className="text-[12px] font-medium text-muted">Planned CLI command (Phase 2)</p>
-                <code className="mt-1 block truncate font-mono text-[14px] text-on-surface">
-                  {app.install_command}
-                </code>
+                <p className="text-[14px] font-semibold text-on-surface">Source only</p>
+                <p className="mt-0.5 text-[12.5px] text-muted">
+                  No downloadable release files are available for this project.
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => copy('install', app.install_command!)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-border-strong bg-surface px-3.5 text-[13px] font-medium text-on-surface hover:bg-surface-elevated shrink-0"
+              <a
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border-strong bg-surface px-3.5 text-[13px] font-medium text-on-surface hover:bg-surface-elevated transition-colors whitespace-nowrap shrink-0"
               >
-                {copiedKey === 'install' ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-success" />
-                    <span className="text-success">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
+                <span>View source</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
-          ) : null}
+          ) : (
+            <div className="mt-7 rounded-[12px] border border-border bg-bg p-4">
+              {primaryFile ? (
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={primaryFile.url}
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-[13.5px] font-semibold text-white hover:bg-tertiary transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tertiary"
+                    >
+                      <Download className="h-4 w-4" />
+                      <span>Download for {OS_LABELS[primaryFile.os]}</span>
+                    </a>
+                    {scanWarning && (
+                      <p className="inline-flex items-center gap-1.5 text-[12.5px] text-warning">
+                        <AlertTriangle className="h-4 w-4 shrink-0" />
+                        <span>{scanWarning}</span>
+                      </p>
+                    )}
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-muted tabular-nums">
+                    <span className="font-mono text-text break-all">{primaryFile.name}</span>
+                    {formatFileSize(primaryFile.size_bytes) && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{formatFileSize(primaryFile.size_bytes)}</span>
+                      </>
+                    )}
+                    {app.version && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono">{app.version}</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  <p className="text-[14px] font-semibold text-on-surface">
+                    No download for your system yet
+                  </p>
+                  {scanWarning && (
+                    <p className="inline-flex items-center gap-1.5 text-[12.5px] text-warning">
+                      <AlertTriangle className="h-4 w-4 shrink-0" />
+                      <span>{scanWarning}</span>
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {otherFiles.length > 0 && (
+                <div className="mt-3.5 border-t border-border/70 pt-3">
+                  <p className="text-[12px] font-medium text-muted">Other computers</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {otherFiles.map((file) => (
+                      <a
+                        key={file.name}
+                        href={file.url}
+                        rel="noopener noreferrer"
+                        title={file.name}
+                        aria-label={`Download ${file.name} (${formatOtherFileLabel(file)})`}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface px-3 py-1 text-[12px] font-medium text-text hover:bg-surface-elevated hover:text-on-surface transition-colors"
+                      >
+                        <span>{formatOtherFileLabel(file)}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
@@ -408,6 +571,25 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
               Blood is pre-alpha software. BloodHub checks where software comes from, not what it does.
             </p>
           </div>
+
+          {showDatesCard && (
+            <div className="rounded-[18px] border border-border bg-surface p-6">
+              <dl className="divide-y divide-border/60 text-[13.5px]">
+                {latestReleaseDate && (
+                  <div className="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0">
+                    <dt className="text-muted">Latest release</dt>
+                    <dd className="font-medium text-on-surface tabular-nums">{latestReleaseDate}</dd>
+                  </div>
+                )}
+                {repoCreatedDate && (
+                  <div className="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0">
+                    <dt className="text-muted">Repository created</dt>
+                    <dd className="font-medium text-on-surface tabular-nums">{repoCreatedDate}</dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          )}
 
           {app.good_to_know.length > 0 && (
             <div className="rounded-[18px] border border-border bg-surface p-6">
