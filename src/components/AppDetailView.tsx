@@ -439,6 +439,16 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
               </p>
             ) : (
               <div className="mt-4 space-y-3">
+                {app.security_scan?.outcome !== 'pass' && (
+                  <p className="text-[12.5px] leading-relaxed text-warning">
+                    {app.security_scan
+                      ? 'This listing has a review note. Read Security & provenance before you download.'
+                      : 'No automated scan is recorded for this listing.'}
+                  </p>
+                )}
+                <p className="text-[12px] leading-relaxed text-muted">
+                  Files download directly from the project’s GitHub release. Compare the SHA-256 before you run one.
+                </p>
                 {app.files.map((file) => (
                   <div key={file.name} className="rounded-[10px] border border-border bg-bg p-3 text-[12.5px]">
                     <div className="flex items-center justify-between gap-2">
@@ -452,7 +462,19 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 truncate font-mono text-[11.5px] text-text">{file.name}</p>
+                    <div className="mt-1 flex items-center justify-between gap-2">
+                      <p className="min-w-0 truncate font-mono text-[11.5px] text-text" title={file.name}>
+                        {file.name}
+                      </p>
+                      <a
+                        href={file.url}
+                        rel="noopener noreferrer"
+                        aria-label={`Download ${file.name}`}
+                        className="text-primary hover:underline whitespace-nowrap shrink-0"
+                      >
+                        Download
+                      </a>
+                    </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <span className="truncate font-mono text-[11px] text-muted">{file.sha256}</span>
                       <button
