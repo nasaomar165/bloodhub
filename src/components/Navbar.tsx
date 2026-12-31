@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { MessageSquare, Moon, Sun } from 'lucide-react';
+import { Github, MessageSquare, Moon, Star, Sun } from 'lucide-react';
 import type { ViewRoute } from '../types.ts';
 import { BloodDropletLogo, PulseUnderline } from './PixelArtwork.tsx';
+import { REPO_URL } from '../../core/src/site.ts';
 
 interface NavbarProps {
   route: ViewRoute;
@@ -44,14 +45,14 @@ export function Navbar({
       <div
         className={`pointer-events-auto mx-auto border transition-[max-width,border-radius,background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           scrolled
-            ? 'max-w-[760px] rounded-[20px] md:rounded-full border-black/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_10px_32px_rgba(13,12,13,0.10),inset_0_1px_0_rgba(255,255,255,0.75)] dark:border-white/14 dark:bg-[#161517]/55 dark:shadow-[0_14px_42px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.12)]'
+            ? 'max-w-[840px] rounded-[20px] md:rounded-full border-black/10 bg-white/60 backdrop-blur-xl backdrop-saturate-150 shadow-[0_10px_32px_rgba(13,12,13,0.10),inset_0_1px_0_rgba(255,255,255,0.75)] dark:border-white/14 dark:bg-[#161517]/55 dark:shadow-[0_14px_42px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.12)]'
             : 'max-w-full rounded-none border-transparent border-b-border/80 bg-bg/85 backdrop-blur-md'
         }`}
       >
         <div
           className={`mx-auto flex items-center justify-between transition-[max-width,height,padding,gap] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
             scrolled
-              ? 'max-w-[760px] h-[52px] pl-4 pr-2 sm:pl-5 sm:pr-2 gap-3 md:gap-5'
+              ? 'max-w-[840px] h-[52px] pl-4 pr-2 sm:pl-5 sm:pr-2 gap-3 md:gap-5'
               : 'max-w-[1200px] h-16 px-5 sm:px-6 gap-4'
           }`}
         >
@@ -112,9 +113,22 @@ export function Navbar({
           {/* Zone 3: Utilities + Primary CTA */}
           <div
             className={`flex items-center shrink-0 transition-[gap] duration-300 motion-reduce:transition-none ${
-              scrolled ? 'gap-1.5' : 'gap-2.5'
+              scrolled ? 'gap-1.5' : 'gap-2.5 max-[399px]:gap-1.5'
             }`}
           >
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Star BloodHub on GitHub"
+              title="Star BloodHub on GitHub"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border-strong bg-surface px-3 max-[399px]:px-2 text-[13px] font-semibold text-on-surface hover:bg-surface-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Github className="h-4 w-4" />
+              <span className={scrolled ? 'hidden' : 'hidden sm:inline'}>Star</span>
+              <Star className="h-3.5 w-3.5 fill-orange-500 text-orange-500 max-[399px]:hidden" />
+            </a>
+
             <button
               type="button"
               onClick={onToggleTheme}
@@ -130,7 +144,9 @@ export function Navbar({
               onClick={() => onNavigate({ page: 'about' })}
               aria-label="Community info"
               title="Community & contributing"
-              className="hidden sm:flex h-8 w-8 items-center justify-center rounded-full text-text hover:bg-surface-elevated hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className={`hidden h-8 w-8 items-center justify-center rounded-full text-text hover:bg-surface-elevated hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                scrolled ? 'lg:flex' : 'sm:flex'
+              }`}
             >
               <MessageSquare className="h-4 w-4" />
             </button>
