@@ -122,7 +122,7 @@ export function Navbar({
               rel="noopener noreferrer"
               aria-label="Star BloodHub on GitHub"
               title="Star BloodHub on GitHub"
-              className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border-strong bg-surface px-3 max-[399px]:px-2 text-[13px] font-semibold text-on-surface hover:bg-surface-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border-strong bg-transparent px-3 max-[399px]:px-2 text-[13px] font-semibold text-on-surface hover:bg-surface-elevated transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Github className="h-4 w-4" />
               <span className={scrolled ? 'hidden' : 'hidden sm:inline'}>Star</span>
