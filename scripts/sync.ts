@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import { loadRegistryFromDisk } from '../core/src/loader.ts';
-import { toSnapshot } from './github.ts';
-import type { SnapshotApp } from '../core/src/types.ts';
+import { carryOver, toSnapshot } from './github.ts';
 
 const token = process.env.GITHUB_TOKEN;
 if (!token) throw new Error('Set GITHUB_TOKEN (the unauthenticated limit is too low for the registry).');
@@ -10,7 +9,8 @@ async function get(path: string) {
   const res = await fetch(`https://api.github.com/${path}`, {
     headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' },
   });
-  if (res.status === 404) return null;
+  // 409: the repository is empty, so it has no file tree.
+  if (res.status === 404 || res.status === 409) return null;
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
   return res.json() as Promise<any>;
 }
@@ -23,17 +23,12 @@ for (const { id, manifest } of manifests) {
     const repo = await get(`repos/${slug}`);
     if (!repo) throw new Error('repository not found');
     const release = await get(`repos/${slug}/releases/latest`);
-    const languages = (await get(`repos/${slug}/languages`)) ?? {};
+    const tree = await get(`repos/${slug}/git/trees/${encodeURIComponent(repo.default_branch)}?recursive=1`);
     const old = snapshot.apps[id];
-    const next: SnapshotApp = toSnapshot(repo, release, languages);
-    // Keep scan results only while they still describe the same release.
-    if (old && old.version === next.version) {
-      next.security_scan = old.security_scan;
-      const hashes = (files: Array<{ sha256: string }>) => files.map((f) => f.sha256).sort().join();
-      if (hashes(old.files) === hashes(next.files)) {
-        snapshot.apps[id] = { ...next, provenance: old.provenance, verified_build: old.verified_build };
-        continue;
-      }
+    const next = carryOver(old, toSnapshot(repo, release, tree, manifest.subpath));
+    const newlyReplaced = (next.replaced_files?.length ?? 0) > (old?.replaced_files?.length ?? 0);
+    if (newlyReplaced) {
+      console.warn(`::warning::${id}: release files replaced under ${next.version}: ${next.replaced_files!.join(', ')}`);
     }
     snapshot.apps[id] = next;
   } catch (error) {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildIndex, loadRegistryFromDisk } from '../src/index.ts';
 import { SnapshotAppSchema } from '../src/snapshot.ts';
-import { classifyAsset, toSnapshot } from '../../scripts/github.ts';
+import { bloodShare, carryOver, classifyAsset, toSnapshot } from '../../scripts/github.ts';
 
 const repo = {
   description: 'd',
@@ -65,7 +65,7 @@ describe('github sync', () => {
           asset('y-linux-x64.tar.gz', null),
         ],
       },
-      { Blood: 9, C: 1 }
+      tree({ 'a.blood': 9, 'b.c': 1 })
     );
     expect(entry.files).toHaveLength(1);
     expect(entry.blood_share).toBe(90);
@@ -73,7 +73,7 @@ describe('github sync', () => {
   });
 
   it('marks a repository without releases as source only', () => {
-    expect(toSnapshot(repo, null, {}).distribution).toBe('source-only');
+    expect(toSnapshot(repo, null, null).distribution).toBe('source-only');
   });
 
   it('matches SnapshotAppSchema both with and without a release', () => {
@@ -84,10 +84,51 @@ describe('github sync', () => {
         published_at: '2026-12-01T00:00:00Z',
         assets: [asset('x-linux-x64.tar.gz', `sha256:${'a'.repeat(64)}`)],
       },
-      { Blood: 8, C: 2 }
+      tree({ 'a.blood': 8, 'b.c': 2 })
     );
-    const withoutRelease = toSnapshot(repo, null, {});
+    const withoutRelease = toSnapshot(repo, null, null);
     expect(SnapshotAppSchema.safeParse(withRelease).success).toBe(true);
     expect(SnapshotAppSchema.safeParse(withoutRelease).success).toBe(true);
   });
 });
+
+const tree = (files: Record<string, number>) => ({
+  tree: Object.entries(files).map(([path, size]) => ({ type: 'blob', path, size })),
+});
+
+describe('bloodShare', () => {
+  it('counts code bytes only, skipping vendored folders', () => {
+    expect(bloodShare(tree({ 'a.blood': 1, 'b.rs': 3, 'README.md': 90, 'vendor/c.blood': 50 }))).toBe(25);
+  });
+
+  it('measures only the subpath of a monorepo', () => {
+    expect(bloodShare(tree({ 'app/a.blood': 1, 'other/b.rs': 9 }), 'app')).toBe(100);
+  });
+
+  it('is null when not measured', () => {
+    expect(bloodShare(null)).toBeNull();
+    expect(bloodShare({ ...tree({ 'a.blood': 1 }), truncated: true })).toBeNull();
+    expect(bloodShare(tree({ 'README.md': 1 }))).toBeNull();
+  });
+});
+
+describe('carryOver', () => {
+  const release = (hash: string, version = 'v1') =>
+    toSnapshot(
+      repo,
+      { tag_name: version, published_at: null, assets: [asset('x-linux-x64.tar.gz', `sha256:${hash.repeat(64)}`)] },
+      null
+    );
+
+  it('records a file replaced under the same version and keeps the record', () => {
+    const flagged = carryOver(release('a'), release('b'));
+    expect(flagged.replaced_files).toEqual(['x-linux-x64.tar.gz']);
+    expect(carryOver(flagged, release('b')).replaced_files).toEqual(['x-linux-x64.tar.gz']);
+    expect(SnapshotAppSchema.safeParse(flagged).success).toBe(true);
+  });
+
+  it('does not flag a new version', () => {
+    expect(carryOver(release('a'), release('b', 'v2')).replaced_files).toBeUndefined();
+  });
+});
+

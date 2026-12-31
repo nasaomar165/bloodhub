@@ -4,7 +4,7 @@
 
 ![BloodHub Banner](.github/assets/banner.png)
 
-**Open-source app store, package registry, and alternative-finder for projects written in the Blood programming language.** *(Unofficial)*
+**Open-source app store, package registry, and alternative-finder for projects from the Blood programming language ecosystem.** *(Unofficial)*
 
 **Try it live:** <https://bloodhub-store.vercel.app>
 

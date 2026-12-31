@@ -55,6 +55,7 @@ export const SnapshotAppSchema = z
     platforms: z.array(os).nullable(),
     files: z.array(ReleaseFileSchema),
     security_scan: SecurityScanSummarySchema.nullable(),
+    replaced_files: z.array(z.string().min(1)).optional(),
     distribution: z.string().nullable().optional(),
     source_url: z.string().url().startsWith('https://').nullable().optional(),
   })

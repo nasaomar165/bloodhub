@@ -11,6 +11,7 @@ import {
 } from './_src/handler.ts';
 import type { RegistryIndex } from '../core/src/index.ts';
 import { scanSourceLines } from '../checker/src/flags.ts';
+import { SITE_HOST } from '../core/src/site.ts';
 
 // Keep raw body stream so /mcp and /api/checker/scan enforce their own byte caps.
 export const config = {
@@ -88,7 +89,7 @@ async function readRawBody(req: IncomingMessage, maxBytes: number): Promise<Buff
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const proto = firstHeader(req.headers['x-forwarded-proto']) ?? 'https';
-  const host = firstHeader(req.headers.host) ?? 'bloodhub-store.vercel.app';
+  const host = firstHeader(req.headers.host) ?? SITE_HOST;
   const origin = (process.env.APP_URL?.trim() || `${proto}://${host}`).replace(/\/+$/, '');
 
   const rawUrl = req.url ?? '/';

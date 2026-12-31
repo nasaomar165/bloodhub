@@ -333,8 +333,8 @@ export default function App() {
 
                   <p className="mt-5 max-w-lg text-[17px] leading-[1.55] text-text">
                     {platformSummary
-                      ? `The BloodHub store lists ${totalApps} open-source projects written in Blood, with prebuilt archives for ${platformSummary}${unknownPlatformCount > 0 ? ` (${unknownPlatformCount} source-only)` : ''}.`
-                      : `The BloodHub store lists ${totalApps} open-source projects written in Blood.`}
+                      ? `The BloodHub store lists ${totalApps} open-source projects from the Blood ecosystem, with prebuilt archives for ${platformSummary}${unknownPlatformCount > 0 ? ` (${unknownPlatformCount} source-only)` : ''}.`
+                      : `The BloodHub store lists ${totalApps} open-source projects from the Blood ecosystem.`}
                   </p>
 
                   <form onSubmit={submitHeroSearch} className="relative z-30 mt-8 h-14 max-w-xl">

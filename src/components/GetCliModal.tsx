@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, Copy, Terminal, X } from 'lucide-react';
 import { PixelCardTrim } from './PixelArtwork.tsx';
+import { SITE_URL } from '../../core/src/site.ts';
 import { useDialogA11y } from '../hooks/useDialogA11y.ts';
 
 interface GetCliModalProps {
@@ -12,7 +13,7 @@ const SNIPPETS = [
   {
     id: 'rest',
     label: 'Query the REST API (live today)',
-    cmd: 'curl -s "https://bloodhub-store.vercel.app/v1/search?q=grep" | jq \'.items[0] | {id, version, verified_build}\'',
+    cmd: `curl -s "${SITE_URL}/v1/search?q=grep" | jq '.items[0] | {id, version, verified_build}'`,
   },
   {
     id: 'registry',

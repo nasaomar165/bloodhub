@@ -71,7 +71,6 @@ id = "iterm2"
 name = "iTerm2"
 aliases = ["iterm"]
 commands = ["iTerm2"]
-apps = ["iTerm2"]
 category = "terminal"
 description = "Feature-rich macOS terminal emulator."
 

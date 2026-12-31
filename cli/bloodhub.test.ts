@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { clean, run, USAGE, VERSION } from './bloodhub';
+import { SITE_URL } from '../core/src/site.ts';
 
 function makeIO() {
   const stdout: string[] = [];
@@ -90,14 +91,14 @@ describe('usage validation (exit code 2)', () => {
 
   test('rejects plain http for non-localhost APIs', async () => {
     const { io, stderr } = makeIO();
-    const code = await run(['search', 'tui', '--api', 'http://api.bloodhub-store.vercel.app'], io);
+    const code = await run(['search', 'tui', '--api', 'http://api.example.test'], io);
     expect(code).toBe(2);
     expect(stderr[0]).toContain('https');
   });
 
   test('accepts https, localhost, 127.0.0.1, and [::1]', async () => {
     for (const api of [
-      'https://api.bloodhub-store.vercel.app/',
+      'https://api.example.test/',
       'http://localhost:3000',
       'http://127.0.0.1:8080',
       'http://[::1]:8080',
@@ -274,7 +275,7 @@ describe('network and API errors (exit code 1)', () => {
     const code = await run(
       ['info', 'blooddb'],
       io,
-      { BLOODHUB_API: 'https://api.bloodhub-store.vercel.app' },
+      { BLOODHUB_API: 'https://api.example.test' },
       async (url) => {
         seenUrl = url;
         return jsonResponse({
@@ -292,7 +293,7 @@ describe('network and API errors (exit code 1)', () => {
       }
     );
     expect(code).toBe(0);
-    expect(seenUrl).toBe('https://api.bloodhub-store.vercel.app/v1/apps/blooddb');
+    expect(seenUrl).toBe('https://api.example.test/v1/apps/blooddb');
   });
 });
 
@@ -364,7 +365,7 @@ describe('API contract and odd responses', () => {
       seenUrl = url;
       return new Response('', { status: 404 });
     });
-    expect(seenUrl).toBe('https://bloodhub-store.vercel.app/v1/apps/x');
+    expect(seenUrl).toBe(`${SITE_URL}/v1/apps/x`);
   });
 
   test('marks claims that hold on some systems only', async () => {
