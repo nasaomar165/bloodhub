@@ -148,12 +148,10 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted tabular-nums">
-                  {app.blood_share !== null && (
-                    <>
-                      <span>{app.blood_share}% Blood</span>
-                      <span aria-hidden="true">·</span>
-                    </>
-                  )}
+                  <span>
+                    {app.blood_share !== null ? `${app.blood_share}% Blood` : 'Blood share not measured'}
+                  </span>
+                  <span aria-hidden="true">·</span>
                   <span>{app.license} license</span>
                   <span aria-hidden="true">·</span>
                   <span>{app.stars.toLocaleString()} repo stars</span>

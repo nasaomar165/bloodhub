@@ -5,10 +5,10 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
 import { MAX_FILE_BYTES, scanFiles } from '../checker/src/flags.ts';
+import { SITE_URL } from '../core/src/site.ts';
 
 export const VERSION = '0.1.0';
-// Swap this to the production https:// URL before release.
-export const DEFAULT_API = 'https://bloodhub-store.vercel.app';
+export const DEFAULT_API = SITE_URL;
 
 export const USAGE = `bloodhub: find open-source software written in Blood
 

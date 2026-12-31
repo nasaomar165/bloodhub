@@ -6,9 +6,10 @@ import {
   RegistryIndex,
   SCHEMA_VERSION,
 } from './types.ts';
+import { SITE_URL } from './site.ts';
 
 export const MAX_INDEX_BYTES = 16 * 1024 * 1024;
-export const SITE_URL = 'https://bloodhub-store.vercel.app';
+export { SITE_URL };
 
 export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): RegistryIndex {
   const incumbentByKey = new Map<string, (typeof loaded.incumbents)[number]>();
@@ -131,7 +132,14 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
       files: filteredFiles,
       alternatives_to,
       claims: loaded.claimsByApp[id] ?? [],
-      security_scan: snap.security_scan,
+      // A file swapped under the same version needs a person, whatever the source scan said.
+      security_scan: snap.replaced_files?.length
+        ? {
+            outcome: 'human',
+            files_scanned: snap.security_scan?.files_scanned ?? 0,
+            summary: `Release files were replaced under the same version: ${snap.replaced_files.join(', ')}`,
+          }
+        : snap.security_scan,
       distribution: snap.distribution ?? null,
       source_url: snap.source_url ?? null,
       blocked_reason: activeBlock ? activeBlock.reason : null,
@@ -140,12 +148,18 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
     };
   });
 
+  // Derived from the manifests, so it always matches /v1/alternatives.
+  const incumbents = loaded.incumbents.map((inc) => ({
+    ...inc,
+    apps: apps.filter((app) => app.alternatives_to.some((link) => link.id === inc.id)).map((app) => app.id),
+  }));
+
   return {
     schema: SCHEMA_VERSION,
     generated_at: generatedAt ?? loaded.snapshot.snapshot_at,
     source: loaded.snapshot.source,
     note: loaded.snapshot.note,
-    incumbents: loaded.incumbents,
+    incumbents,
     features: loaded.features,
     apps,
     security: loaded.security,

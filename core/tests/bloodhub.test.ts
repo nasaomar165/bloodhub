@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { SITE_URL } from '../src/site.ts';
 import path from 'node:path';
 import express from 'express';
 import { describe, expect, it } from 'vitest';
@@ -225,7 +226,7 @@ describe('search, alternatives, feature resolution & compare', () => {
 describe('REST API and remote read-only MCP contract', () => {
   const get = (pathAndQuery: string) =>
     handleApiRequest(
-      { method: 'GET', url: `https://bloodhub-store.vercel.app${pathAndQuery}`, body: null, protocolVersion: null },
+      { method: 'GET', url: `${SITE_URL}${pathAndQuery}`, body: null, protocolVersion: null },
       index
     );
 
@@ -253,7 +254,7 @@ describe('REST API and remote read-only MCP contract', () => {
       handleApiRequest(
         {
           method: 'POST',
-          url: 'https://bloodhub-store.vercel.app/mcp',
+          url: `${SITE_URL}/mcp`,
           body: new TextEncoder().encode(JSON.stringify(payload)),
           protocolVersion: proto,
         },
@@ -288,7 +289,7 @@ describe('REST API and remote read-only MCP contract', () => {
     expect(batch.status).toBe(400);
 
     const big = handleApiRequest(
-      { method: 'POST', url: 'https://bloodhub-store.vercel.app/mcp', body: null, protocolVersion: null },
+      { method: 'POST', url: `${SITE_URL}/mcp`, body: null, protocolVersion: null },
       index
     );
     expect(big.status).toBe(413);

@@ -1,6 +1,6 @@
 {
   "name": "BloodHub",
-  "description": "Open-source app store, package registry, and alternative-finder for applications written in the Blood programming language.",
+  "description": "Open-source app store, package registry, and alternative-finder for projects from the Blood programming language ecosystem.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }

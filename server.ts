@@ -5,6 +5,7 @@ import { createServer as createViteServer } from 'vite';
 import { createRateLimiter, handleApiRequest, MAX_BODY_BYTES, RATE_LIMIT_RPM, tooManyRequests } from './api/_src/handler.ts';
 import { buildIndex, loadRegistryFromDisk, type RegistryIndex } from './core/src/index.ts';
 import { scanSourceLines } from './checker/src/flags.ts';
+import { SITE_URL } from './core/src/site.ts';
 
 const PORT = Number(process.env.PORT ?? 3000);
 const isProd = process.env.NODE_ENV === 'production';
@@ -75,10 +76,8 @@ app.use((req: Request, res: Response, next) => {
     return res.send(limited.body);
   }
 
-  const normalizedUrl =
-    pathOnly === '/api/info'
-      ? `https://bloodhub-store.vercel.app/`
-      : `https://bloodhub-store.vercel.app${req.originalUrl}`;
+  const origin = (process.env.APP_URL?.trim() || SITE_URL).replace(/\/+$/, '');
+  const normalizedUrl = pathOnly === '/api/info' ? `${origin}/` : `${origin}${req.originalUrl}`;
 
   const rawBody = (req as Request & { rawBody?: Uint8Array | null }).rawBody ?? null;
   const protoHeader = req.headers['mcp-protocol-version'];
