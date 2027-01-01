@@ -8,7 +8,7 @@
 
 **Try it live:** <https://bloodhub-store.vercel.app>
 
-[![Blood Apps](https://img.shields.io/badge/Blood_Apps-169-D6182C?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
+[![Blood Apps](https://img.shields.io/badge/Blood_Apps-170-D6182C?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
 [![Incumbents](https://img.shields.io/badge/Incumbents-99-58555E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
 [![Claims](https://img.shields.io/badge/Claims-188_extracted-FF3B4E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
 [![CLI + MCP](https://img.shields.io/badge/Interfaces-CLI_%7C_REST_%7C_MCP-D6182C?style=flat-square&labelColor=1E1D20)](#api--mcp-endpoints)
@@ -21,7 +21,7 @@
 
 ## Status & Data Honesty
 
-- BloodHub indexes **169** open-source Blood projects imported from [`devswha/awesome-blood`](https://github.com/devswha/awesome-blood) (CC0-1.0), **99** incumbent programs, and **21** shared features.
+- BloodHub indexes **170** open-source Blood projects imported from [`devswha/awesome-blood`](https://github.com/devswha/awesome-blood) (CC0-1.0), **99** incumbent programs, and **21** shared features.
 - Snapshot data lives in `registry/snapshots/github-snapshot.json`, refreshed daily by GitHub Actions, and is validated strictly with Zod (`core/src/snapshot.ts`), including 64-character lowercase hex `sha256` digests and `https://github.com/` release URLs.
 - Star counts belong to each project's own GitHub repository.
 - Feature claims live in `registry/claims/{appId}.toml`. On `2026-12-30` BloodHub recorded claims for **104** apps from their own repository READMEs, **188** claims in total — each a verbatim one-line quote with a line-anchored `evidence` URL on the project's `README.md`, `source = "extracted"`, and a `checked` date. No claim was written without a matching line in that repository.
@@ -55,7 +55,7 @@ Run `bun run lint`, `bun run test` and `bun run registry:quotes` before opening 
 ```text
 bloodhub/
 ├── registry/               # TOML manifests, taxonomy, security policy & snapshot
-│   ├── apps/               # 169 project manifests
+│   ├── apps/               #  project manifests
 │   ├── snapshots/          # github-snapshot.json
 │   ├── incumbents.toml     # Popular programs Blood tools can replace
 │   ├── features.toml       # Unified feature taxonomy
