@@ -4,3 +4,14 @@ category = "terminal"
 alternatives_to = [
   { name = "fzf", relation = "partial", notes = "Ports the core of fzf (interactive picker and --filter mode) to Blood, without features such as previews, colors, bind events, or NUL-delimited input. BloodHub has not compared the two." },
 ]
+
+[install]
+commands = [
+  'curl -fsSLO https://github.com/nasaomar165/bzf/releases/download/v0.1.0/bzf-0.1.0-linux-x86_64.tar.gz',
+  'tar -xzf bzf-0.1.0-linux-x86_64.tar.gz',
+  'mkdir -p ~/.local/bin && install -m 755 bzf-0.1.0-linux-x86_64/bzf ~/.local/bin/bzf',
+]
+note = "Version 0.1.0. Compare the file with the SHA-256 on this page before installing."
+platforms = "Linux x86-64"
+requires = "glibc 2.34 or later and a CPU with AVX2"
+source = "https://github.com/nasaomar165/bzf#install"

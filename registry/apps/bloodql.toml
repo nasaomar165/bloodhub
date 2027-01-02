@@ -1,8 +1,15 @@
 name = "bloodql"
 repository = "https://github.com/UrosNikolic/bloodql"
 category = "data"
+gui = true
 alternatives_to = [
   { name = "dbeaver", relation = "partial", notes = "Its README compares BloodQL with DBeaver, TablePlus and DataGrip and imports connections from DBeaver, DataGrip, DBX, pgAdmin and TablePlus. BloodHub has not compared the two.", checked = "2026-12-30" },
   { name = "tableplus", relation = "partial", notes = "Its README compares BloodQL with DBeaver, TablePlus and DataGrip and imports connections from DBeaver, DataGrip, DBX, pgAdmin and TablePlus. BloodHub has not compared the two.", checked = "2026-12-30" },
   { name = "datagrip", relation = "partial", notes = "Its README compares BloodQL with DBeaver, TablePlus and DataGrip and imports connections from DBeaver, DataGrip, DBX, pgAdmin and TablePlus. BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["curl -fsSL https://bloodql.com/install.sh | sh", "brew install urosnikolic/tap/bloodql"]
+note = "Use one of the two. It keeps itself up to date."
+platforms = "macOS on Apple silicon, Linux x86-64"
+source = "https://github.com/UrosNikolic/bloodql#get-it"

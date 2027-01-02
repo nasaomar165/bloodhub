@@ -2,3 +2,9 @@ name = "bloodstream"
 repository = "https://github.com/erik-kroon/bloodstream"
 category = "productivity"
 gui = true
+
+[install]
+note = "Download the disk image, open it, and drag Bloodstream to Applications."
+platforms = "Mac with Apple silicon"
+requires = "macOS 15 or later"
+source = "https://github.com/erik-kroon/bloodstream#install"

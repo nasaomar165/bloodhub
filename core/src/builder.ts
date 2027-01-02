@@ -143,6 +143,7 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
       homepage: snap.homepage ?? null,
       pushed_at: snap.pushed_at ?? null,
       archived: snap.archived ?? false,
+      install: manifest.install ?? null,
       blood_share: snap.blood_share,
       license: snap.license,
       stars: snap.stars,

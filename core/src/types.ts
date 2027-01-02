@@ -93,8 +93,20 @@ export const PackagesSchema = z
   })
   .strict();
 
+export const InstallSchema = z
+  .object({
+    commands: z.array(z.string().min(1).max(300)).max(8).default([]),
+    note: z.string().max(300).optional(),
+    platforms: z.string().min(1).max(200),
+    requires: z.string().max(300).optional(),
+    source: z.string().url().startsWith('https://'),
+  })
+  .strict();
+export type Install = z.infer<typeof InstallSchema>;
+
 export const ManifestSchema = z
   .object({
+    install: InstallSchema.optional(),
     id: z.string().regex(idRegex).optional(),
     name: z.string().min(1).max(80),
     repository: httpsUrlSchema,
@@ -255,6 +267,7 @@ export interface IndexApp {
   homepage: string | null;
   pushed_at: string | null;
   archived: boolean;
+  install: Install | null;
   blood_share: number | null;
   license: string;
   stars: number;

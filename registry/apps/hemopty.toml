@@ -3,3 +3,10 @@ repository = "https://github.com/nathbns/hemopty"
 category = "terminal"
 gui = true
 alternatives_to = []
+
+[install]
+commands = ["curl -fsSL https://hemopty.nathanbensoussan.me/install | sh", "brew install nathbns/tap/hemopty"]
+note = "Use one of the two."
+platforms = "macOS and Linux"
+requires = "On a Mac: macOS 15 and Apple silicon"
+source = "https://github.com/nathbns/hemopty#readme"
