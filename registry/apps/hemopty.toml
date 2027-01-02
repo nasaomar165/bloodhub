@@ -1,4 +1,5 @@
 name = "hemopty"
 repository = "https://github.com/nathbns/hemopty"
 category = "terminal"
+gui = true
 alternatives_to = []

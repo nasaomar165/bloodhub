@@ -1,3 +1,4 @@
 name = "napkin-canvas"
 repository = "https://github.com/rassul-red/napkin-canvas"
 category = "productivity"
+gui = true

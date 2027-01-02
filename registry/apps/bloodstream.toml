@@ -1,3 +1,4 @@
 name = "bloodstream"
 repository = "https://github.com/erik-kroon/bloodstream"
 category = "productivity"
+gui = true

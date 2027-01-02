@@ -1,3 +1,4 @@
 name = "crypt"
 repository = "https://github.com/anomalyco/crypt"
 category = "productivity"
+gui = true

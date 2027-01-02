@@ -1,3 +1,4 @@
 name = "spattershot"
 repository = "https://github.com/ahmethacibalgil/spattershot"
 category = "productivity"
+gui = true

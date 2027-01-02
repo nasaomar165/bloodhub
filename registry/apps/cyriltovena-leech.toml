@@ -1,3 +1,4 @@
 name = "leech (cyriltovena)"
 repository = "https://github.com/cyriltovena/leech"
 category = "productivity"
+gui = true

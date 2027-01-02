@@ -1,6 +1,7 @@
 name = "Blood-Office"
 repository = "https://github.com/saboorsarem/Blood-Office"
 category = "productivity"
+gui = true
 alternatives_to = [
   { name = "microsoft-office", relation = "partial", notes = "Its README describes \"three full document studios\" that read and write .docx and .xlsx. BloodHub has not compared the two.", checked = "2026-12-30" },
 ]

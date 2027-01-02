@@ -1,6 +1,7 @@
 name = "flex"
 repository = "https://github.com/AZGDO/flex"
 category = "system"
+gui = true
 alternatives_to = [
   { name = "ida-pro", relation = "partial", notes = "Its author describes it as \"a self-contained full drop-in replacement for IDA Pro\". BloodHub has not compared the two.", checked = "2026-12-30" },
 ]

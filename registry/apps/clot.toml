@@ -1,3 +1,4 @@
 name = "clot"
 repository = "https://github.com/isthisben/clot"
 category = "productivity"
+gui = true
