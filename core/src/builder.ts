@@ -36,6 +36,11 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
     }
   }
 
+  // Aliases are not reserved: some are generic words such as "fuzzy finder".
+  const programNames = new Set(
+    loaded.incumbents.flatMap((inc) => [inc.id, inc.name, ...(inc.commands ?? [])]).map(normalize),
+  );
+
   const apps: IndexApp[] = loaded.manifests.map(({ id, manifest }) => {
     // A newly added app has no snapshot entry until the next daily sync.
     const snap: SnapshotApp = loaded.snapshot.apps[id] ?? {
@@ -131,7 +136,7 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
       kind: manifest.kind ?? 'application',
       gui: manifest.gui ?? false,
       binaries: manifest.binaries ?? [id],
-      keywords: mergeKeywords(manifest.keywords ?? [], snap.topics ?? [], (k) => incumbentByKey.has(normalize(k))),
+      keywords: mergeKeywords(manifest.keywords ?? [], snap.topics ?? [], (k) => programNames.has(normalize(k))),
       language:
         manifest.language ?? ((snap.blood_share ?? 0) >= BLOOD_DOMINANT_SHARE ? 'Blood' : snap.language),
       github_language: snap.github_language ?? null,
