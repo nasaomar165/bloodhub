@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse as parseToml } from 'smol-toml';
+import { evidenceProblem } from '../core/src/snapshot.ts';
 
 interface ClaimEntry {
   evidence?: unknown;
@@ -181,6 +182,12 @@ async function main() {
   let passed = 0;
 
   await runPool(checks, CONCURRENCY, async (claim) => {
+    const problem = evidenceProblem(claim.evidence);
+    if (problem) {
+      failures.push({ appId: claim.appId, feature: claim.feature, evidence: claim.evidence, reason: problem });
+      return;
+    }
+
     const parsedUrl = parseEvidenceUrl(claim.evidence);
     if (!parsedUrl) {
       failures.push({

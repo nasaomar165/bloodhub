@@ -131,6 +131,10 @@ export interface AppDetail {
   new_project: boolean | null;
   large_repo: boolean | null;
   good_to_know: string[];
+  github_language?: string | null;
+  homepage?: string | null;
+  pushed_at?: string | null;
+  archived?: boolean;
   platforms: Os[];
   files: ReleaseFile[];
   alternatives_to: AlternativeLink[];

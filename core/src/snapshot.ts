@@ -19,12 +19,31 @@ export const ReleaseFileSchema = z
   })
   .strict();
 
+export const commitShaRegex = /^([0-9a-f]{40}|[0-9a-f]{64})$/;
+
+// Why an evidence URL cannot be accepted, or null when it is fine.
+export function evidenceProblem(evidence: string): string | null {
+  if (/[<>]|%3c|%3e/i.test(evidence)) return 'evidence URL contains a <placeholder>';
+  let url: URL;
+  try {
+    url = new URL(evidence);
+  } catch {
+    return 'evidence is not a valid URL';
+  }
+  const parts = url.pathname.split('/');
+  const ref =
+    url.hostname === 'github.com' && parts[3] === 'blob' ? parts[4]
+    : url.hostname === 'raw.githubusercontent.com' ? parts[3]
+    : undefined;
+  return ref !== undefined && !commitShaRegex.test(ref) ? 'evidence URL must pin a full commit SHA' : null;
+}
+
 export const SecurityScanSummarySchema = z
   .object({
     outcome: z.enum(['pass', 'human', 'fail']),
     files_scanned: z.number().int().nonnegative(),
     summary: z.string(),
-    commit: z.string().regex(/^([0-9a-f]{40}|[0-9a-f]{64})$/).optional(),
+    commit: z.string().regex(commitShaRegex).optional(),
   })
   .strict();
 
@@ -58,6 +77,11 @@ export const SnapshotAppSchema = z
     replaced_files: z.array(z.string().min(1)).optional(),
     distribution: z.string().nullable().optional(),
     source_url: z.string().url().startsWith('https://').nullable().optional(),
+    topics: z.array(z.string().min(1)).optional(),
+    github_language: z.string().min(1).nullable().optional(),
+    homepage: z.string().url().startsWith('https://').nullable().optional(),
+    pushed_at: z.string().min(1).nullable().optional(),
+    archived: z.boolean().optional(),
   })
   .strict();
 

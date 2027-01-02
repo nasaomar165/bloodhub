@@ -30,6 +30,10 @@ for (const { id, manifest } of manifests) {
     if (newlyReplaced) {
       console.warn(`::warning::${id}: release files replaced under ${next.version}: ${next.replaced_files!.join(', ')}`);
     }
+    const assets: any[] = release?.assets ?? [];
+    if (assets.length && !next.files.length) {
+      console.warn(`${id}: no usable download among: ${assets.map((a) => `${a.name}${a.digest ? '' : ' (no digest)'}`).join(', ')}`);
+    }
     snapshot.apps[id] = next;
   } catch (error) {
     failed.push(`${id}: ${(error as Error).message}`);

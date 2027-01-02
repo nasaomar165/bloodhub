@@ -275,6 +275,27 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                     </>
                   )}
                 </div>
+
+                {(app.archived || app.pushed_at || app.homepage) && (
+                  <div className="mt-2 flex flex-wrap items-center gap-3 text-[13px] text-muted">
+                    {app.archived && <span className="text-warning">Archived: no longer maintained</span>}
+                    {app.pushed_at && <span>Last code push {app.pushed_at.slice(0, 10)}</span>}
+                    {app.homepage && (
+                      <a href={app.homepage} target="_blank" rel="noopener noreferrer" className="underline">
+                        Website
+                      </a>
+                    )}
+                  </div>
+                )}
+                {(app.keywords?.length ?? 0) > 0 && (
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {app.keywords!.map((k) => (
+                      <li key={k} className="rounded border border-border px-2 py-0.5 text-[12px] text-muted">
+                        {k}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
 

@@ -5,6 +5,7 @@ import {
   sha256Schema,
   SnapshotAppSchema,
   SnapshotSchema,
+  evidenceProblem,
 } from './snapshot.ts';
 
 export const SCHEMA_VERSION = 1 as const;
@@ -147,7 +148,10 @@ export const ClaimEntrySchema = z
   .object({
     state: z.enum(CLAIM_STATES),
     source: z.enum(CLAIM_SOURCES),
-    evidence: httpsUrlSchema.refine((u) => u.length <= 300, 'evidence URL max 300 chars'),
+    evidence: httpsUrlSchema.refine((u) => u.length <= 300, 'evidence URL max 300 chars').superRefine((u, ctx) => {
+      const problem = evidenceProblem(u);
+      if (problem) ctx.addIssue({ code: z.ZodIssueCode.custom, message: problem });
+    }),
     quote: z
       .string()
       .min(1)
@@ -247,6 +251,10 @@ export interface IndexApp {
   binaries: string[];
   keywords: string[];
   language: string;
+  github_language: string | null;
+  homepage: string | null;
+  pushed_at: string | null;
+  archived: boolean;
   blood_share: number | null;
   license: string;
   stars: number;
