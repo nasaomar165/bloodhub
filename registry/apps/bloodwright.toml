@@ -4,3 +4,9 @@ category = "development"
 alternatives_to = [
   { name = "playwright", relation = "partial", notes = "Its author targets \"Playwright 1.66.1\" and says \"Compatibility is partial\". BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["npm install -D bloodwright", "npx bloodwright install"]
+platforms = "macOS and glibc Linux (arm64, x64). Windows x64 is experimental."
+requires = "Node 24.11.0 or a later 24 release, or Node 25.9.0 or later. Windows also needs the Visual C++ x64 Redistributable."
+source = "https://github.com/Thimorrow/bloodwright/releases/latest"
