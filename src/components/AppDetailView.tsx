@@ -276,10 +276,9 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                   )}
                 </div>
 
-                {(app.archived || app.pushed_at || app.homepage) && (
+                {(app.archived || app.homepage) && (
                   <div className="mt-2 flex flex-wrap items-center gap-3 text-[13px] text-muted">
                     {app.archived && <span className="text-warning">Archived: no longer maintained</span>}
-                    {app.pushed_at && <span>Last code push {app.pushed_at.slice(0, 10)}</span>}
                     {app.homepage && (
                       <a href={app.homepage} target="_blank" rel="noopener noreferrer" className="underline">
                         Website
@@ -290,7 +289,7 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                 {(app.keywords?.length ?? 0) > 0 && (
                   <ul className="mt-2 flex flex-wrap gap-1.5">
                     {app.keywords!.map((k) => (
-                      <li key={k} className="rounded border border-border px-2 py-0.5 text-[12px] text-muted">
+                      <li key={k} className="rounded border border-red-500/40 px-2 py-0.5 text-[12px] font-bold text-muted">
                         {k}
                       </li>
                     ))}
@@ -620,6 +619,14 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                   <div className="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0">
                     <dt className="text-muted">Repository created</dt>
                     <dd className="font-medium text-on-surface tabular-nums">{repoCreatedDate}</dd>
+                  </div>
+                )}
+                {app.pushed_at && (
+                  <div className="flex items-center justify-between gap-4 py-2 first:pt-0 last:pb-0">
+                    <dt className="text-muted">Last code push</dt>
+                    <dd className="font-medium text-on-surface tabular-nums">
+                      {new Date(app.pushed_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+                    </dd>
                   </div>
                 )}
               </dl>
