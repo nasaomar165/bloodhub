@@ -1,12 +1,12 @@
 {
- "snapshot_at": "2027-01-02T07:15:12.709Z",
+ "snapshot_at": "2027-01-02T10:30:46.174Z",
  "source": "GitHub API",
  "note": "Read from GitHub by the daily sync.",
  "apps": {
   "bloodshot": {
    "description": "A code-first film studio written in Blood",
    "license": "MIT",
-   "stars": 9294,
+   "stars": 9363,
    "repo_created_at": "2026-12-25T22:13:37Z",
    "blood_share": 82,
    "language": "C",
@@ -58,7 +58,7 @@
   "blood-browser": {
    "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
    "license": "MIT",
-   "stars": 6456,
+   "stars": 6497,
    "repo_created_at": "2026-12-25T22:36:33Z",
    "blood_share": 85,
    "language": "JavaScript",
@@ -134,13 +134,13 @@
    ],
    "github_language": "JavaScript",
    "homepage": "https://bloodbrowser.context.dev",
-   "pushed_at": "2027-01-02T07:10:53Z",
+   "pushed_at": "2027-01-02T10:19:27Z",
    "archived": false
   },
   "baku": {
    "description": "Agent-first headless Blender: warm daemon, CLI + MCP, the bpy API in JavaScript (Psychoscript, no Python)",
    "license": "MIT",
-   "stars": 1892,
+   "stars": 1902,
    "repo_created_at": "2026-12-08T14:52:28Z",
    "blood_share": 89,
    "language": "Rust",
@@ -196,7 +196,7 @@
    "topics": [],
    "github_language": "Rust",
    "homepage": null,
-   "pushed_at": "2027-01-02T07:04:18Z",
+   "pushed_at": "2027-01-02T10:11:16Z",
    "archived": false
   },
   "vorma": {
@@ -235,7 +235,7 @@
   "dormer": {
    "description": "A deterministic rendering engine in Rust, with WebKit views and hardware media for macOS.",
    "license": "MIT",
-   "stars": 496,
+   "stars": 497,
    "repo_created_at": "2026-12-23T23:44:10Z",
    "blood_share": 10,
    "language": "Rust",
@@ -276,7 +276,7 @@
   "blood-native": {
    "description": "Build native iOS and Android apps in Blood with Expo. Up to 13× faster than React Native.",
    "license": "MIT",
-   "stars": 812,
+   "stars": 819,
    "repo_created_at": "2026-12-24T00:31:03Z",
    "blood_share": 42,
    "language": "TypeScript",
@@ -325,7 +325,7 @@
   "cyriltovena-leech": {
    "description": "A native macOS disk explorer built with Blood and Metal. Find large files, review worktrees and clear build caches.",
    "license": "MIT",
-   "stars": 577,
+   "stars": 579,
    "repo_created_at": "2026-12-23T23:42:40Z",
    "blood_share": 77,
    "language": "Shell",
@@ -405,7 +405,7 @@
   "ferroui": {
    "description": "Cross-platform UI framework for Rust: declarative Rust UI with signals and React-like components (rsx!, hooks), or compiled XAML; a complete control library, data binding, themes for five design languages and GPU rendering, on desktop, mobile and the web.",
    "license": "MIT",
-   "stars": 403,
+   "stars": 404,
    "repo_created_at": "2026-10-05T10:37:05Z",
    "blood_share": 1,
    "language": "Rust",
@@ -447,13 +447,13 @@
    ],
    "github_language": "Rust",
    "homepage": "https://wieslawsoltes.github.io/FerroUI/",
-   "pushed_at": "2027-01-02T06:49:51Z",
+   "pushed_at": "2027-01-02T10:26:37Z",
    "archived": false
   },
   "crypt": {
    "description": "A local-first mail client: a server on each of your machines, any app as a window onto it.",
    "license": "MIT",
-   "stars": 369,
+   "stars": 372,
    "repo_created_at": "2026-11-29T18:07:38Z",
    "blood_share": 88,
    "language": "C",
@@ -477,13 +477,13 @@
    "topics": [],
    "github_language": "C",
    "homepage": null,
-   "pushed_at": "2027-01-02T07:08:55Z",
+   "pushed_at": "2027-01-02T09:24:23Z",
    "archived": false
   },
   "napkin-canvas": {
    "description": "A Mac app that shows the designs your coding agent makes: slides, web pages and app screens on one live board. Written in Blood, with no browser inside.",
    "license": "MIT",
-   "stars": 366,
+   "stars": 367,
    "repo_created_at": "2026-12-19T04:25:40Z",
    "blood_share": 78,
    "language": "HTML",
@@ -525,7 +525,7 @@
   "heman10x-ngu-llama.blood": {
    "description": "llama.cpp, rebuilt in Blood — Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs",
    "license": "MIT",
-   "stars": 357,
+   "stars": 360,
    "repo_created_at": "2026-12-25T12:11:51Z",
    "blood_share": 53,
    "language": "Python",
@@ -592,7 +592,7 @@
   "bloodql": {
    "description": "The fastest open source database GUI. PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino and Cloudflare D1 on macOS and Linux",
    "license": "MIT",
-   "stars": 428,
+   "stars": 429,
    "repo_created_at": "2026-12-23T14:29:44Z",
    "blood_share": 63,
    "language": "C",
@@ -717,15 +717,15 @@
    "security_scan": {
     "outcome": "pass",
     "files_scanned": 488,
-    "summary": "No red flag in 488 files. (commit a114958)",
-    "commit": "a114958d96ffd0872d7a763ea1155bade3071df9"
+    "summary": "No red flag in 488 files. (commit b7c9897)",
+    "commit": "b7c98974cd416ae10dc6315f95579e4c6ece500f"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/davidfowl/wirelab",
    "topics": [],
    "github_language": "Python",
    "homepage": null,
-   "pushed_at": "2027-01-02T04:46:41Z",
+   "pushed_at": "2027-01-02T10:13:10Z",
    "archived": false
   },
   "firecrawl-blood": {
@@ -822,7 +822,7 @@
   "bloodmotion": {
    "description": "Hyperframes alternative, written in blood language, HTML to video engine, without a browser",
    "license": "Apache-2.0",
-   "stars": 581,
+   "stars": 590,
    "repo_created_at": "2026-12-26T07:11:59Z",
    "blood_share": 26,
    "language": "HTML",
@@ -1192,9 +1192,9 @@
   "blood-web": {
    "description": "Unified web framework for Blood (SSG, SSR, streaming, islands, live, SPA)",
    "license": "MIT",
-   "stars": 609,
+   "stars": 617,
    "repo_created_at": "2026-12-26T05:38:53Z",
-   "blood_share": 76,
+   "blood_share": 75,
    "language": "JavaScript",
    "version": null,
    "released_at": null,
@@ -1207,16 +1207,16 @@
    "files": [],
    "security_scan": {
     "outcome": "pass",
-    "files_scanned": 438,
-    "summary": "No red flag in 438 files. (commit 865d9d0)",
-    "commit": "865d9d0a507749904e0e075bfb6c7a2312f9e768"
+    "files_scanned": 463,
+    "summary": "No red flag in 463 files. (commit 95077df)",
+    "commit": "95077dfee59a05e8e9a8a84d84ea5a9e8d8ceddb"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/anomalyco/blood-web",
    "topics": [],
    "github_language": "JavaScript",
    "homepage": null,
-   "pushed_at": "2027-01-02T07:07:26Z",
+   "pushed_at": "2027-01-02T10:22:00Z",
    "archived": false
   },
   "intentic": {
@@ -1226,8 +1226,8 @@
    "repo_created_at": "2026-08-04T13:00:52Z",
    "blood_share": 11,
    "language": "TypeScript",
-   "version": "v1.511.0",
-   "released_at": "2027-01-02T05:47:38Z",
+   "version": "v1.512.0",
+   "released_at": "2027-01-02T09:35:31Z",
    "verified_build": null,
    "provenance": "GitHub build attestation verified for 42 of 43 release files.",
    "new_project": null,
@@ -1244,143 +1244,143 @@
      "arch": "x86_64",
      "variant": null,
      "name": "ic-darwin-amd64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-darwin-amd64",
-     "sha256": "4db4dc3b2f3c60a748c9790797b25e5589b224f5728ed67d503d5ea2429a9a35",
-     "size_bytes": 17243820
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-darwin-amd64",
+     "sha256": "73a8eca82a80b7c117819a0c811f539a54c7b2ae2f72dbc0fad80359b53b2084",
+     "size_bytes": 17293516
     },
     {
      "os": "macos",
      "arch": "x86_64",
      "variant": null,
      "name": "ic-darwin-amd64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-darwin-amd64.gz",
-     "sha256": "8efa8b2a701c25b5018f63647d72bbe0636f5046e50d91d84a1321ddf9802f37",
-     "size_bytes": 7998711
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-darwin-amd64.gz",
+     "sha256": "8374ed391c81fb2c2e6e1fc7850488102e2ce937e50f53be3f735462798d77d0",
+     "size_bytes": 8027871
     },
     {
      "os": "macos",
      "arch": "arm64",
      "variant": null,
      "name": "ic-darwin-arm64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-darwin-arm64",
-     "sha256": "9c8b2bae3a36d0868702b0d1bf651d00132e1a0dd4c6da58c1cb9b15642a5674",
-     "size_bytes": 13879884
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-darwin-arm64",
+     "sha256": "b8f72ef9fa6eb172f9a1eed9f8387bdef8447af0c650d259620160f471b9dcfe",
+     "size_bytes": 13912908
     },
     {
      "os": "macos",
      "arch": "arm64",
      "variant": null,
      "name": "ic-darwin-arm64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-darwin-arm64.gz",
-     "sha256": "dacf509f2b92d3836b193cd11c6bd2b96211e0b2b711e8f74722eb1c37740489",
-     "size_bytes": 7509160
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-darwin-arm64.gz",
+     "sha256": "767c6d364548e0eab9431cc64ee2b75da76b3d25b8336e2ccea4c2779bcf42bf",
+     "size_bytes": 7537651
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
      "name": "ic-linux-amd64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-linux-amd64",
-     "sha256": "bcc616abfd9afab2569d2d2548a3ac3c06c29480ba2714389faece25c8e08228",
-     "size_bytes": 17008040
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-linux-amd64",
+     "sha256": "58b79227e245345d391f2d21f08369b8426b9ea940395c73cc8dae51b2d3c2b8",
+     "size_bytes": 17072728
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
      "name": "ic-linux-amd64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-linux-amd64.gz",
-     "sha256": "120d8d795aff092c599bbc6f8bf5163b4646d699b67be22799ec9c5cb0d307ae",
-     "size_bytes": 8001647
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-linux-amd64.gz",
+     "sha256": "4d679445c99e861f4853a7d1491e1554d87278f3581f77d8b4cb082dfb02f6ff",
+     "size_bytes": 8043243
     },
     {
      "os": "linux",
      "arch": "arm64",
      "variant": null,
      "name": "ic-linux-arm64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-linux-arm64",
-     "sha256": "d0fe7427dcbf0da2f5c7b3087c6627e880f85f34c067a43cd80ad4013e86df39",
-     "size_bytes": 13700168
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-linux-arm64",
+     "sha256": "38c230e057850a7717424337a3e76bc1ad45157d47fe026fb97fcda7b7a221c5",
+     "size_bytes": 13762928
     },
     {
      "os": "linux",
      "arch": "arm64",
      "variant": null,
      "name": "ic-linux-arm64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-linux-arm64.gz",
-     "sha256": "7ed5a59aeb4dedd5ccf6eef1e3642e4fe6876bd13cdd7f038911212ca71c71d9",
-     "size_bytes": 7813163
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-linux-arm64.gz",
+     "sha256": "a7b22957a88078372c6a56c1a51b574876b2cd92f7c689c3d9f62e213b2714e0",
+     "size_bytes": 7855305
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
      "name": "ic-windows-amd64.exe",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-windows-amd64.exe",
-     "sha256": "4ef6458376b4f3c7a205aef1faf554e64bc81df4ca45110a05f9585ef5621bee",
-     "size_bytes": 16639888
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-windows-amd64.exe",
+     "sha256": "b2d7de2f4b082a4d246cd864c8d83c4e6b0ed1b47a69d257e97352360c223f49",
+     "size_bytes": 16739216
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
      "name": "ic-windows-amd64.exe.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/ic-windows-amd64.exe.gz",
-     "sha256": "f1e4102e9ade6241462a14f37138cf128e5ac5756b0a30140091292dc3e3d984",
-     "size_bytes": 8088916
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/ic-windows-amd64.exe.gz",
+     "sha256": "13c6b7d1f5a0b583f47286c7ef5fd1cf801bb31af484907165420133322b2c7a",
+     "size_bytes": 8147046
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
-     "name": "Intentic-1.511.0-amd64.deb",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/Intentic-1.511.0-amd64.deb",
-     "sha256": "98115ff6c0920c254586ff2159c3ae1524eddab1dbe278ccfb98e9efdea88f29",
-     "size_bytes": 96730676
+     "name": "Intentic-1.512.0-amd64.deb",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/Intentic-1.512.0-amd64.deb",
+     "sha256": "9f90f3fed654887da108f32ef2de51f455250670fb3bb1a95d037677ee2cf02a",
+     "size_bytes": 96814440
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
-     "name": "Intentic-1.511.0-x64-setup.exe",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/Intentic-1.511.0-x64-setup.exe",
-     "sha256": "7e769b3d3e018c2f5fc048fb84702c1aca81d74b5b03640b168516c9ff656ced",
-     "size_bytes": 76638456
+     "name": "Intentic-1.512.0-x64-setup.exe",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/Intentic-1.512.0-x64-setup.exe",
+     "sha256": "651913d841b6f79af0ef52e80c7fedf736efb6c95aabfb225e1f4c393fa09d5a",
+     "size_bytes": 76669688
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
-     "name": "Intentic-1.511.0-x64-store-setup.exe",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/Intentic-1.511.0-x64-store-setup.exe",
-     "sha256": "eef07d88bd42d1a94dd0093c444955b66496ec8b35ef9675c7ae7ae74fa00aab",
-     "size_bytes": 392583608
+     "name": "Intentic-1.512.0-x64-store-setup.exe",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/Intentic-1.512.0-x64-store-setup.exe",
+     "sha256": "87dc44dd586c14cac57b03554da3b39e3ad5fe72d55aba2d782f14b93caf1e9a",
+     "size_bytes": 392599520
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
-     "name": "Intentic-1.511.0-x86_64.AppImage",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/Intentic-1.511.0-x86_64.AppImage",
-     "sha256": "0b93688e805851932fa5f7855be25a90c1d9453642f4b21af0d22da42533f6d9",
-     "size_bytes": 180513272
+     "name": "Intentic-1.512.0-x86_64.AppImage",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/Intentic-1.512.0-x86_64.AppImage",
+     "sha256": "a7a5737ee3e6cf1160d323b1b6450c16133a635561f47ca4e4f7df6221e3569e",
+     "size_bytes": 180595192
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
-     "name": "Intentic-1.511.0-x86_64.rpm",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/Intentic-1.511.0-x86_64.rpm",
-     "sha256": "4c930d3a2522d7b0d24d3ff31986a9c1f1f18a524449e2dfc457a614e070c4ad",
-     "size_bytes": 96753231
+     "name": "Intentic-1.512.0-x86_64.rpm",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/Intentic-1.512.0-x86_64.rpm",
+     "sha256": "7f5e651cb1e526d3fb2ab6204d407df571a1daac9ccb46341f4c1b961f93ce63",
+     "size_bytes": 96839949
     },
     {
      "os": "macos",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-keyring-darwin-amd64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-darwin-amd64",
-     "sha256": "26553b5a720ae4abb8ebafe9b2ff05133edb1ae48a526ef5b982eede7056fee6",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-darwin-amd64",
+     "sha256": "50ffc659908d5d542f0e94740fa5b66e2f5b5625795058d61f58754d43cc2748",
      "size_bytes": 71407026
     },
     {
@@ -1388,17 +1388,17 @@
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-keyring-darwin-amd64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-darwin-amd64.gz",
-     "sha256": "a73be8f571b3bbfaa3315745a0cd267f0db825fd5fcc0bd26a7cadfddeecb267",
-     "size_bytes": 32077764
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-darwin-amd64.gz",
+     "sha256": "2c41cb88451a30c3a7612a436bddde8a18a24793a64ab00e11f8d66d72869f05",
+     "size_bytes": 32077487
     },
     {
      "os": "macos",
      "arch": "arm64",
      "variant": null,
      "name": "intentic-keyring-darwin-arm64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-darwin-arm64",
-     "sha256": "c9be89a3c4a4c6d292e74687eb7b5248f3f1a9d8d7509a90585330fd6cd222f9",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-darwin-arm64",
+     "sha256": "97f5aed6c6d9eed4335efba92e1f06a6e70d01262c6f0230af72cc5284decf57",
      "size_bytes": 66282466
     },
     {
@@ -1406,17 +1406,17 @@
      "arch": "arm64",
      "variant": null,
      "name": "intentic-keyring-darwin-arm64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-darwin-arm64.gz",
-     "sha256": "595a316e941c10ce01e8fed7066ab6f3ba5a660f53b262c4dcb25bb09563e91a",
-     "size_bytes": 30331109
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-darwin-arm64.gz",
+     "sha256": "2d2f01513eb721a272b3d6d4c9eed531c0229a4564c0781a0fe17ce8e71784d8",
+     "size_bytes": 30331072
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-keyring-linux-amd64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-linux-amd64",
-     "sha256": "407e071d0b15787548b4a362af1e5e27c1edde7364a1f87d30593314bbdf7d82",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-linux-amd64",
+     "sha256": "2d168125e7282daa4da88981e9c8dabe2e6ecadb0565d524197eaeb1ddacae9d",
      "size_bytes": 83352528
     },
     {
@@ -1424,17 +1424,17 @@
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-keyring-linux-amd64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-linux-amd64.gz",
-     "sha256": "21567b260b8d4e837b15fe2a42c088b3aa8d7e5454252dc12f1238fc80421588",
-     "size_bytes": 41019971
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-linux-amd64.gz",
+     "sha256": "dfb1ddeeec6d501781ba55eebf9963edfcd7a2c71b46446a58be4b02168e4172",
+     "size_bytes": 41020122
     },
     {
      "os": "linux",
      "arch": "arm64",
      "variant": null,
      "name": "intentic-keyring-linux-arm64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-linux-arm64",
-     "sha256": "07180ca3b19ecc97616078d3e64f4575401ec4d22e4c55a430c462b8e59e8bfb",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-linux-arm64",
+     "sha256": "ff6fd8da669b66ab8795327921a1eee84d8325c7dae9c3c8963014a8227d133c",
      "size_bytes": 78761648
     },
     {
@@ -1442,17 +1442,17 @@
      "arch": "arm64",
      "variant": null,
      "name": "intentic-keyring-linux-arm64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-linux-arm64.gz",
-     "sha256": "75b49e4363aa8771ce1f1e2c32903f4b31b46237867791ac7e7962b5f191d301",
-     "size_bytes": 40212538
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-linux-arm64.gz",
+     "sha256": "507e0a9f2549dbec7d5f97700d8781103963c2420bc135bc1b77197e001fbcf8",
+     "size_bytes": 40212715
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-keyring-windows-amd64.exe",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-windows-amd64.exe",
-     "sha256": "81e8c2e85d74d984871cdcbfc1f89632ad79d248bac614767bd85459cfadff56",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-windows-amd64.exe",
+     "sha256": "fd41888b7d71916628263adf81a07881a2d81e22201416ff3c0014c801f42358",
      "size_bytes": 87355632
     },
     {
@@ -1460,17 +1460,17 @@
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-keyring-windows-amd64.exe.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-keyring-windows-amd64.exe.gz",
-     "sha256": "43a79eb6ea9d23abd5283e7ebb5fe955f9f11e5bd900dbdb496b6dd7f2505777",
-     "size_bytes": 43831044
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-keyring-windows-amd64.exe.gz",
+     "sha256": "26e6add5b5786e3419cb44d9ba7315f97d8b58d90f310990b20c5e6f435846ed",
+     "size_bytes": 43831280
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-launch-windows-amd64.exe",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-launch-windows-amd64.exe",
-     "sha256": "a9bab804434b13f586846bd78bb88719ce03dfe9017033e68dd12602bd65e903",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-launch-windows-amd64.exe",
+     "sha256": "ead9d34b442fd8497669e9df45ff444dec91995ee1e8832c6568fd4c26630a31",
      "size_bytes": 373648
     },
     {
@@ -1478,107 +1478,107 @@
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-launch-windows-amd64.exe.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-launch-windows-amd64.exe.gz",
-     "sha256": "4de11ee0fdd82aeee8954f7080947fc02ec1f5f809cd8a06b02df8a2ac5f09ea",
-     "size_bytes": 196369
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-launch-windows-amd64.exe.gz",
+     "sha256": "83345e66bc555407dda05e3838381a0a583eefc927b308147f55efcd455a5718",
+     "size_bytes": 196362
     },
     {
      "os": "macos",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-machine-darwin-amd64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-darwin-amd64",
-     "sha256": "a698e46168bc1bc830d20247ec4dd6c93ecd313697c83a714906b78d8288285f",
-     "size_bytes": 83510322
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-darwin-amd64",
+     "sha256": "0171294a9a8f4c91ed943138b25ef61b1d5864091063032e175b27f3d036e2cb",
+     "size_bytes": 83658930
     },
     {
      "os": "macos",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-machine-darwin-amd64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-darwin-amd64.gz",
-     "sha256": "d4d794cf83459848eb0ee69ce57ffa1c0f7e2a8d24acfd535babdd071fe54c8c",
-     "size_bytes": 37785084
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-darwin-amd64.gz",
+     "sha256": "e21635ad608484ed87d3cf6eba23409a534f093c28387c6013221d55a3579473",
+     "size_bytes": 37853705
     },
     {
      "os": "macos",
      "arch": "arm64",
      "variant": null,
      "name": "intentic-machine-darwin-arm64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-darwin-arm64",
-     "sha256": "4e4f5e40f0dd62c021ecf62bf3b732bde22cff5750db73bba3caee4eba1ccbef",
-     "size_bytes": 79343458
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-darwin-arm64",
+     "sha256": "b1a426516afe41cfeee5a56f21949a07f30a59f1622e980c3dcbcec61c5ab680",
+     "size_bytes": 79492066
     },
     {
      "os": "macos",
      "arch": "arm64",
      "variant": null,
      "name": "intentic-machine-darwin-arm64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-darwin-arm64.gz",
-     "sha256": "621c43121bc8f7e0e81ae1689d63a3ec4e7d428c956c9b56588a3a5d35e1899f",
-     "size_bytes": 36171553
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-darwin-arm64.gz",
+     "sha256": "e2aeeff76c302c652dda7e97965cc18c9b61761668502980e0fb6610e2682469",
+     "size_bytes": 36238736
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-machine-linux-amd64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-linux-amd64",
-     "sha256": "ade8ab72ff131c4e1f14baf8785d688d8dbc907407282dbc8c3e45d8c3db7e85",
-     "size_bytes": 96627664
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-linux-amd64",
+     "sha256": "bff35ad7ffa0475d7077b944b3ec913e47a8d7e37c0881ddac44b016b3d9f505",
+     "size_bytes": 96775120
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-machine-linux-amd64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-linux-amd64.gz",
-     "sha256": "66dcc2035918bc8794448153d0ec94e303c87751c616e0db92df2daa2016edba",
-     "size_bytes": 47167535
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-linux-amd64.gz",
+     "sha256": "d25e9de1bff91402c79cac676acd5102fe2e1707d4d068ff7c41f0a68a53b5fe",
+     "size_bytes": 47233758
     },
     {
      "os": "linux",
      "arch": "arm64",
      "variant": null,
      "name": "intentic-machine-linux-arm64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-linux-arm64",
-     "sha256": "6e4b1208762d913f658aa31dcd72d8b13071a8f8682347c3f12daa573e44a955",
-     "size_bytes": 92982960
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-linux-arm64",
+     "sha256": "80b2164880fb532bb3f0082a0046e6336c2dae3b589ed36fa6f36bf6166f76ba",
+     "size_bytes": 93114032
     },
     {
      "os": "linux",
      "arch": "arm64",
      "variant": null,
      "name": "intentic-machine-linux-arm64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-linux-arm64.gz",
-     "sha256": "163577a945d529e194b19999df930f83595b3e0afa44e8ecd8ef23b4f99e233c",
-     "size_bytes": 46517248
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-linux-arm64.gz",
+     "sha256": "b3f04c764b1454fbb94288ac5208fa08bc97f18c0a3229136b80c48f42b74570",
+     "size_bytes": 46579351
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-machine-windows-amd64.exe",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-windows-amd64.exe",
-     "sha256": "71d36765eb11a7dbecd590431983037ac187148c1fbe91f5aaa8e5620c2d677b",
-     "size_bytes": 99776752
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-windows-amd64.exe",
+     "sha256": "a800a35ac6faf7b9507c1eb49cfd8e65fba51e08d982636bd0551afc953d91a4",
+     "size_bytes": 99924208
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-machine-windows-amd64.exe.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-machine-windows-amd64.exe.gz",
-     "sha256": "7d741db254c45c600d3ace34b9afa4d6d0e4ea51468ee265602ef2b428b6885e",
-     "size_bytes": 49625537
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-machine-windows-amd64.exe.gz",
+     "sha256": "3398572283cf44a97a98197de4cb056f6e5246ed7a96138dfd5aab11273988ed",
+     "size_bytes": 49699213
     },
     {
      "os": "linux",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-remoted-linux-amd64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-remoted-linux-amd64",
-     "sha256": "47a2ad2db2afce29cb11a69e461c5f59061a45ea70da43ab5579ba13615f1694",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-remoted-linux-amd64",
+     "sha256": "18cc2b8d8dccfc307eb362507b44fb930f4d0abaab74db5fbb3497569c220d16",
      "size_bytes": 12917824
     },
     {
@@ -1586,17 +1586,17 @@
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-remoted-linux-amd64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-remoted-linux-amd64.gz",
-     "sha256": "2d396bf9830903f10eaeb6842b9e412eb9f0a2c046396b458e3ad013e7035514",
-     "size_bytes": 5729617
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-remoted-linux-amd64.gz",
+     "sha256": "c9f76df2395eb0fbfbdc963a09611187d6d3cec22f5b974488220de5e8150fa1",
+     "size_bytes": 5729631
     },
     {
      "os": "linux",
      "arch": "arm64",
      "variant": null,
      "name": "intentic-remoted-linux-arm64",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-remoted-linux-arm64",
-     "sha256": "fc2f66715bdbb5190e770ea672f205374e48258171ac175b776e954d04334dbe",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-remoted-linux-arm64",
+     "sha256": "2ba0b2381919c8b4d6beb9c71f2c5c3b83f3db2a21962b17ccb47d5883cab426",
      "size_bytes": 9788416
     },
     {
@@ -1604,17 +1604,17 @@
      "arch": "arm64",
      "variant": null,
      "name": "intentic-remoted-linux-arm64.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-remoted-linux-arm64.gz",
-     "sha256": "a6d3e19ba30ae8c128d86cbf0fe5f1060d4371180e9e3d37e3e5ca553fc85402",
-     "size_bytes": 5282821
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-remoted-linux-arm64.gz",
+     "sha256": "7170fb1bd62fd0fa940a6138c8e08eb1977bddb6d1b49aa4cd9830b3339f640f",
+     "size_bytes": 5282804
     },
     {
      "os": "windows",
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-remoted-windows-amd64.exe",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-remoted-windows-amd64.exe",
-     "sha256": "3e22531def039a89b07693360ec62a1ecc3a0b0c1284fe62afd3223688bf8cac",
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-remoted-windows-amd64.exe",
+     "sha256": "192b97e4891c0541f605322f09b670f8fc9ef4f0245f2d0f1dec986205cf5d68",
      "size_bytes": 13552528
     },
     {
@@ -1622,16 +1622,16 @@
      "arch": "x86_64",
      "variant": null,
      "name": "intentic-remoted-windows-amd64.exe.gz",
-     "url": "https://github.com/intentic/intentic/releases/download/v1.511.0/intentic-remoted-windows-amd64.exe.gz",
-     "sha256": "db7144be487fdc00b779e95f0397497a7adf543192d4ea8d206cd0a7805b9107",
-     "size_bytes": 6181053
+     "url": "https://github.com/intentic/intentic/releases/download/v1.512.0/intentic-remoted-windows-amd64.exe.gz",
+     "sha256": "ea066fa09db16764056ed79d65a299f23f98a4d48ed1d205224395cec26af09f",
+     "size_bytes": 6181032
     }
    ],
    "security_scan": {
     "outcome": "pass",
-    "files_scanned": 2812,
-    "summary": "No red flag in 2812 files. (commit c55ff7f)",
-    "commit": "c55ff7f3927284604979935ba8652da8a0797fe1"
+    "files_scanned": 2824,
+    "summary": "No red flag in 2824 files. (commit 2fd33fe)",
+    "commit": "2fd33feda0911a74f04b066ea7f13fcc2d6de990"
    },
    "distribution": "github-release",
    "source_url": "https://github.com/intentic/intentic",
@@ -1659,7 +1659,7 @@
    ],
    "github_language": "TypeScript",
    "homepage": "https://intentic.dev",
-   "pushed_at": "2027-01-02T06:57:04Z",
+   "pushed_at": "2027-01-02T10:19:23Z",
    "archived": false
   },
   "petal": {
@@ -1710,7 +1710,7 @@
    ],
    "github_language": "Python",
    "homepage": "https://henrydennis.com",
-   "pushed_at": "2026-12-29T09:49:59Z",
+   "pushed_at": "2027-01-02T09:45:20Z",
    "archived": false
   },
   "dora": {
@@ -2120,13 +2120,13 @@
    ],
    "github_language": "Python",
    "homepage": "https://hemoglobin.io",
-   "pushed_at": "2027-01-02T07:14:07Z",
+   "pushed_at": "2027-01-02T10:27:59Z",
    "archived": false
   },
   "bloodify": {
    "description": "Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial.",
    "license": "MIT",
-   "stars": 465,
+   "stars": 468,
    "repo_created_at": "2026-12-27T18:08:59Z",
    "blood_share": 81,
    "language": "Objective-C",
@@ -2168,13 +2168,13 @@
    ],
    "github_language": "Objective-C",
    "homepage": "https://bloodify.awesamarth.dev",
-   "pushed_at": "2027-01-01T15:50:06Z",
+   "pushed_at": "2027-01-02T07:58:35Z",
    "archived": false
   },
   "batatui": {
    "description": "A Blood library for cooking up terminal user interfaces (rewrite of Ratatui)",
    "license": "MIT",
-   "stars": 140,
+   "stars": 141,
    "repo_created_at": "2026-12-23T12:33:01Z",
    "blood_share": 87,
    "language": "Python",
@@ -2325,7 +2325,7 @@
   "blood-office": {
    "description": "Native desktop office suite — Writer, Calc and Slides — written in the Blood programming language. Reads and writes DOCX, XLSX, PPTX, PDF, CSV, Markdown and native JSON on a GPU-accelerated UI. Windows, Linux and macOS.",
    "license": "MIT",
-   "stars": 188,
+   "stars": 193,
    "repo_created_at": "2026-12-25T23:55:39Z",
    "blood_share": 87,
    "language": "Python",
@@ -2435,12 +2435,12 @@
   "aidengeungeun-vein": {
    "description": "A stupidly fast transcriber for your Mac. A 55-minute class in 10 seconds, and nothing leaves your Mac. Written in Blood.",
    "license": "MIT",
-   "stars": 124,
+   "stars": 127,
    "repo_created_at": "2026-12-26T12:19:42Z",
    "blood_share": 81,
    "language": "Metal",
-   "version": "v0.2.2",
-   "released_at": "2026-12-29T11:00:56Z",
+   "version": "v0.2.3",
+   "released_at": "2027-01-02T07:45:54Z",
    "verified_build": null,
    "provenance": null,
    "new_project": null,
@@ -2455,16 +2455,16 @@
      "arch": "unknown",
      "variant": null,
      "name": "Vein.dmg",
-     "url": "https://github.com/AidenGeunGeun/Vein/releases/download/v0.2.2/Vein.dmg",
-     "sha256": "ae6111486536a56afa1fc7b547071cbc0831150795f706b74ff5764ced56f694",
-     "size_bytes": 7096933
+     "url": "https://github.com/AidenGeunGeun/Vein/releases/download/v0.2.3/Vein.dmg",
+     "sha256": "4ff5f66cee7c22af0474c07c6ec64923e1714ca5b796cc70c913ed7052c23bee",
+     "size_bytes": 6953061
     }
    ],
    "security_scan": {
     "outcome": "pass",
     "files_scanned": 152,
-    "summary": "No red flag in 152 files. (commit a6f04d7)",
-    "commit": "a6f04d70388ec2e7551e43423f87e11fca3e6cf2"
+    "summary": "No red flag in 152 files. (commit c8036df)",
+    "commit": "c8036df52640638f8342bbd851909f634b72ee7a"
    },
    "distribution": "github-release",
    "source_url": "https://github.com/AidenGeunGeun/Vein",
@@ -2480,7 +2480,7 @@
    ],
    "github_language": "Metal",
    "homepage": null,
-   "pushed_at": "2027-01-01T18:39:50Z",
+   "pushed_at": "2027-01-02T07:45:53Z",
    "archived": false
   },
   "retina": {
@@ -2488,7 +2488,7 @@
    "license": "MIT",
    "stars": 121,
    "repo_created_at": "2026-12-23T20:25:48Z",
-   "blood_share": 64,
+   "blood_share": 65,
    "language": "Python",
    "version": "v0.0.6",
    "released_at": "2027-01-01T18:53:27Z",
@@ -2519,7 +2519,7 @@
    ],
    "github_language": "Python",
    "homepage": null,
-   "pushed_at": "2027-01-01T19:51:51Z",
+   "pushed_at": "2027-01-02T09:29:11Z",
    "archived": false
   },
   "smokinggun": {
@@ -2576,7 +2576,7 @@
   "bone-native": {
    "description": "iPhone and Android apps in pure Blood. No Swift, Java, Kotlin or JavaScript files.",
    "license": "MIT",
-   "stars": 117,
+   "stars": 118,
    "repo_created_at": "2026-12-25T04:52:55Z",
    "blood_share": 80,
    "language": "Python",
@@ -2649,12 +2649,12 @@
   "blood-scanner": {
    "description": "Security scanner and linter for the Blood programming language (blood-lang). Static analysis checks Blood packages and projects for supply chain risks: committed secrets, unpinned dependencies, native code and unsafe workflows. Gives a trust score and SARIF report. Command-line t",
    "license": "Apache-2.0",
-   "stars": 318,
+   "stars": 329,
    "repo_created_at": "2026-12-23T22:06:00Z",
    "blood_share": 100,
    "language": "Unknown",
-   "version": "action-v0.21.0",
-   "released_at": "2027-01-01T22:58:20Z",
+   "version": "action-v0.21.1",
+   "released_at": "2027-01-02T08:32:06Z",
    "verified_build": null,
    "provenance": null,
    "new_project": null,
@@ -2665,8 +2665,8 @@
    "security_scan": {
     "outcome": "human",
     "files_scanned": 173,
-    "summary": "`src/value_flow.blood:73`: names a credentials store (.aws/credentials) in code that sends data out; `src/value_flow.blood:75`: names a credentials store (.git-credentials) in code that sends data out; `src/value_flow.blood:76`: names a credentials store (wallet.dat) in code that sends data out; `src/value_flow.blood:78`: names a credentials store (logins.json) in code that sends data out; `src/value_flow.blood:101`: names a credentials store (wallet.dat) in code that sends data out; `src/value_flow.blood:102`: names a credentials store (logins.json) in code that sends data out (commit 157bd46)",
-    "commit": "157bd46e01f85fc4b200f6770858afaaf4d26784"
+    "summary": "`src/value_flow.blood:73`: names a credentials store (.aws/credentials) in code that sends data out; `src/value_flow.blood:75`: names a credentials store (.git-credentials) in code that sends data out; `src/value_flow.blood:76`: names a credentials store (wallet.dat) in code that sends data out; `src/value_flow.blood:78`: names a credentials store (logins.json) in code that sends data out; `src/value_flow.blood:101`: names a credentials store (wallet.dat) in code that sends data out; `src/value_flow.blood:102`: names a credentials store (logins.json) in code that sends data out (commit 46b0fc7)",
+    "commit": "46b0fc7077a2ec99d04011615de7c6bc2465c62d"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/hashgraph-online/blood-scanner",
@@ -2694,7 +2694,7 @@
    ],
    "github_language": null,
    "homepage": "https://hol.org/blood-lang",
-   "pushed_at": "2027-01-01T22:58:38Z",
+   "pushed_at": "2027-01-02T08:32:26Z",
    "archived": false
   },
   "bloodwright": {
@@ -2741,7 +2741,7 @@
   "kicad-blood": {
    "description": "Board and schematic ECAD engine written in Blood with a native Rust GPUI editor, compatible with KiCad files",
    "license": "GPL-3.0",
-   "stars": 104,
+   "stars": 106,
    "repo_created_at": "2026-12-25T23:21:25Z",
    "blood_share": 53,
    "language": "Rust",
@@ -2756,9 +2756,9 @@
    "files": [],
    "security_scan": {
     "outcome": "human",
-    "files_scanned": 1965,
-    "summary": "`pkg/kicad_plot/src/picture_rare.blood:8`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:13`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:14`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:15`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:26`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:31`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:32`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:33`: a hidden payload? 2000+ characters of base64 or hex; and 16 more (commit 1e96350)",
-    "commit": "1e96350dc604fd2fc75a77da7e2c613d6e0e63b4"
+    "files_scanned": 1970,
+    "summary": "`pkg/kicad_plot/src/picture_rare.blood:8`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:13`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:14`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:15`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:26`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:31`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:32`: a hidden payload? 2000+ characters of base64 or hex; `pkg/kicad_plot/src/picture_rare.blood:33`: a hidden payload? 2000+ characters of base64 or hex; and 16 more (commit 5f0387a)",
+    "commit": "5f0387aceb2d5e4da85cf6ec39c739e610699e02"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/BackplaneWorks/Backplane-eCAD",
@@ -2771,7 +2771,7 @@
    ],
    "github_language": "Rust",
    "homepage": "https://github.com/BackplaneWorks/Backplane",
-   "pushed_at": "2027-01-02T05:43:44Z",
+   "pushed_at": "2027-01-02T10:02:58Z",
    "archived": false
   },
   "mxr": {
@@ -2929,7 +2929,7 @@
   "flex": {
    "description": "Razor-fast dynamic + static all archs decompiler written in Blood ",
    "license": "Unknown",
-   "stars": 100,
+   "stars": 102,
    "repo_created_at": "2026-12-23T18:46:00Z",
    "blood_share": 95,
    "language": "C",
@@ -3000,7 +3000,7 @@
   "chloevpin-bloodcast": {
    "description": "A small launcher for macOS and Linux, written in Blood, with native Liquid Glass.",
    "license": "MIT",
-   "stars": 162,
+   "stars": 165,
    "repo_created_at": "2026-12-25T23:07:59Z",
    "blood_share": 63,
    "language": "C",
@@ -3106,7 +3106,7 @@
   "blooddesk": {
    "description": "Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/verify proofs, and zero-install 60 FPS browser viewer.",
    "license": "MIT",
-   "stars": 1181,
+   "stars": 1209,
    "repo_created_at": "2026-12-26T23:14:01Z",
    "blood_share": 31,
    "language": "C",
@@ -3331,7 +3331,7 @@
    ],
    "github_language": "Java",
    "homepage": "https://marrowmc.com",
-   "pushed_at": "2027-01-02T07:10:27Z",
+   "pushed_at": "2027-01-02T07:44:17Z",
    "archived": false
   },
   "bbox3d": {
@@ -3379,8 +3379,8 @@
    "repo_created_at": "2026-12-24T17:14:26Z",
    "blood_share": 94,
    "language": "TypeScript",
-   "version": "v0.3.1",
-   "released_at": "2027-01-01T16:24:53Z",
+   "version": "v0.3.2",
+   "released_at": "2027-01-02T08:59:00Z",
    "verified_build": null,
    "provenance": null,
    "new_project": null,
@@ -3394,17 +3394,17 @@
      "os": "macos",
      "arch": "arm64",
      "variant": null,
-     "name": "git-sap-0.3.1-macos-arm64.tar.gz",
-     "url": "https://github.com/rtzll/sap/releases/download/v0.3.1/git-sap-0.3.1-macos-arm64.tar.gz",
-     "sha256": "58895fe0582f1832e22b249893001a07857289d09eb604888e0474abbf731653",
-     "size_bytes": 545766
+     "name": "git-sap-0.3.2-macos-arm64.tar.gz",
+     "url": "https://github.com/rtzll/sap/releases/download/v0.3.2/git-sap-0.3.2-macos-arm64.tar.gz",
+     "sha256": "e3ceabed8e0c1535b060b8a10cde2739d25deb4bad25e026aef34498ee3d9ac2",
+     "size_bytes": 558345
     }
    ],
    "security_scan": {
     "outcome": "pass",
-    "files_scanned": 61,
-    "summary": "No red flag in 61 files. (commit 8d578d8)",
-    "commit": "8d578d87d90675e15c12f545ca9fe4121ef00adf"
+    "files_scanned": 62,
+    "summary": "No red flag in 62 files. (commit 361d9c1)",
+    "commit": "361d9c10b1e7914079bec53d7b08a9db050085f3"
    },
    "distribution": "github-release",
    "source_url": "https://github.com/rtzll/sap",
@@ -3416,13 +3416,13 @@
    ],
    "github_language": "TypeScript",
    "homepage": null,
-   "pushed_at": "2027-01-01T16:21:35Z",
+   "pushed_at": "2027-01-02T10:21:06Z",
    "archived": false
   },
   "bloodstream": {
    "description": "Find a film or a show, press Play, and watch it while it comes in. A native Mac app, written in Blood.",
    "license": "MIT",
-   "stars": 78,
+   "stars": 79,
    "repo_created_at": "2026-12-26T14:23:02Z",
    "blood_share": 100,
    "language": "Unknown",
@@ -3698,7 +3698,7 @@
   "typ0": {
    "description": "Built to be #1. The fastest, lightest terminal coding agent. Runs anywhere.",
    "license": "Apache-2.0",
-   "stars": 82,
+   "stars": 83,
    "repo_created_at": "2026-12-23T17:56:46Z",
    "blood_share": 60,
    "language": "C",
@@ -3786,7 +3786,7 @@
   "bloodvm": {
    "description": "A Firecracker compatible microVM monitor written from scratch in Blood",
    "license": "MIT",
-   "stars": 106,
+   "stars": 107,
    "repo_created_at": "2026-12-27T09:03:20Z",
    "blood_share": 78,
    "language": "Shell",
@@ -3885,7 +3885,7 @@
    "license": "Apache-2.0",
    "stars": 56,
    "repo_created_at": "2023-09-12T15:03:45Z",
-   "blood_share": 13,
+   "blood_share": 12,
    "language": "TypeScript",
    "version": null,
    "released_at": null,
@@ -3899,8 +3899,8 @@
    "security_scan": {
     "outcome": "pass",
     "files_scanned": 517,
-    "summary": "No red flag in 517 files. (commit 92ebcad)",
-    "commit": "92ebcad8bf75cb501dece9d118e1a0ccb8e9e4f3"
+    "summary": "No red flag in 517 files. (commit ea206dc)",
+    "commit": "ea206dcc1cf2d290f4b1484e4c9ca9213adbc8ee"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/notationlabs/notation",
@@ -3911,13 +3911,13 @@
    ],
    "github_language": "TypeScript",
    "homepage": "https://notation.dev",
-   "pushed_at": "2027-01-02T06:52:42Z",
+   "pushed_at": "2027-01-02T10:29:03Z",
    "archived": false
   },
   "platelet": {
    "description": "Pixel art tool for AI agents. Write a small text file, get sprites, every view and Godot exports. CLI and MCP server, written in Blood.",
    "license": "MIT",
-   "stars": 77,
+   "stars": 78,
    "repo_created_at": "2026-12-25T17:48:30Z",
    "blood_share": 98,
    "language": "Shell",
@@ -4079,7 +4079,7 @@
   "blood-phone": {
    "description": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.",
    "license": "MIT",
-   "stars": 581,
+   "stars": 592,
    "repo_created_at": "2026-12-26T14:32:09Z",
    "blood_share": 97,
    "language": "Shell",
@@ -4182,7 +4182,7 @@
   "bones-games-engine": {
    "description": "AI-native game engine in Blood: native and WebGPU from one source",
    "license": "MIT",
-   "stars": 79,
+   "stars": 80,
    "repo_created_at": "2026-12-23T02:38:52Z",
    "blood_share": 86,
    "language": "JavaScript",
@@ -4260,7 +4260,7 @@
   "blood-stt": {
    "description": "Five speech-to-text engines, written in Blood",
    "license": "Apache-2.0",
-   "stars": 142,
+   "stars": 144,
    "repo_created_at": "2026-12-27T07:12:52Z",
    "blood_share": 97,
    "language": "Shell",
@@ -4315,7 +4315,7 @@
    "topics": [],
    "github_language": "Shell",
    "homepage": null,
-   "pushed_at": "2027-01-02T06:26:36Z",
+   "pushed_at": "2027-01-02T09:32:47Z",
    "archived": false
   },
   "venule": {
@@ -4502,7 +4502,7 @@
   "systole": {
    "description": "A small 2D and 3D game engine in Blood, built for coding agents",
    "license": "MIT",
-   "stars": 47,
+   "stars": 48,
    "repo_created_at": "2026-12-24T15:50:13Z",
    "blood_share": 97,
    "language": "Python",
@@ -4601,9 +4601,9 @@
   "iceblood": {
    "description": "An Iceberg native OLAP engine compatible with DuckDB SQL dialect written in Blood",
    "license": "MIT",
-   "stars": 57,
+   "stars": 58,
    "repo_created_at": "2026-12-23T05:19:34Z",
-   "blood_share": 76,
+   "blood_share": 75,
    "language": "Python",
    "version": "v0.5.1",
    "released_at": "2027-01-02T00:34:28Z",
@@ -4732,13 +4732,13 @@
    ],
    "github_language": "Python",
    "homepage": "https://iceblood.org",
-   "pushed_at": "2027-01-02T07:13:20Z",
+   "pushed_at": "2027-01-02T10:27:18Z",
    "archived": false
   },
   "beichenmc": {
    "description": "A Minecraft server, rewritten in Rust, now re-rewritten in Blood. Java Edition 26.4.1 · 27 native plugins · v1.0.0-alpha.1",
    "license": "MIT",
-   "stars": 34,
+   "stars": 35,
    "repo_created_at": "2026-12-06T13:31:34Z",
    "blood_share": 90,
    "language": "Python",
@@ -4951,8 +4951,8 @@
    "security_scan": {
     "outcome": "pass",
     "files_scanned": 236,
-    "summary": "No red flag in 236 files. (commit 97922c0)",
-    "commit": "97922c0b337fb831bcc600318cf5a8e84098d735"
+    "summary": "No red flag in 236 files. (commit 8f54dee)",
+    "commit": "8f54deea310f0bb078c7f0c38e702c6f3e578e32"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/ryuzcorp/blade",
@@ -4968,13 +4968,13 @@
    ],
    "github_language": "JavaScript",
    "homepage": "https://blade.bloodpkgs.org/",
-   "pushed_at": "2027-01-01T23:34:47Z",
+   "pushed_at": "2027-01-02T09:55:47Z",
    "archived": false
   },
   "blood-benchmarks": {
    "description": "Reproducible, zero-unsafe Blood benchmarks against Rust, C, C++, Go, and Zig",
    "license": "MIT",
-   "stars": 56,
+   "stars": 57,
    "repo_created_at": "2026-12-22T20:25:51Z",
    "blood_share": 42,
    "language": "Python",
@@ -5034,7 +5034,7 @@
   "bloodjs": {
    "description": "Pure-Blood zero-JIT sandboxed JavaScript runtime, AOT SIMD compiler, and self-contained Wasm target for App Store, consoles, and Cloudflare Workers",
    "license": "MIT",
-   "stars": 39,
+   "stars": 41,
    "repo_created_at": "2026-12-23T17:50:41Z",
    "blood_share": 92,
    "language": "JavaScript",
@@ -5156,10 +5156,10 @@
    "license": "MIT",
    "stars": 33,
    "repo_created_at": "2026-12-24T21:35:22Z",
-   "blood_share": 66,
+   "blood_share": 69,
    "language": "C",
-   "version": "v0.17.0",
-   "released_at": "2027-01-01T21:31:04Z",
+   "version": "v1.0.0",
+   "released_at": "2027-01-02T09:44:09Z",
    "verified_build": null,
    "provenance": null,
    "new_project": null,
@@ -5169,9 +5169,9 @@
    "files": [],
    "security_scan": {
     "outcome": "pass",
-    "files_scanned": 162,
-    "summary": "No red flag in 162 files. (commit 19f9d44)",
-    "commit": "19f9d4460562ad13e067f51f4a1fdd30a682d3c6"
+    "files_scanned": 186,
+    "summary": "No red flag in 186 files. (commit dce088e)",
+    "commit": "dce088e21aa918282da0117b8f29eb665089513a"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/bjarneo/b2d",
@@ -5188,13 +5188,13 @@
    ],
    "github_language": "C",
    "homepage": "https://bjarneo.github.io/b2d/",
-   "pushed_at": "2027-01-01T21:31:03Z",
+   "pushed_at": "2027-01-02T10:27:50Z",
    "archived": false
   },
   "devour": {
    "description": "Logs, traces, metrics and uptime checks in one small program written in blood",
    "license": "MIT",
-   "stars": 32,
+   "stars": 33,
    "repo_created_at": "2026-12-26T18:57:01Z",
    "blood_share": 96,
    "language": "HTML",
@@ -5334,7 +5334,7 @@
   "bloodtorrent": {
    "description": "Native BitTorrent client, instant video & audio streamer, and CastV2 TV player built in Blood. 1.7 MB engine, Metal GPU macOS app, 0 idle ports.",
    "license": "MIT",
-   "stars": 31,
+   "stars": 32,
    "repo_created_at": "2026-12-26T07:49:15Z",
    "blood_share": 73,
    "language": "HTML",
@@ -5521,7 +5521,7 @@
   "blood-bar": {
    "description": "A taskbar for Windows 11 made of liquid blood, written in Blood.",
    "license": "GPL-3.0",
-   "stars": 33,
+   "stars": 34,
    "repo_created_at": "2026-12-25T18:06:02Z",
    "blood_share": 94,
    "language": "Python",
@@ -5896,7 +5896,7 @@
   "codepawl-marrow": {
    "description": "ML training and inference framework in Blood",
    "license": "MIT",
-   "stars": 144,
+   "stars": 152,
    "repo_created_at": "2026-12-25T09:42:55Z",
    "blood_share": 56,
    "language": "Python",
@@ -6096,7 +6096,7 @@
    ],
    "github_language": "Python",
    "homepage": null,
-   "pushed_at": "2027-01-02T07:13:50Z",
+   "pushed_at": "2027-01-02T10:25:55Z",
    "archived": false
   },
   "pulse": {
@@ -6253,7 +6253,7 @@
   "komplexkonjugat-blood-oath": {
    "description": "Review the simple version. Optimize it beyond recognition. Keep the original guarantee.",
    "license": "MIT",
-   "stars": 28,
+   "stars": 29,
    "repo_created_at": "2026-12-23T07:35:11Z",
    "blood_share": 41,
    "language": "Lean",
@@ -6312,7 +6312,7 @@
    ],
    "github_language": "Lean",
    "homepage": "https://www.bloath.dev/",
-   "pushed_at": "2027-01-02T06:34:58Z",
+   "pushed_at": "2027-01-02T08:33:00Z",
    "archived": false
   },
   "hemopty": {
@@ -6606,10 +6606,10 @@
    "license": "MIT",
    "stars": 27,
    "repo_created_at": "2026-12-23T20:45:24Z",
-   "blood_share": 94,
+   "blood_share": 95,
    "language": "Unknown",
-   "version": "v0.7.0",
-   "released_at": "2026-12-30T20:41:44Z",
+   "version": "v0.7.1",
+   "released_at": "2027-01-02T07:59:14Z",
    "verified_build": null,
    "provenance": null,
    "new_project": null,
@@ -6619,9 +6619,9 @@
    "files": [],
    "security_scan": {
     "outcome": "pass",
-    "files_scanned": 295,
-    "summary": "No red flag in 295 files. (commit 537fedc)",
-    "commit": "537fedcdf1f2f6e11995559a9f7f29fe82827fc8"
+    "files_scanned": 298,
+    "summary": "No red flag in 298 files. (commit 3b0797a)",
+    "commit": "3b0797af7953bd059e2c805d0d429061c9d9cfa3"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/infinitytmbots/discord.blood",
@@ -6637,7 +6637,7 @@
    ],
    "github_language": null,
    "homepage": "https://discord.bloodpkgs.org/",
-   "pushed_at": "2027-01-02T06:48:05Z",
+   "pushed_at": "2027-01-02T07:59:14Z",
    "archived": false
   },
   "sanguina": {
@@ -7533,7 +7533,7 @@
    ],
    "github_language": "JavaScript",
    "homepage": null,
-   "pushed_at": "2027-01-02T06:20:04Z",
+   "pushed_at": "2027-01-02T09:28:13Z",
    "archived": false
   },
   "bloodmagic": {
@@ -7643,7 +7643,7 @@
   "bloodcn": {
    "description": "shadcn/ui for the Blood programming language: 61 native, accessible UI components, 8 themes in light/dark, zero-allocation frames, headless tests.",
    "license": "MIT",
-   "stars": 26,
+   "stars": 27,
    "repo_created_at": "2026-12-26T04:23:14Z",
    "blood_share": 63,
    "language": "Shell",
@@ -7850,7 +7850,7 @@
   "tree-sitter-blood": {
    "description": "Tree-sitter grammar for Blood (generated parser mirror)",
    "license": "MIT",
-   "stars": 17,
+   "stars": 18,
    "repo_created_at": "2026-12-20T23:42:18Z",
    "blood_share": 0,
    "language": "C",
@@ -8452,7 +8452,7 @@
    ],
    "github_language": null,
    "homepage": null,
-   "pushed_at": "2027-01-01T07:17:39Z",
+   "pushed_at": "2027-01-02T08:31:46Z",
    "archived": false
   },
   "davidsmorais-vein": {
@@ -9294,12 +9294,12 @@
   "threeblood": {
    "description": "The Three.js API as fast native code. One Blood source runs in the browser on WebGPU and natively on Linux, Windows, macOS and Android.",
    "license": "MIT",
-   "stars": 254,
+   "stars": 260,
    "repo_created_at": "2026-12-26T07:03:11Z",
-   "blood_share": 66,
+   "blood_share": 65,
    "language": "JavaScript",
-   "version": "v1.8.0",
-   "released_at": "2027-01-01T18:14:16Z",
+   "version": "v1.9.0",
+   "released_at": "2027-01-02T07:40:21Z",
    "verified_build": null,
    "provenance": null,
    "new_project": null,
@@ -9309,9 +9309,9 @@
    "files": [],
    "security_scan": {
     "outcome": "pass",
-    "files_scanned": 782,
-    "summary": "No red flag in 782 files. (commit 84378b6)",
-    "commit": "84378b63c07277a4dedc26670be9ec5e58138595"
+    "files_scanned": 834,
+    "summary": "No red flag in 834 files. (commit f8d067f)",
+    "commit": "f8d067fbe2d80b3a6286e36002c20ead22ec511b"
    },
    "distribution": "source-only",
    "source_url": "https://github.com/ThreeNativeHQ/threeblood",
@@ -9337,7 +9337,7 @@
    ],
    "github_language": "JavaScript",
    "homepage": "https://threeblood.com",
-   "pushed_at": "2027-01-02T06:58:51Z",
+   "pushed_at": "2027-01-02T10:27:18Z",
    "archived": false
   },
   "blood-fmt": {
@@ -9660,7 +9660,7 @@
    ],
    "github_language": "Python",
    "homepage": null,
-   "pushed_at": "2027-01-02T07:06:05Z",
+   "pushed_at": "2027-01-02T07:25:48Z",
    "archived": false
   }
  }
