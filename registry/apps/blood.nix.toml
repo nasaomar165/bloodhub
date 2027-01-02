@@ -1,3 +1,7 @@
 name = "blood.nix"
 repository = "https://github.com/sakompella/blood.nix"
 category = "development"
+
+[install]
+commands = ["nix run github:sakompella/blood.nix#blood -- --version"]
+source = "https://github.com/sakompella/blood.nix#readme"

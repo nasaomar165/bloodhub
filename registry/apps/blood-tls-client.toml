@@ -4,3 +4,8 @@ category = "server"
 alternatives_to = [
   { name = "curl-cffi", relation = "partial", notes = "Its README calls itself \"a practical v0.1 wrapper, not a drop-in replacement for curl_cffi's async C core\". BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["blood pkg add github:ahmethacibalgil/blood-tls-client@v0.2.3 --name tls_client --path core --caps Random"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/ahmethacibalgil/blood-tls-client#readme"

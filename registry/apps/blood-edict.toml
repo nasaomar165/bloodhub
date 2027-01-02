@@ -2,3 +2,8 @@ name = "blood-edict"
 repository = "https://github.com/ahmethacibalgil/blood-edict"
 category = "development"
 kind = "library"
+
+[install]
+commands = ["blood pkg add github:ahmethacibalgil/blood-edict@v0.0.3 --name edict --path core"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/ahmethacibalgil/blood-edict#readme"

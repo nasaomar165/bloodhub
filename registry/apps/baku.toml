@@ -1,3 +1,8 @@
 name = "baku"
 repository = "https://github.com/anomalyco/baku"
 category = "productivity"
+
+[install]
+commands = ["curl -fsSL https://anoma.ly/release/baku/cli/stable/install | sh", "irm https://anoma.ly/release/baku/cli/stable/install-ps1 | iex"]
+note = "Use the one command that matches your system."
+source = "https://github.com/anomalyco/baku#readme"

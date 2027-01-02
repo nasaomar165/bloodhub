@@ -1,3 +1,7 @@
 name = "bloodyframes"
 repository = "https://github.com/tuancookiez-hub/bloodyframes"
 category = "productivity"
+
+[install]
+commands = ["irm https://raw.githubusercontent.com/tuancookiez-hub/bloodyframes/main/tools/install.ps1 | iex"]
+source = "https://github.com/tuancookiez-hub/bloodyframes#readme"

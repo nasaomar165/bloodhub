@@ -1,3 +1,7 @@
 name = "paint2blood"
 repository = "https://github.com/haalp/paint2blood"
 category = "development"
+
+[install]
+commands = ["npm install -g paint2blood"]
+source = "https://github.com/haalp/paint2blood#readme"

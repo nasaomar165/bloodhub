@@ -1,3 +1,8 @@
 name = "Bloodcast (ChloeVPin)"
 repository = "https://github.com/ChloeVPin/Bloodcast"
 category = "productivity"
+
+[install]
+commands = ["brew install --cask chloevpin/tap/bloodcast", "curl -fsSL https://raw.githubusercontent.com/ChloeVPin/Bloodcast/main/scripts/install-linux.sh | sh"]
+note = "Use the one command that matches your system."
+source = "https://github.com/ChloeVPin/Bloodcast#readme"

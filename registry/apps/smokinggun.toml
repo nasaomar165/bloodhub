@@ -1,3 +1,7 @@
 name = "smokinggun"
 repository = "https://github.com/morluto/smokinggun"
 category = "development"
+
+[install]
+commands = ["npm install -g smokinggun"]
+source = "https://github.com/morluto/smokinggun#readme"

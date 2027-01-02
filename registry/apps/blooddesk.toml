@@ -6,3 +6,8 @@ alternatives_to = [
   { name = "anydesk", relation = "partial", notes = "A remote desktop suite: \"Control your PC from any browser, desktop, or phone\"; the repo does not mention AnyDesk. BloodHub has not compared the two.", checked = "2026-12-30" },
   { name = "rustdesk", relation = "partial", notes = "A remote desktop suite: \"Control your PC from any browser, desktop, or phone\"; the repo does not mention RustDesk. BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["irm https://raw.githubusercontent.com/Dafenxz0/blooddesk/main/install.ps1 | iex", "curl -fsSL https://raw.githubusercontent.com/Dafenxz0/blooddesk/main/install.sh | sh"]
+note = "Use the one command that matches your system."
+source = "https://github.com/Dafenxz0/blooddesk#readme"

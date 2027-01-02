@@ -1,3 +1,8 @@
 name = "blood-bindgen"
 repository = "https://github.com/DiegoCraft26/blood-bindgen"
 category = "development"
+
+[install]
+commands = ["pip install blood-bindgen"]
+note = "Run this inside your project."
+source = "https://github.com/DiegoCraft26/blood-bindgen#readme"

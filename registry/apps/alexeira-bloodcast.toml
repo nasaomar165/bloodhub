@@ -2,3 +2,8 @@ name = "bloodcast (alexeira)"
 repository = "https://github.com/alexeira/bloodcast"
 category = "productivity"
 gui = true
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/alexeira/bloodcast/main/install.sh | sh", "irm https://raw.githubusercontent.com/alexeira/bloodcast/main/install.ps1 | iex"]
+note = "Use the one command that matches your system."
+source = "https://github.com/alexeira/bloodcast#readme"

@@ -1,3 +1,7 @@
 name = "devour"
 repository = "https://github.com/fahmiirsyadk/devour"
 category = "terminal"
+
+[install]
+commands = ["curl -fsSL https://github.com/fahmiirsyadk/devour/releases/latest/download/install.sh | sh"]
+source = "https://github.com/fahmiirsyadk/devour#readme"

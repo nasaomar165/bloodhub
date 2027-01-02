@@ -1,3 +1,8 @@
 name = "blood-computer-use"
 repository = "https://github.com/robzilla1738/blood-computer-use"
 category = "development"
+
+[install]
+commands = ["blood pkg add github:robzilla1738/blood-computer-use@v0.1.0 --name computer --allow-ffi"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/robzilla1738/blood-computer-use#readme"

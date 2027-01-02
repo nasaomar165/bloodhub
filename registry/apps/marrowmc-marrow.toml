@@ -1,3 +1,8 @@
 name = "marrow (MarrowMC)"
 repository = "https://github.com/MarrowMC/marrow"
 category = "games"
+
+[install]
+commands = ["curl -fsSL https://marrowmc.com/install.sh | sh", "irm https://marrowmc.com/install.ps1 | iex"]
+note = "Use the one command that matches your system."
+source = "https://github.com/MarrowMC/marrow#readme"

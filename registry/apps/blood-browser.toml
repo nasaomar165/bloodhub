@@ -6,3 +6,7 @@ alternatives_to = [
   { name = "puppeteer", relation = "partial", notes = "Its README says \"Keep your Playwright, Puppeteer or Selenium scripts\" and runs Puppeteer scripts unchanged. BloodHub has not compared the two.", checked = "2026-12-30" },
   { name = "selenium", relation = "partial", notes = "Its README says \"Keep your Playwright, Puppeteer or Selenium scripts\" and exposes a WebDriver endpoint. BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/context-dot-dev/blood-browser/main/install.sh | sh"]
+source = "https://github.com/context-dot-dev/blood-browser#readme"

@@ -1,3 +1,8 @@
 name = "bloodshot"
 repository = "https://github.com/anomalyco/bloodshot"
 category = "productivity"
+
+[install]
+commands = ["curl -fsSL https://anoma.ly/release/bloodshot/cli/stable/install | sh", "brew install anomalyco/tap/bloodshot"]
+note = "Use the one command that matches your system."
+source = "https://github.com/anomalyco/bloodshot#readme"

@@ -5,3 +5,8 @@ kind = "library"
 alternatives_to = [
   { name = "supercluster", relation = "partial", notes = "Its README ports supercluster to Blood and benchmarks WebAssembly against the original. BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["npm install blood-supercluster"]
+note = "Run this inside your project."
+source = "https://github.com/y0u-0/blood-supercluster#readme"

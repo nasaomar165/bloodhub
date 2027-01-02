@@ -4,3 +4,8 @@ category = "terminal"
 alternatives_to = [
   { name = "yq", relation = "partial", notes = "Its README says \"uq started as a port of yq by Mike Farah and its contributors\". BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["brew install kaumnen/tap/uq", "scoop install uq"]
+note = "Use the one command that matches your system."
+source = "https://github.com/kaumnen/uq#readme"

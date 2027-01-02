@@ -1,3 +1,8 @@
 name = "blood-scanner"
 repository = "https://github.com/hashgraph-online/blood-scanner"
 category = "terminal"
+
+[install]
+commands = ["blood pkg add github:hashgraph-online/blood-scanner@v0.21.0 --name blood_scanner --caps Fs"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/hashgraph-online/blood-scanner#readme"

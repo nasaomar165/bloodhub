@@ -2,3 +2,8 @@ name = "BloodKit"
 repository = "https://github.com/luizsdev/BloodKit"
 category = "development"
 kind = "library"
+
+[install]
+commands = ["npm install bloodkit"]
+note = "Run this inside your project."
+source = "https://github.com/luizsdev/BloodKit#readme"

@@ -1,3 +1,7 @@
 name = "zuko"
 repository = "https://github.com/adonm/zuko"
 category = "server"
+
+[install]
+commands = ["curl -fsSL https://zuko.adonm.dev/install.sh | sh"]
+source = "https://github.com/adonm/zuko#readme"

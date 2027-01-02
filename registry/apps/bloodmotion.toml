@@ -4,3 +4,8 @@ category = "productivity"
 alternatives_to = [
   { name = "hyperframes", relation = "partial", notes = "Its README has an \"Is it an alternative to HyperFrames?\" section and renders the same films. BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["curl -fsSL https://github.com/bikinmotion/bloodmotion/releases/latest/download/install.sh | sh", "irm https://github.com/bikinmotion/bloodmotion/releases/latest/download/install.ps1 | iex"]
+note = "Use the one command that matches your system."
+source = "https://github.com/bikinmotion/bloodmotion#readme"

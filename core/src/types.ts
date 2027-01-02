@@ -97,7 +97,7 @@ export const InstallSchema = z
   .object({
     commands: z.array(z.string().min(1).max(300)).max(8).default([]),
     note: z.string().max(300).optional(),
-    platforms: z.string().min(1).max(200),
+    platforms: z.string().min(1).max(200).optional(),
     requires: z.string().max(300).optional(),
     source: z.string().url().startsWith('https://'),
   })

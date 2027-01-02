@@ -1,3 +1,8 @@
 name = "blood-anything"
 repository = "https://github.com/agnogad/blood-anything"
 category = "terminal"
+
+[install]
+commands = ["cargo install blood-anything", "npm install -g blood-anything"]
+note = "Use the one command that matches your system."
+source = "https://github.com/agnogad/blood-anything#readme"

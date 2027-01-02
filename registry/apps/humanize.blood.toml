@@ -2,3 +2,8 @@ name = "humanize.blood"
 repository = "https://github.com/infinitytmbots/humanize.blood"
 category = "development"
 kind = "library"
+
+[install]
+commands = ["blood pkg add github:infinitytmbots/humanize.blood@v0.1.4 --name humanize"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/infinitytmbots/humanize.blood#readme"

@@ -1,3 +1,8 @@
 name = "bone-native"
 repository = "https://github.com/tuancookiez-hub/bone-native"
 category = "productivity"
+
+[install]
+commands = ["irm https://raw.githubusercontent.com/tuancookiez-hub/bone-native/main/tools/setup.ps1 | iex", "curl -fsSL https://raw.githubusercontent.com/tuancookiez-hub/bone-native/main/tools/setup.sh | sh"]
+note = "Use the one command that matches your system."
+source = "https://github.com/tuancookiez-hub/bone-native#readme"

@@ -2,3 +2,8 @@ name = "blood-pdf"
 repository = "https://github.com/luisfelipeluis49/blood-pdf"
 category = "development"
 kind = "library"
+
+[install]
+commands = ["npm install @pdfs/blood-pdf"]
+note = "Run this inside your project."
+source = "https://github.com/luisfelipeluis49/blood-pdf#readme"

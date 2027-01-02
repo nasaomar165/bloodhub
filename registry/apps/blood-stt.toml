@@ -1,3 +1,7 @@
 name = "blood-stt"
 repository = "https://github.com/forktheseguys/blood-stt"
 category = "development"
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/forktheseguys/blood-stt/main/install.sh | sh"]
+source = "https://github.com/forktheseguys/blood-stt#readme"

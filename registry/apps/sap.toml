@@ -1,3 +1,7 @@
 name = "sap"
 repository = "https://github.com/rtzll/sap"
 category = "terminal"
+
+[install]
+commands = ["brew install rtzll/tap/git-sap"]
+source = "https://github.com/rtzll/sap#readme"
