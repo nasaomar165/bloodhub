@@ -1,3 +1,7 @@
 name = "blood-native"
 repository = "https://github.com/erkamyaman/blood-native"
 category = "productivity"
+
+[install]
+commands = ["npx blood-native new my-app"]
+source = "https://github.com/erkamyaman/blood-native#readme"

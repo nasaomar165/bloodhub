@@ -1,3 +1,8 @@
 name = "flowscope"
 repository = "https://github.com/pondpilot/flowscope"
 category = "data"
+
+[install]
+commands = ["npm install @pondpilot/flowscope-core"]
+note = "Run this inside your project."
+source = "https://github.com/pondpilot/flowscope#readme"

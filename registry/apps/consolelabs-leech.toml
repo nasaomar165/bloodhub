@@ -1,3 +1,7 @@
 name = "leech (consolelabs)"
 repository = "https://github.com/consolelabs/leech"
 category = "development"
+
+[install]
+commands = ["curl -fsSL https://leech.console.so/install | sh"]
+source = "https://github.com/consolelabs/leech#readme"

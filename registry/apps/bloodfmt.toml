@@ -1,3 +1,7 @@
 name = "bloodfmt"
 repository = "https://github.com/devalade/bloodfmt"
 category = "development"
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/devalade/bloodfmt/main/install.sh | sh"]
+source = "https://github.com/devalade/bloodfmt#readme"

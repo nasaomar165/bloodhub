@@ -1,3 +1,7 @@
 name = "venule"
 repository = "https://github.com/samar-58/venule"
 category = "productivity"
+
+[install]
+commands = ["npx venule init my-app"]
+source = "https://github.com/samar-58/venule#readme"

@@ -1,3 +1,8 @@
 name = "systole"
 repository = "https://github.com/gensprite-org/systole"
 category = "games"
+
+[install]
+commands = ["curl -fsSL https://github.com/gensprite-org/systole/raw/main/install.sh | sh", "irm https://github.com/gensprite-org/systole/raw/main/install.ps1 | iex"]
+note = "Use the one command that matches your system."
+source = "https://github.com/gensprite-org/systole#readme"

@@ -2,3 +2,8 @@ name = "spattershot"
 repository = "https://github.com/ahmethacibalgil/spattershot"
 category = "productivity"
 gui = true
+
+[install]
+commands = ["brew install --cask spattershot", "scoop install spattershot"]
+note = "Use the one command that matches your system."
+source = "https://github.com/ahmethacibalgil/spattershot#readme"

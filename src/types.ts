@@ -135,7 +135,7 @@ export interface AppDetail {
   homepage?: string | null;
   pushed_at?: string | null;
   archived?: boolean;
-  install?: { commands: string[]; note?: string; platforms: string; requires?: string; source: string } | null;
+  install?: { commands: string[]; note?: string; platforms?: string; requires?: string; source: string } | null;
   platforms: Os[];
   files: ReleaseFile[];
   alternatives_to: AlternativeLink[];

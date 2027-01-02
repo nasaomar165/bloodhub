@@ -4,3 +4,7 @@ category = "productivity"
 alternatives_to = [
   { name = "jankyborders", relation = "partial", notes = "Its README measures riftborders \"compared with jankyborders v1.9.0\". BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["brew install acsandmann/tap/riftborders"]
+source = "https://github.com/acsandmann/riftborders#readme"

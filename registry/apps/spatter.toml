@@ -1,3 +1,8 @@
 name = "spatter"
 repository = "https://github.com/rvcas/spatter"
 category = "data"
+
+[install]
+commands = ["blood pkg add github:rvcas/spatter --branch main --caps Clock"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/rvcas/spatter#readme"

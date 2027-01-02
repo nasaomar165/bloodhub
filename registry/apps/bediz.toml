@@ -1,3 +1,8 @@
 name = "bediz"
 repository = "https://github.com/code-a-man/bediz"
 category = "productivity"
+
+[install]
+commands = ["npm install @code-a-man/bediz"]
+note = "Run this inside your project."
+source = "https://github.com/code-a-man/bediz#readme"

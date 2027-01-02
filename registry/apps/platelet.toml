@@ -1,3 +1,8 @@
 name = "platelet"
 repository = "https://github.com/corasan/platelet"
 category = "productivity"
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/corasan/platelet/main/install.sh | sh", "irm https://raw.githubusercontent.com/corasan/platelet/main/install.ps1 | iex"]
+note = "Use the one command that matches your system."
+source = "https://github.com/corasan/platelet#readme"

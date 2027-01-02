@@ -1,3 +1,7 @@
 name = "Vein (AidenGeunGeun)"
 repository = "https://github.com/AidenGeunGeun/Vein"
 category = "development"
+
+[install]
+commands = ["brew install --cask aidengeungeun/tap/vein"]
+source = "https://github.com/AidenGeunGeun/Vein#readme"

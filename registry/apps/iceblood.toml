@@ -4,3 +4,7 @@ category = "data"
 alternatives_to = [
   { name = "duckdb", relation = "partial", notes = "Its README says it \"queries Apache Iceberg tables ... with DuckDB's SQL dialect\" and benchmarks ahead of DuckDB. BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["brew install nicosuave/tap/iceblood"]
+source = "https://github.com/nicosuave/iceblood#readme"

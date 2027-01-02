@@ -1,3 +1,8 @@
 name = "fletch"
 repository = "https://github.com/jonathanperis/fletch"
 category = "games"
+
+[install]
+commands = ["blood pkg add github:jonathanperis/fletch@v0.1.0-beta.21 --path pkg/fletch"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/jonathanperis/fletch#readme"

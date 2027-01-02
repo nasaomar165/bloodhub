@@ -4,3 +4,7 @@ category = "productivity"
 alternatives_to = [
   { name = "raycast", relation = "partial", notes = "Its README compares Muoi with Raycast: \"Raycast does more, and most of it is free. Muỗi is for you if you want something smaller that you can read and change.\" BloodHub has not compared the two.", checked = "2026-12-30" },
 ]
+
+[install]
+commands = ["brew install --cask louishuyng/muoi/muoi"]
+source = "https://github.com/louishuyng/muoi#readme"

@@ -1,3 +1,8 @@
 name = "serumui"
 repository = "https://github.com/rishabhx29/serumui"
 category = "productivity"
+
+[install]
+commands = ["blood pkg add github:rishabhx29/serumui"]
+note = "This is a library. The command adds it to your Blood project."
+source = "https://github.com/rishabhx29/serumui#readme"

@@ -2,3 +2,8 @@ name = "napkin-canvas"
 repository = "https://github.com/rassul-red/napkin-canvas"
 category = "productivity"
 gui = true
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/rassul-red/napkin-canvas/main/install.sh | sh", "irm https://raw.githubusercontent.com/rassul-red/napkin-canvas/main/install.ps1 | iex"]
+note = "Use the one command that matches your system."
+source = "https://github.com/rassul-red/napkin-canvas#readme"

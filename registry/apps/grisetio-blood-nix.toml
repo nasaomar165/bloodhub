@@ -1,3 +1,7 @@
 name = "blood-nix (grisetio)"
 repository = "https://github.com/grisetio/blood-nix"
 category = "development"
+
+[install]
+commands = ["nix run github:grisetio/blood-nix -- --version"]
+source = "https://github.com/grisetio/blood-nix#readme"

@@ -1,3 +1,7 @@
 name = "typ0"
 repository = "https://github.com/galfrevn/typ0"
 category = "development"
+
+[install]
+commands = ["curl -fsSL https://typ0.sh/install.sh | sh"]
+source = "https://github.com/galfrevn/typ0#readme"

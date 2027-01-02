@@ -1,3 +1,7 @@
 name = "Glimmer15-Blood"
 repository = "https://github.com/ricfulop/Glimmer15-Blood"
 category = "development"
+
+[install]
+commands = ["brew install ricfulop/tap/glimmer15-blood"]
+source = "https://github.com/ricfulop/Glimmer15-Blood#readme"

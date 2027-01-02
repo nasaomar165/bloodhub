@@ -1,3 +1,7 @@
 name = "blood-phone"
 repository = "https://github.com/lusor-ai/blood-phone"
 category = "development"
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/lusor-ai/blood-phone/main/install.sh | sh"]
+source = "https://github.com/lusor-ai/blood-phone#readme"

@@ -2,3 +2,7 @@ name = "clot"
 repository = "https://github.com/isthisben/clot"
 category = "productivity"
 gui = true
+
+[install]
+commands = ["brew install isthisben/tap/clot"]
+source = "https://github.com/isthisben/clot#readme"

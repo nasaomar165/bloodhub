@@ -1,3 +1,7 @@
 name = "snav"
 repository = "https://github.com/m7b-io/snav"
 category = "terminal"
+
+[install]
+commands = ["curl -fsSL https://raw.githubusercontent.com/m7b-io/snav/main/install | bash"]
+source = "https://github.com/m7b-io/snav#readme"

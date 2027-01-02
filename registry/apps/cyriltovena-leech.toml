@@ -2,3 +2,7 @@ name = "leech (cyriltovena)"
 repository = "https://github.com/cyriltovena/leech"
 category = "productivity"
 gui = true
+
+[install]
+commands = ["brew install cyriltovena/tap/leech && leech --link-app"]
+source = "https://github.com/cyriltovena/leech#readme"

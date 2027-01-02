@@ -1,3 +1,7 @@
 name = "thorn"
 repository = "https://github.com/anomalyco/thorn"
 category = "system"
+
+[install]
+commands = ["brew install anomalyco/tap/thorn"]
+source = "https://github.com/anomalyco/thorn#readme"

@@ -2,3 +2,7 @@ name = "dora"
 repository = "https://github.com/butttons/dora"
 category = "development"
 alternatives_to = []
+
+[install]
+commands = ["curl -fsSL https://dora-cli.dev/install.sh | sh"]
+source = "https://github.com/butttons/dora#readme"

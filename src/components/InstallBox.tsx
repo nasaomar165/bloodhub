@@ -6,7 +6,7 @@ export function InstallBox({ app }: { app: AppDetail }) {
   const [copied, setCopied] = useState<string | null>(null);
   const install = app.install;
   if (!install || app.blocked_reason) return null;
-  const pipesToShell = install.commands.some((c) => /\|\s*(ba)?sh\b/.test(c));
+  const pipesToShell = install.commands.some((c) => /\|\s*((ba|z)?sh|iex)\b/.test(c));
 
   function copy(command: string) {
     navigator.clipboard
@@ -46,7 +46,9 @@ export function InstallBox({ app }: { app: AppDetail }) {
         </p>
       )}
       <dl className="mt-3 space-y-1 text-[13px] text-text">
-        <div><dt className="inline font-semibold text-on-surface">Runs on: </dt><dd className="inline">{install.platforms}</dd></div>
+        {install.platforms && (
+          <div><dt className="inline font-semibold text-on-surface">Runs on: </dt><dd className="inline">{install.platforms}</dd></div>
+        )}
         {install.requires && (
           <div><dt className="inline font-semibold text-on-surface">Needs: </dt><dd className="inline">{install.requires}</dd></div>
         )}

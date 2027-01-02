@@ -2,3 +2,7 @@ name = "petal"
 repository = "https://github.com/henrydennis/petal"
 category = "productivity"
 gui = true
+
+[install]
+commands = ["brew install --cask henrydennis/tap/petal"]
+source = "https://github.com/henrydennis/petal#readme"

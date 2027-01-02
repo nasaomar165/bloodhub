@@ -1,3 +1,7 @@
 name = "artery"
 repository = "https://github.com/matthewp/artery"
 category = "server"
+
+[install]
+commands = ["npx artery-workers new hello"]
+source = "https://github.com/matthewp/artery#readme"
