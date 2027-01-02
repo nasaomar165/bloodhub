@@ -85,5 +85,10 @@ export function toSnapshot(repo: any, release: any | null, tree: RepoTree | null
     security_scan: null,
     distribution: files.length ? 'github-release' : 'source-only',
     source_url: repo.html_url,
+    topics: [...new Set<string>((repo.topics ?? []).map((t: string) => t.trim().toLowerCase()).filter(Boolean))],
+    github_language: repo.language ?? null,
+    homepage: /^https:\/\/\S+$/.test(repo.homepage ?? '') && URL.canParse(repo.homepage) ? repo.homepage : null,
+    pushed_at: repo.pushed_at ?? null,
+    archived: repo.archived === true,
   };
 }

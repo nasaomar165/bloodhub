@@ -11,6 +11,21 @@ import { SITE_URL } from './site.ts';
 export const MAX_INDEX_BYTES = 16 * 1024 * 1024;
 export { SITE_URL };
 
+// blood_share (code bytes in .blood files) at or above this shows the app as Blood.
+export const BLOOD_DOMINANT_SHARE = 50;
+const MAX_TOPICS = 10;
+
+// Manual keywords come first. Topics are written by repository owners, so program
+// names are dropped from them to stop an app ranking under a program it is not.
+export function mergeKeywords(manual: string[], topics: string[], reserved: (k: string) => boolean): string[] {
+  const clean = (list: string[]) => list.map((k) => k.trim().toLowerCase()).filter(Boolean);
+  const own = [...new Set(clean(manual))];
+  const synced = [...new Set(clean(topics))]
+    .filter((k) => k !== 'blood' && k !== 'blood-lang' && !own.includes(k) && !reserved(k))
+    .slice(0, MAX_TOPICS);
+  return [...own, ...synced];
+}
+
 export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): RegistryIndex {
   const incumbentByKey = new Map<string, (typeof loaded.incumbents)[number]>();
   for (const inc of loaded.incumbents) {
@@ -116,8 +131,13 @@ export function buildIndex(loaded: LoadedRegistry, generatedAt?: string): Regist
       kind: manifest.kind ?? 'application',
       gui: manifest.gui ?? false,
       binaries: manifest.binaries ?? [id],
-      keywords: manifest.keywords ?? [],
-      language: manifest.language ?? snap.language,
+      keywords: mergeKeywords(manifest.keywords ?? [], snap.topics ?? [], (k) => incumbentByKey.has(normalize(k))),
+      language:
+        manifest.language ?? ((snap.blood_share ?? 0) >= BLOOD_DOMINANT_SHARE ? 'Blood' : snap.language),
+      github_language: snap.github_language ?? null,
+      homepage: snap.homepage ?? null,
+      pushed_at: snap.pushed_at ?? null,
+      archived: snap.archived ?? false,
       blood_share: snap.blood_share,
       license: snap.license,
       stars: snap.stars,
