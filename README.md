@@ -10,7 +10,7 @@
 
 [![Blood Apps](https://img.shields.io/badge/Blood_Apps-170-D6182C?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
 [![Incumbents](https://img.shields.io/badge/Incumbents-99-58555E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
-[![Claims](https://img.shields.io/badge/Claims-188_extracted-FF3B4E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
+[![Claims](https://img.shields.io/badge/Claims-190_extracted-FF3B4E?style=flat-square&labelColor=1E1D20)](#status--data-honesty)
 [![CLI + MCP](https://img.shields.io/badge/Interfaces-CLI_%7C_REST_%7C_MCP-D6182C?style=flat-square&labelColor=1E1D20)](#api--mcp-endpoints)
 [![Runtime](https://img.shields.io/badge/Runtime-Bun-FBF0DF?style=flat-square&logo=bun&logoColor=FBF0DF&labelColor=1E1D20)](#package-manager--scripts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-35333A?style=flat-square&labelColor=1E1D20)](LICENSE)
@@ -24,7 +24,8 @@
 - BloodHub indexes **170** open-source Blood projects imported from [`devswha/awesome-blood`](https://github.com/devswha/awesome-blood) (CC0-1.0), **99** incumbent programs, and **21** shared features.
 - Snapshot data lives in `registry/snapshots/github-snapshot.json`, refreshed daily by GitHub Actions, and is validated strictly with Zod (`core/src/snapshot.ts`), including 64-character lowercase hex `sha256` digests and `https://github.com/` release URLs.
 - Star counts belong to each project's own GitHub repository.
-- Feature claims live in `registry/claims/{appId}.toml`. On `2026-12-30` BloodHub recorded claims for **104** apps from their own repository READMEs, **188** claims in total — each a verbatim one-line quote with a line-anchored `evidence` URL on the project's `README.md`, `source = "extracted"`, and a `checked` date. No claim was written without a matching line in that repository.
+- Feature claims live in `registry/claims/{appId}.toml`. BloodHub has recorded **190** claims for **105** apps from their own repository READMEs — each a verbatim one-line quote with a line-anchored `evidence` URL pinned to a full commit SHA of the project's `README.md`, `source = "extracted"`, and a `checked` date. No claim was written without a matching line in that repository.
+- **69** apps have install instructions (`[install]`) and **15** are marked as graphical (`gui = true`). Both are written by hand in `registry/apps`; the sync does not fill them.
 - `alternatives_to` notes only state what the project's own repository says; where BloodHub (not the author) makes the link, the note says so, and every entry carries a `checked` date.
 - Release archives, platforms, and build checks are marked unknown / not checked until `registry:sync` reads GitHub releases with checksums. As of 2026-12-30, 7 projects have `verified_build: true`.
 - A red-flag scan (`registry:scan`) reads each project's source without running it. `pass` means no red flag was found, not that the app is safe; other results wait for human review.
@@ -40,12 +41,47 @@ repository = "https://github.com/you/my-app"
 category = "terminal"
 ```
 
-`category` is one of `data`, `development`, `games`, `productivity`, `server`, `social`, `system`, `terminal`. All other fields are optional and defined in `core/src/types.ts`. Don't edit `registry/snapshots`; the daily sync fills it.
+`category` is one of `data`, `development`, `games`, `productivity`, `server`, `social`, `system`, `terminal`. All other fields are optional and defined in `core/src/types.ts`.
 
-To claim a feature, add `registry/claims/<app-id>.toml`, using a feature ID from `registry/features.toml`. Every quote must be copied exactly from the line its `evidence` URL points to:
+### What the daily sync fills in
+
+Don't write these yourself, and don't edit `registry/snapshots`: description, license, stars, releases and download files (with SHA-256), GitHub topics (shown as `keywords`), GitHub language, website, last push date and archived status.
+
+- Topics: set them on your GitHub repository. `blood`, `blood-lang` and the names of other programs are left out.
+- Language: an app is shown as `Blood` when `.blood` files are at least 50% of its code.
+- Downloads: a release file is listed only if its name says the system (`linux`, `macos` or `darwin`, `windows`) or has a system-specific extension such as `.dmg`, `.deb` or `.exe`, and GitHub reports its SHA-256. Add `x86_64` or `arm64` to the name, for example `my-app-1.0.0-linux-x86_64.tar.gz`.
+
+### What only you can tell us
+
+The sync cannot read these from your repository. Add the ones that apply to your `.toml` file:
 
 ```toml
-single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/you/my-app/blob/<commit>/README.md#L10", quote = "exact words from that line", checked = "YYYY-MM-DD" }
+name = "my-app"
+repository = "https://github.com/you/my-app"
+category = "terminal"
+kind = "application"          # or "library", "framework"
+gui = true                    # it has a graphical interface
+binaries = ["myapp"]          # command names, if they differ from the app id
+keywords = ["fuzzy-finder"]   # up to 12, listed before GitHub topics
+good_to_know = ["goes-online"]
+
+[install]                     # keep this table at the end of the file
+commands = ["brew install you/tap/my-app"]
+platforms = "macOS on Apple silicon, Linux x86-64"
+requires = "glibc 2.34 or later"
+note = "Anything the user should know before running it."
+source = "https://github.com/you/my-app#install"
+```
+
+- `[install]` shows a **How to install** box on the app page. `source` is required and must be an `https://` link to your instructions. `commands` (up to 8), `platforms`, `requires` and `note` are optional, but give at least a command or a note. Leave out anything you don't state in your own docs.
+- `good_to_know` values: `updates-itself`, `administrator-rights`, `starts-with-computer`, `goes-online`, `reads-other-apps`, `ready-made-parts`.
+
+### Feature claims
+
+To claim a feature, add `registry/claims/<app-id>.toml`, using a feature ID from `registry/features.toml`. Every quote must be copied exactly from the line its `evidence` URL points to, and the URL must use the full commit SHA (`main`, `HEAD`, tags and short SHAs are rejected):
+
+```toml
+single-binary = { state = "yes", source = "extracted", evidence = "https://github.com/you/my-app/blob/<40-character-commit-sha>/README.md#L10", quote = "exact words from that line", checked = "YYYY-MM-DD" }
 ```
 
 Run `bun run lint`, `bun run test` and `bun run registry:quotes` before opening the pull request.
