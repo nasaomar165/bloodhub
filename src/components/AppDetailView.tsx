@@ -7,12 +7,14 @@ import {
   ExternalLink,
   GitCompare,
   Github,
+  Globe,
   ShieldCheck,
   Star,
 } from 'lucide-react';
 import type { AppDetail, Os, ReleaseFile, ViewRoute } from '../types.ts';
 import { AppGlyph, PixelCardTrim } from './PixelArtwork.tsx';
 import { fetchWithRetry } from '../utils/fetchWithRetry.ts';
+import { InstallBox } from './InstallBox.tsx';
 
 interface AppDetailViewProps {
   id: string;
@@ -111,6 +113,14 @@ function formatDate(value: string | null | undefined): string | null {
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return null;
   return DATE_FORMATTER.format(parsed);
+}
+
+function formatHomepageLabel(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return 'Website';
+  }
 }
 
 export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
@@ -277,20 +287,39 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
                 </div>
 
                 {(app.archived || app.homepage) && (
-                  <div className="mt-2 flex flex-wrap items-center gap-3 text-[13px] text-muted">
-                    {app.archived && <span className="text-warning">Archived: no longer maintained</span>}
+                  <div className="mt-3 flex flex-wrap items-center gap-2.5 text-[12.5px]">
+                    {app.archived && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-warning/40 bg-warning/10 px-2.5 py-0.5 font-medium text-warning">
+                        <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                        <span>Archived: no longer maintained</span>
+                      </span>
+                    )}
                     {app.homepage && (
-                      <a href={app.homepage} target="_blank" rel="noopener noreferrer" className="underline">
-                        Website
+                      <a
+                        href={app.homepage}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={app.homepage}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-3 py-1 font-medium text-on-surface hover:border-border-strong hover:bg-surface-elevated transition-colors"
+                      >
+                        <Globe className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        <span className="truncate max-w-[240px]">{formatHomepageLabel(app.homepage)}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0 text-muted" />
                       </a>
                     )}
                   </div>
                 )}
                 {(app.keywords?.length ?? 0) > 0 && (
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                  <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Topics">
                     {app.keywords!.map((k) => (
-                      <li key={k} className="rounded border border-red-500/40 px-2 py-0.5 text-[12px] font-bold text-muted">
-                        {k}
+                      <li key={k}>
+                        <button
+                          type="button"
+                          onClick={() => onNavigate({ page: 'catalog', query: k })}
+                          className="inline-flex items-center rounded-md border border-border bg-bg px-2.5 py-1 font-mono text-[11.5px] font-medium text-text hover:border-border-strong hover:bg-surface-elevated hover:text-on-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          {k}
+                        </button>
                       </li>
                     ))}
                   </ul>
@@ -444,8 +473,9 @@ export function AppDetailView({ id, onNavigate }: AppDetailViewProps) {
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {/* Left 2 columns: Alternatives + Claims & Evidence */}
+        {/* Left 2 columns: Install + Alternatives + Claims & Evidence */}
         <div className="space-y-6 lg:col-span-2">
+          <InstallBox app={app} />
           {/* Alternatives To */}
           <div className="rounded-[18px] border border-border bg-surface p-6">
             <h2 className="text-[18px] font-semibold text-on-surface">Alternatives to</h2>
